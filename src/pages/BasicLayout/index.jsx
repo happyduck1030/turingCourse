@@ -1,0 +1,180 @@
+import React from "react";
+import {
+  LaptopOutlined,
+  NotificationOutlined,
+  UserOutlined,
+  DownOutlined,
+  SettingOutlined,
+  AntDesignOutlined,
+} from "@ant-design/icons";
+import {
+  Breadcrumb,
+  Layout,
+  Menu,
+  Dropdown,
+  Space,
+  Avatar,
+  message,
+} from "antd";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import useUserStore from "../../stores/modules/userStore";
+// 下拉菜单
+const items = [
+  {
+    key: "1",
+    label: "My Account",
+    disabled: true,
+  },
+  {
+    type: "divider",
+  },
+  {
+    key: "2",
+    label: "个人信息",
+    extra: "⌘P",
+  },
+  {
+    key: "3",
+    label: "安全退出",
+    extra: "⌘B",
+  },
+  {
+    key: "4",
+    label: "注销账号",
+    icon: <SettingOutlined />,
+    extra: "⌘S",
+  },
+];
+// Layout布局组件
+const { Header, Content, Footer, Sider } = Layout;
+const items1 = [
+  { key: 1, label: "首页" },
+  { key: 2, label: "排课任务" },
+  { key: 3, label: "意见反馈" },
+  { key: 4, label: "使用手册" },
+  { key: 5, label: "帮助中心" },
+];
+const items2 = [
+  {
+    key: "/info",
+    icon: <UserOutlined />,
+    label: "基础信息",
+  },
+  {
+    key: "/scheduling",
+    icon: <LaptopOutlined />,
+    label: "智能排课",
+  },
+  {
+    key: "/switching",
+    icon: <NotificationOutlined />,
+    label: "智能调课",
+  },
+  {
+    key: "/result",
+    icon: <NotificationOutlined />,
+    label: "排课结果",
+  },
+];
+
+const BasicLayout = () => {
+  // sider路由跳转
+  const navigate = useNavigate();
+  const handleMenuClick = ({ key }) => {
+    const defaultSubRoutes = {
+      "/info": "/info/classInfo",
+      "/scheduling": "/scheduling/",
+      "/switching": "/switching/",
+      "/result": "/result/",
+    };
+    navigate(defaultSubRoutes[key]);
+  };
+  // 反向高亮
+  const location = useLocation();
+  const selectedKey = "/" + location.pathname.split("/")[1];
+  const userName = "13324831122";
+  // 下拉菜单
+  const { logout } = useUserStore();
+  const handleDropDownClick = ({ key }) => {
+    if (key === "3") {
+      try {
+        logout();
+        message.success("退出成功");
+        navigate("/login");
+      } catch {
+        message.error("退出失败");
+      }
+    }
+  };
+  return (
+    <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
+      <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)]">
+        <Header className="flex items-center">
+          <div className="demo-logo" />
+          <Menu
+            theme="dark"
+            mode="horizontal"
+            items={items1}
+            className="flex-1 min-w-0"
+          />
+          <Avatar
+            size={{
+              xs: 20,
+              sm: 24,
+              md: 32,
+              lg: 36,
+              xl: 40,
+              xxl: 44,
+            }}
+            icon={<AntDesignOutlined />}
+          />
+          <Dropdown menu={{ items, onClick: handleDropDownClick }}>
+            <a onClick={(e) => e.preventDefault()}>
+              <Space className="text-white">
+                {userName}
+                <DownOutlined />
+              </Space>
+            </a>
+          </Dropdown>
+        </Header>
+        <div className="px-12 flex-1 flex flex-col">
+          <Breadcrumb
+            className="my-4"
+            items={[{ title: "首页" }, { title: "智能调课" }]}
+          />
+          <Layout className="flex-1 bg-white rounded-lg">
+            <Sider className="bg-white flex flex-col" width={200}>
+              <div className="flex justify-center">
+                <img
+                  className="w-[127px] h-[127px]"
+                  src="/src/assets/icon.png"
+                  alt=""
+                />
+              </div>
+              <Menu
+                mode="inline"
+                defaultSelectedKeys={["info"]}
+                theme="light"
+                className="flex-1 flex flex-col py-4"
+                style={{
+                  gap: "8px",
+                }}
+                items={items2}
+                onClick={handleMenuClick}
+                selectedKeys={selectedKey}
+              />
+            </Sider>
+            <Content className="px-6 flex flex-col">
+              {/* 二级路由出口 */}
+              <Outlet />
+            </Content>
+          </Layout>
+        </div>
+        <Footer className="text-center">
+          云选课 ©{new Date().getFullYear()} Created by Turing
+        </Footer>
+      </Layout>
+    </div>
+  );
+};
+export default BasicLayout;
