@@ -65,26 +65,45 @@ const Uploading = ({ onUploadSuccess }) => {
   };
   //拖拽上传文件
   const { Dragger } = Upload;
-  // const [tableData, setTableData] = useState([]);
-  // const [columns, setColumns] = useState([]);
   const handleUpload = (file) => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const data = new Uint8Array(e.target.result);
       const workbook = XLSX.read(data, { type: "array" });
       const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+
+      // 先读取第一行数据
+      const firstRowData = XLSX.utils.sheet_to_json(firstSheet, {
+        range: 0,
+        header: 1
+      })[0];
+
+      // 判断第一行是否为表单名称（如果第一行只有一个单元格，很可能是表单名称）
+      const startRange = firstRowData.length === 1 ? 1 : 0;
+
+      // 根据判断结果决定从哪一行开始读取
+      const jsonData = XLSX.utils.sheet_to_json(firstSheet, {
+        range: startRange,
+        defval: "",
+        blankrows: false,
+      });
 
       if (jsonData.length > 0) {
         const cols = Object.keys(jsonData[0]).map((key) => ({
           title: key,
           dataIndex: key,
           key: key,
+          width: 120,
+          align: "center",
+          ellipsis: true,
         }));
         // 将数据传递给父组件
         onUploadSuccess(jsonData, cols);
+        message.success("上传成功！");
+        console.log(jsonData);
+      } else {
+        message.error("上传的文件没有数据！");
       }
-      message.success("上传成功！");
     };
     reader.readAsArrayBuffer(file);
     return false;
@@ -146,16 +165,6 @@ const Uploading = ({ onUploadSuccess }) => {
             支持 .xlsx 或 .xls 格式的 Excel 文件
           </p>
         </Dragger>
-        {/* {tableData.length > 0 && (
-          <div className="mt-6">
-            <Table
-              columns={columns}
-              dataSource={tableData}
-              scroll={{ x: "max-content" }}
-              bordered
-            />
-          </div>
-        )} */}
       </Modal>
     </div>
   );

@@ -116,7 +116,10 @@ const Login = () => {
                   },
                 ]}
               >
-                <Input placeholder="请输入密码" prefix={<SmileOutlined />} />
+                <Input.Password
+                  placeholder="请输入密码"
+                  prefix={<SmileOutlined />}
+                />
               </Form.Item>
 
               <Form.Item wrapperCol={{ offset: 6, span: 14 }}>

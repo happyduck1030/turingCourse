@@ -167,7 +167,7 @@ const Register = () => {
             </Form.Item>
 
             <Form.Item
-              label="验证码"
+              label="邀请码"
               hasFeedback
               validateStatus="error"
               rules={[

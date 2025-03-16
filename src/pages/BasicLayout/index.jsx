@@ -48,11 +48,11 @@ const items = [
 // Layout布局组件
 const { Header, Content, Footer, Sider } = Layout;
 const items1 = [
-  { key: 1, label: "首页" },
-  { key: 2, label: "排课任务" },
-  { key: 3, label: "意见反馈" },
-  { key: 4, label: "使用手册" },
-  { key: 5, label: "帮助中心" },
+  { key: "/home", label: "首页" },
+  { key: "/courseTask", label: "排课任务" },
+  { key: "/feedback", label: "意见反馈" },
+  { key: "/manual", label: "使用手册" },
+  { key: "/help", label: "帮助中心" },
 ];
 const items2 = [
   {
@@ -83,16 +83,23 @@ const BasicLayout = () => {
   const handleMenuClick = ({ key }) => {
     const defaultSubRoutes = {
       "/info": "/info/classInfo",
-      "/scheduling": "/scheduling/",
-      "/switching": "/switching/",
+      "/scheduling": "/scheduling/timeConstrant",
+      "/switching": "/switching",
       "/result": "/result/",
     };
     navigate(defaultSubRoutes[key]);
   };
+  // header路由跳转
+  const handleTopMenuClick = ({ key }) => {
+    console.log(key);
+    navigate(key);
+  };
+
   // 反向高亮
   const location = useLocation();
   const selectedKey = "/" + location.pathname.split("/")[1];
   const userName = "13324831122";
+
   // 下拉菜单
   const { logout } = useUserStore();
   const handleDropDownClick = ({ key }) => {
@@ -105,6 +112,9 @@ const BasicLayout = () => {
         message.error("退出失败");
       }
     }
+    if (key === "2") {
+      navigate("/personalInfo");
+    }
   };
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
@@ -116,6 +126,7 @@ const BasicLayout = () => {
             mode="horizontal"
             items={items1}
             className="flex-1 min-w-0"
+            onClick={handleTopMenuClick}
           />
           <Avatar
             size={{

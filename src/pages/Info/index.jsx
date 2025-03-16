@@ -1,5 +1,5 @@
 import React from "react";
-import ModuleContainer from "./components/ModuleContainer";
+import ModuleContainer from "@/components/ModuleContainer/index";
 import { useLocation } from "react-router-dom";
 const Info = () => {
   // 步骤条组件
