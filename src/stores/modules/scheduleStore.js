@@ -4,8 +4,14 @@ import { persist } from "zustand/middleware";
 const useScheduleStore = create(
   persist(
     (set) => ({
-      taskData: { tableData: [], columns: [] },
-      setTaskData: (data) => set({ taskData: data }),
+      taskData: { tableData: [], x: [] },
+      setTaskData: (data) =>
+        set((state) => ({
+          taskData: {
+            ...state.taskData,
+            ...data,
+          },
+        })),
     }),
     {
       name: "sche-storage",

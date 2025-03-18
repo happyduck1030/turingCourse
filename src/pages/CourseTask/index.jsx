@@ -6,6 +6,9 @@ import {
   PlusOutlined,
   SearchOutlined,
   MoreOutlined,
+  PlayCircleOutlined,
+  CopyOutlined,
+  SendOutlined,
 } from "@ant-design/icons";
 import {
   Layout,
@@ -108,9 +111,15 @@ const CourseTask = () => {
       key: "action",
       render: () => (
         <Space size="middle">
-          <Button type="link">排课</Button>
-          <Button type="link">发布</Button>
-          <Button type="link">复用</Button>
+          <Button type="link" icon={<PlayCircleOutlined />}>
+            排课
+          </Button>
+          <Button type="link" icon={<SendOutlined />}>
+            发布
+          </Button>
+          <Button type="link" icon={<CopyOutlined />}>
+            复用
+          </Button>
           <Dropdown
             menu={{
               items: [

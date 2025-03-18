@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Modal, Upload, Table, message } from "antd";
+import { Button, Modal, Upload, message } from "antd";
 import { createStyles, useTheme } from "antd-style";
 import { InboxOutlined } from "@ant-design/icons";
 import * as XLSX from "xlsx";
@@ -75,7 +75,7 @@ const Uploading = ({ onUploadSuccess }) => {
       // 先读取第一行数据
       const firstRowData = XLSX.utils.sheet_to_json(firstSheet, {
         range: 0,
-        header: 1
+        header: 1,
       })[0];
 
       // 判断第一行是否为表单名称（如果第一行只有一个单元格，很可能是表单名称）
@@ -118,7 +118,7 @@ const Uploading = ({ onUploadSuccess }) => {
   return (
     <div>
       <Button type="primary" onClick={() => toggleModal(0, true)}>
-        上传信息
+        上传数据
       </Button>
       <Modal
         title="上传信息"

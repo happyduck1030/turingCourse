@@ -71,14 +71,13 @@ const TimeConstrant = () => {
       setSelectedCampus(firstItem["校区"]);
     }
   }, [classData]);
+
   // 数据源
   const filteredData = useMemo(() => {
     const sourceData =
       selectedObject === "班级不排课时间"
         ? classData?.tableData || []
         : courseData?.tableData || [];
-    // 添加打印语句
-    console.log("筛选前的数据:", sourceData);
     return sourceData.filter(
       (item) =>
         item["所属院系"] === selectedDepartment &&
