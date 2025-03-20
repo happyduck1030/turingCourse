@@ -4,7 +4,9 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 
 const ScheduleAdjustment = () => {
   return (
-    
+    <div>
+      <h1>1</h1>
+    </div>
   );
 };
 
