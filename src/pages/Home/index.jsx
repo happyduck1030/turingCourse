@@ -5,7 +5,7 @@ import {
   AntDesignOutlined,
 } from "@ant-design/icons";
 import { Layout, Menu, Dropdown, Space, Avatar, message } from "antd";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 // 下拉菜单
 const items = [
@@ -35,19 +35,23 @@ const items = [
   },
 ];
 // Layout布局组件
-const { Header, Content, Footer, Sider } = Layout;
+const { Header, Content, Footer } = Layout;
 const items1 = [
-  { key: 1, label: "首页" },
-  { key: 2, label: "排课任务" },
-  { key: 3, label: "意见反馈" },
-  { key: 4, label: "使用手册" },
-  { key: 5, label: "帮助中心" },
+  { key: "/home", label: "首页" },
+  { key: "/courseTask", label: "排课任务" },
 ];
+
 const Home = () => {
   const userName = "13324831122";
   // 下拉菜单
   const { logout } = useUserStore();
   const navigate = useNavigate();
+  // header路由跳转
+  const handleTopMenuClick = ({ key }) => {
+    navigate(key);
+  };
+  const location = useLocation();
+  const selectedKey = "/" + location.pathname.split("/")[1];
   const handleDropDownClick = ({ key }) => {
     if (key === "3") {
       try {
@@ -57,6 +61,9 @@ const Home = () => {
       } catch {
         message.error("退出失败");
       }
+    }
+    if (key === "2") {
+      navigate("/personalInfo");
     }
   };
   return (
@@ -69,6 +76,8 @@ const Home = () => {
             mode="horizontal"
             items={items1}
             className="flex-1 min-w-0"
+            onClick={handleTopMenuClick}
+            selectedKeys={selectedKey}
           />
           <Avatar
             size={{

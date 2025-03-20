@@ -1,47 +1,43 @@
-import { Popover, Steps, Divider } from "antd";
-// 步骤条组件
-const customDot = (dot, { status, index }) => (
-  <Popover
-    content={
-      <span>
-        step {index} 状态: {status}
-      </span>
-    }
-  >
-    {dot}
-  </Popover>
-);
-const Info = () => {
+import ModuleContainer from "@/components/ModuleContainer/index";
+import { useLocation } from "react-router-dom";
+import React from "react";
+
+const Result = () => {
+  // 步骤条组件
+  const steps = [
+    {
+      title: "调整课表",
+      description: "调整课表",
+      status: "finish",
+      path: "/result/adjustment",
+    },
+    {
+      title: "查看课表",
+      description: "查看课表",
+      status: "finish",
+      path: "/result/viewer",
+    },
+    {
+      title: "课表质量",
+      description: "课表质量",
+      status: "finish",
+      path: "/result/quality",
+    },
+  ];
+  const location = useLocation();
+  const getCurrentSteps = () => {
+    // 这个函数是用来根据当前路由更新步骤条的激活状态
+    if (location.pathname.includes("viewer")) return 1;
+    if (location.pathname.includes("quality")) return 2;
+    return 0;
+  };
   return (
     <div>
-      <Steps
-        current={1}
-        progressDot={customDot}
-        className="scale-90 transform origin-top-left mb-4"
-        items={[
-          {
-            title: "调整课表",
-            description: "手动调整课表",
-          },
-          {
-            title: "查看课表",
-            description: "查看调整好的课表",
-          },
-          {
-            title: "课表质量",
-            description: "查看AI调课的质量",
-          },
-        ]}
-      />
-      <Divider
-        style={{
-          borderColor: "#F5F5F5",
-        }}
-      ></Divider>
-      <div className="bg-gray-100 min-h-[420px] rounded-lg p-6">
-        {/* 这里放置你的内容 */}
-      </div>
+      <ModuleContainer
+        steps={steps}
+        current={getCurrentSteps()}
+      ></ModuleContainer>
     </div>
   );
 };
-export default Info;
+export default Result;

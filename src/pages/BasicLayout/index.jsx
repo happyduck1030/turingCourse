@@ -50,9 +50,9 @@ const { Header, Content, Footer, Sider } = Layout;
 const items1 = [
   { key: "/home", label: "首页" },
   { key: "/courseTask", label: "排课任务" },
-  { key: "/feedback", label: "意见反馈" },
-  { key: "/manual", label: "使用手册" },
-  { key: "/help", label: "帮助中心" },
+  // { key: "/feedback", label: "意见反馈" },
+  // { key: "/manual", label: "使用手册" },
+  // { key: "/help", label: "帮助中心" },
 ];
 const items2 = [
   {
@@ -78,12 +78,12 @@ const items2 = [
 ];
 
 const BasicLayout = () => {
-  // sider路由跳转
   const navigate = useNavigate();
+  // sider路由跳转
   const handleMenuClick = ({ key }) => {
     const defaultSubRoutes = {
-      "/info": "/info/classInfo",
-      "/scheduling": "/scheduling/timeConstrant",
+      "/info": "/info/class",
+      "/scheduling": "/scheduling/time",
       "/switching": "/switching",
       "/result": "/result/",
     };
@@ -91,7 +91,6 @@ const BasicLayout = () => {
   };
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
-    console.log(key);
     navigate(key);
   };
 

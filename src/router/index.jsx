@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-// 页面组件
 import Login from "@/pages/Login/index";
 import Register from "@/pages/register/index";
 import Switching from "@/pages/Switching/index";
@@ -10,7 +9,7 @@ import Info from "@/pages/Info/index";
 import Home from "@/pages/Home/index";
 import PersonalInfo from "@/pages/PersonalInfo/index";
 import CourseTask from "@/pages/CourseTask/index";
-// 多级路由组件
+
 import AuthRoute from "./AuthRoute";
 import ClassInfo from "@/pages/Info/ClassInfo";
 import RoomInfo from "@/pages/Info/RoomInfo";
@@ -23,7 +22,21 @@ import Generation from "@/pages/Scheduling/Generation/index";
 import InlineSettings from "@/pages/Scheduling/InlineSettings/index";
 import Rules from "@/pages/Scheduling/Rules/index";
 import FixedClass from "@/pages/Scheduling/FixedClass/index";
+
+import ScheduleAdjustment from "@/pages/Result/ScheduleAdjustment";
+import ScheduleQualityAnalysis from "@/pages/Result/ScheduleQualityAnalysis";
+import ScheduleViewer from "@/pages/Result/ScheduleViewer";
 const router = createBrowserRouter([
+  // 登录注册路由
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/register",
+    element: <Register />,
+  },
+  // 独立页面路由
   {
     path: "/home",
     element: <Home />,
@@ -33,81 +46,6 @@ const router = createBrowserRouter([
     element: <Rules />,
   },
   {
-    path: "/",
-    element: <BasicLayout />,
-    children: [
-      {
-        path: "/info",
-        element: (
-          <AuthRoute>
-            <Info />
-          </AuthRoute>
-        ),
-        children: [
-          {
-            path: "classInfo",
-            element: <ClassInfo />,
-          },
-          {
-            path: "roomInfo",
-            element: <RoomInfo />,
-          },
-          {
-            path: "courseInfo",
-            element: <CourseInfo />,
-          },
-        ],
-      },
-      {
-        path: "/switching",
-        element: <Switching />,
-      },
-      {
-        path: "/scheduling",
-        element: <Scheduling />,
-        children: [
-          {
-            path: "/scheduling/timeConstrant",
-            element: <TimeConstrant />,
-          },
-          {
-            path: "/scheduling/fixedClass",
-            element: <FixedClass />,
-          },
-          {
-            path: "/scheduling/fixedRoom",
-            element: <FixedRoom />,
-          },
-          {
-            path: "/scheduling/preScheduling",
-            element: <PreScheduling />,
-          },
-          {
-            path: "/scheduling/generation",
-            element: <Generation />,
-          },
-          {
-            path: "/scheduling/inlineSettings",
-            element: <InlineSettings />,
-          },
-        ],
-      },
-
-      {
-        path: "/result",
-        element: <Result />,
-      },
-    ],
-  },
-  {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/register",
-    element: <Register />,
-  },
-  {
     path: "/personalInfo",
     element: <PersonalInfo />,
   },
@@ -115,5 +53,99 @@ const router = createBrowserRouter([
     path: "/courseTask",
     element: <CourseTask />,
   },
+  // 主布局路由
+  {
+    path: "/",
+    element: <BasicLayout />,
+    children: [
+      {
+        path: "info",
+        element: (
+          <AuthRoute>
+            <Info />
+          </AuthRoute>
+        ),
+        children: [
+          {
+            index: true,
+            element: <ClassInfo />,
+          },
+          {
+            path: "class",
+            element: <ClassInfo />,
+          },
+          {
+            path: "room",
+            element: <RoomInfo />,
+          },
+          {
+            path: "course",
+            element: <CourseInfo />,
+          },
+        ],
+      },
+      {
+        path: "switching",
+        element: <Switching />,
+      },
+      {
+        path: "scheduling",
+        element: <Scheduling />,
+        children: [
+          {
+            index: true,
+            element: <TimeConstrant />,
+          },
+          {
+            path: "time",
+            element: <TimeConstrant />,
+          },
+          {
+            path: "inline",
+            element: <InlineSettings />,
+          },
+          {
+            path: "fixed-class",
+            element: <FixedClass />,
+          },
+          {
+            path: "fixed-room",
+            element: <FixedRoom />,
+          },
+          {
+            path: "pre",
+            element: <PreScheduling />,
+          },
+          {
+            path: "generation",
+            element: <Generation />,
+          },
+        ],
+      },
+      {
+        path: "result",
+        element: <Result />,
+        children: [
+          {
+            index: true,
+            element: <ScheduleAdjustment />,
+          },
+          {
+            path: "adjustment",
+            element: <ScheduleAdjustment />,
+          },
+          {
+            path: "quality",
+            element: <ScheduleQualityAnalysis />,
+          },
+          {
+            path: "viewer",
+            element: <ScheduleViewer />,
+          },
+        ],
+      },
+    ],
+  },
 ]);
+
 export { router };

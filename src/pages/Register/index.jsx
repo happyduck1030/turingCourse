@@ -168,12 +168,12 @@ const Register = () => {
 
             <Form.Item
               label="邀请码"
+              name="inviteCode"
               hasFeedback
-              validateStatus="error"
               rules={[
                 {
                   required: true,
-                  message: "验证码错误",
+                  message: "请输入邀请码",
                 },
               ]}
             >
