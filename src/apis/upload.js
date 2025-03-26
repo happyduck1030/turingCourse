@@ -1,8 +1,9 @@
 import { request } from "@/utils/request";
 
-export const uploadClass = (file) => {
+export const uploadClass = (taskId, file) => {
   const formData = new FormData();
-  formData.append("file", file);
+  formData.append("taskId", taskId);
+  formData.append("classFile", file);
   return request({
     url: "/upload_file/class",
     method: "POST",
@@ -13,8 +14,9 @@ export const uploadClass = (file) => {
   });
 };
 
-export const uploadAvatar = (file) => {
+export const uploadAvatar = (taskId, file) => {
   const formData = new FormData();
+  formData.append("taskId", taskId);
   formData.append("file", file);
   return request({
     url: "/upload_file/avatar",
@@ -25,9 +27,10 @@ export const uploadAvatar = (file) => {
     data: formData,
   });
 };
-export const uploadClassroom = (file) => {
+export const uploadClassroom = (taskId, file) => {
   const formData = new FormData();
-  formData.append("file", file);
+  formData.append("taskId", taskId);
+  formData.append("classroomFile", file);
   return request({
     url: "/upload_file/classroom",
     method: "POST",
@@ -37,9 +40,10 @@ export const uploadClassroom = (file) => {
     data: formData,
   });
 };
-export const uploadCourse = (file) => {
+export const uploadCourse = (taskId, file) => {
   const formData = new FormData();
-  formData.append("file", file);
+  formData.append("taskId", taskId);
+  formData.append("courseFile", file);
   return request({
     url: "/upload_file/course  ",
     method: "POST",
@@ -49,9 +53,11 @@ export const uploadCourse = (file) => {
     data: formData,
   });
 };
-export const uploadStu = (file) => {
+export const uploadStu = (taskId, file) => {
   const formData = new FormData();
+  formData.append("taskId", taskId);
   formData.append("file", file);
+
   return request({
     url: "/upload_file/stu",
     method: "POST",
@@ -61,9 +67,11 @@ export const uploadStu = (file) => {
     data: formData,
   });
 };
-export const uploadTeacher = (file) => {
+export const uploadTeacher = (taskId, file) => {
   const formData = new FormData();
+  formData.append("taskId", taskId);
   formData.append("file", file);
+
   return request({
     url: "/upload_file/teacher",
     method: "POST",

@@ -20,6 +20,7 @@ export const logoutAPI = () => {
     method: "PUT",
   });
 };
+// 邮箱验证码
 export const getVerifyCodeAPI = (email) => {
   return request({
     url: "/user/verify/code",
@@ -39,13 +40,21 @@ export const getUserInfoAPI = () => {
 export const deleteAccountAPI = () => {
   return request({
     url: "/user/delete",
-    method: "PUT",
+    method: "DELETE",
   });
 };
-
+// 更改个人信息
 export const updateUserInfoAPI = (data) => {
   return request({
     url: "/user/update/adminInfo",
+    method: "PUT",
+    data,
+  });
+};
+// 更改密码
+export const updatePasswordAPI = (data) => {
+  return request({
+    url: "/user/update/password",
     method: "PUT",
     data,
   });

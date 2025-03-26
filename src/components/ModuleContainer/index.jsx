@@ -27,7 +27,7 @@ const ModuleContainer = ({ steps, current }) => {
         <Steps
           current={current}
           items={steps}
-          className="mb-4 [&_.ant-steps-item-active_.ant-steps-item-title]:!text-blue-600"
+          className="[&_.ant-steps-item-active_.ant-steps-item-title]:!text-blue-600"
           progressDot={customDot}
           onChange={handleStepClick}
         />
@@ -35,6 +35,7 @@ const ModuleContainer = ({ steps, current }) => {
       <Divider
         style={{
           borderColor: "#F5F5F5",
+          margin: 20,
         }}
       />
       <div className="flex-1 bg-gray-100 rounded-lg p-6">

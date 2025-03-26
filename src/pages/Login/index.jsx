@@ -1,10 +1,10 @@
 // 表单组件;
 import React from "react";
 import { SmileOutlined } from "@ant-design/icons";
-import { Form, Input, Button, Checkbox, message } from "antd";
+import { Form, Input, Button, Checkbox, message, Flex } from "antd";
 import { useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
-import { loginAPI } from "../../apis/user.js";
+import { getUserInfoAPI, loginAPI } from "../../apis/user.js";
 import { debounce } from "lodash";
 const formItemLayout = {
   labelCol: {
@@ -26,7 +26,7 @@ const formItemLayout = {
 };
 const Login = () => {
   const navigate = useNavigate();
-  const { token, setToken } = useUserStore();
+  const { setToken, setUserInfo } = useUserStore();
 
   // 提交表单登录
   const debounceLogin = debounce(async (values) => {
@@ -35,8 +35,15 @@ const Login = () => {
       console.log(res);
       if (res.code === 200) {
         setToken(res.data);
-        message.success("登陆成功");
-        navigate("/home");
+        try {
+          const userRes = await getUserInfoAPI();
+          setUserInfo(userRes.data);
+          console.log(userRes);
+          message.success("登陆成功");
+          navigate("/home");
+        } catch {
+          message.error("获取用户信息失败");
+        }
       } else {
         message.error(res.message || "登录失败");
       }
@@ -141,12 +148,18 @@ const Login = () => {
                 />
               </Form.Item>
 
-              <Form.Item
-                name="remember"
-                valuePropName="checked"
-                wrapperCol={{ offset: 6, span: 14 }}
-              >
-                <Checkbox>记住密码</Checkbox>
+              <Form.Item wrapperCol={{ offset: 6, span: 14 }}>
+                <Flex justify="space-between" align="center">
+                  <Form.Item name="remember" valuePropName="checked" noStyle>
+                    <Checkbox>记住密码</Checkbox>
+                  </Form.Item>
+                  <span
+                    className="text-blue-500 cursor-pointer hover:text-blue-700"
+                    onClick={() => navigate("/forgetPassword")}
+                  >
+                    忘记密码？
+                  </span>
+                </Flex>
               </Form.Item>
 
               <Form.Item wrapperCol={{ offset: 6, span: 14 }}>

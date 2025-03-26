@@ -27,6 +27,8 @@ import {
 import { useNavigate, useLocation } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 import { createTaskAPI } from "../../apis/task";
+import { deleteAccountAPI } from "../../apis/user";
+
 // 下拉菜单
 const items = [
   {
@@ -64,7 +66,7 @@ const items1 = [
 const CourseTask = () => {
   const userName = "13324831122";
   // 下拉菜单
-  const { logout } = useUserStore();
+  const { logout, setToken, setUserInfo } = useUserStore();
   const navigate = useNavigate();
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
@@ -72,18 +74,48 @@ const CourseTask = () => {
   };
   const location = useLocation();
   const selectedKey = "/" + location.pathname.split("/")[1];
-  const handleDropDownClick = ({ key }) => {
-    if (key === "3") {
-      try {
-        logout();
-        message.success("退出成功");
-        navigate("/login");
-      } catch {
-        message.error("退出失败");
-      }
-    }
-    if (key === "2") {
-      navigate("/personalInfo");
+  const handleDropDownClick = async ({ key }) => {
+    switch (key) {
+      case "4":
+        Modal.confirm({
+          title: "确认注销账号",
+          content: "注销后账号将被永久删除，所有数据将无法恢复，是否继续？",
+          okText: "确认注销",
+          cancelText: "取消",
+          okButtonProps: {
+            danger: true,
+          },
+          async onOk() {
+            try {
+              const delRes = await deleteAccountAPI();
+              console.log(delRes);
+              if (delRes.code === 200) {
+                localStorage.removeItem("rememberedUser");
+                setToken(null);
+                setUserInfo(null);
+                message.error("注销账号成功");
+                navigate("/login");
+              }
+            } catch {
+              message.error("注销账号失败");
+            }
+          },
+        });
+        break;
+      case "3":
+        try {
+          await logout();
+          message.success("退出成功");
+          navigate("/login");
+        } catch {
+          message.error("退出失败");
+        }
+        break;
+      case "2":
+        navigate("/personalInfo");
+        break;
+      default:
+        break;
     }
   };
   // 表格列配置
@@ -175,11 +207,15 @@ const CourseTask = () => {
 
   const handleModalOk = async () => {
     try {
-      // const values = await form.validateFields();
-      // await createTaskAPI(values);
-      // setIsModalOpen(false);
-      // form.resetFields();
-      navigate("/info/class");
+      const values = await form.validateFields();
+      const res = await createTaskAPI(values);
+      console.log(res);
+      if (res.code === 200) {
+        setIsModalOpen(false);
+        form.resetFields();
+        localStorage.setItem("currentTaskId", res.data);
+        navigate("/info/room");
+      }
     } catch (error) {
       message.error("创建新排课任务失败" + error);
     }
@@ -239,7 +275,7 @@ const CourseTask = () => {
                 >
                   <Form form={form} layout="vertical">
                     <Form.Item
-                      name="name"
+                      name="taskName"
                       label="任务名称"
                       rules={[
                         { required: true, message: "请输入任务名称" },
@@ -249,7 +285,7 @@ const CourseTask = () => {
                       <Input placeholder="请输入任务名称" />
                     </Form.Item>
                     <Form.Item
-                      name="description"
+                      name="taskDesc"
                       label="任务描述"
                       rules={[{ max: 50, message: "描述不能超过50个字符" }]}
                     >

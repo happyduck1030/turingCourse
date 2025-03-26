@@ -15,6 +15,7 @@ import {
   Space,
   Avatar,
   message,
+  Modal,
 } from "antd";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
@@ -80,6 +81,7 @@ const items2 = [
 
 const BasicLayout = () => {
   const navigate = useNavigate();
+
   // sider路由跳转
   const handleMenuClick = ({ key }) => {
     const defaultSubRoutes = {
@@ -101,17 +103,34 @@ const BasicLayout = () => {
   const userName = "13324831122";
 
   // 下拉菜单
-  const { logout } = useUserStore();
+  const { logout, setToken, setUserInfo } = useUserStore();
   const handleDropDownClick = async ({ key }) => {
     switch (key) {
       case "4":
-        // try {
-        //   await deleteAccountAPI();
-        //   message.error("注销账号成功");
-        //   navigate("/login");
-        // } catch {
-        //   message.error("注销账号失败");
-        // }
+        Modal.confirm({
+          title: "确认注销账号",
+          content: "注销后账号将被永久删除，所有数据将无法恢复，是否继续？",
+          okText: "确认注销",
+          cancelText: "取消",
+          okButtonProps: {
+            danger: true,
+          },
+          async onOk() {
+            try {
+              const delRes = await deleteAccountAPI();
+              console.log(delRes);
+              if (delRes.code === 200) {
+                localStorage.removeItem("rememberedUser");
+                setToken(null);
+                setUserInfo(null);
+                message.error("注销账号成功");
+                navigate("/login");
+              }
+            } catch {
+              message.error("注销账号失败");
+            }
+          },
+        });
         break;
       case "3":
         try {
@@ -164,7 +183,8 @@ const BasicLayout = () => {
         <div className="px-12 flex-1 flex flex-col">
           <Breadcrumb
             className="my-4"
-            items={[{ title: "首页" }, { title: "智能调课" }]}
+            // className="my-6"
+            items={[{ title: "排课任务" }, { title: "智能调课" }]}
           />
           <Layout className="flex-1 bg-white rounded-lg">
             <Sider className="bg-white flex flex-col" width={200}>
@@ -194,9 +214,9 @@ const BasicLayout = () => {
             </Content>
           </Layout>
         </div>
-        <Footer className="text-center">
+        {/* <Footer className="text-center">
           云选课 ©{new Date().getFullYear()} Created by Turing
-        </Footer>
+        </Footer> */}
       </Layout>
     </div>
   );

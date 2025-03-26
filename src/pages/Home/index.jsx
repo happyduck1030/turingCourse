@@ -4,9 +4,10 @@ import {
   SettingOutlined,
   AntDesignOutlined,
 } from "@ant-design/icons";
-import { Layout, Menu, Dropdown, Space, Avatar, message } from "antd";
+import { Layout, Menu, Dropdown, Space, Avatar, message, Modal } from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
+import { deleteAccountAPI } from "../../apis/user";
 // 下拉菜单
 const items = [
   {
@@ -44,7 +45,7 @@ const items1 = [
 const Home = () => {
   const userName = "13324831122";
   // 下拉菜单
-  const { logout } = useUserStore();
+  const { logout, setToken, setUserInfo } = useUserStore();
   const navigate = useNavigate();
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
@@ -52,18 +53,49 @@ const Home = () => {
   };
   const location = useLocation();
   const selectedKey = "/" + location.pathname.split("/")[1];
-  const handleDropDownClick = ({ key }) => {
-    if (key === "3") {
-      try {
-        logout();
-        message.success("退出成功");
-        navigate("/login");
-      } catch {
-        message.error("退出失败");
-      }
-    }
-    if (key === "2") {
-      navigate("/personalInfo");
+
+  const handleDropDownClick = async ({ key }) => {
+    switch (key) {
+      case "4":
+        Modal.confirm({
+          title: "确认注销账号",
+          content: "注销后账号将被永久删除，所有数据将无法恢复，是否继续？",
+          okText: "确认注销",
+          cancelText: "取消",
+          okButtonProps: {
+            danger: true,
+          },
+          async onOk() {
+            try {
+              const delRes = await deleteAccountAPI();
+              console.log(delRes);
+              if (delRes.code === 200) {
+                localStorage.removeItem("rememberedUser");
+                setToken(null);
+                setUserInfo(null);
+                message.error("注销账号成功");
+                navigate("/login");
+              }
+            } catch {
+              message.error("注销账号失败");
+            }
+          },
+        });
+        break;
+      case "3":
+        try {
+          await logout();
+          message.success("退出成功");
+          navigate("/login");
+        } catch {
+          message.error("退出失败");
+        }
+        break;
+      case "2":
+        navigate("/personalInfo");
+        break;
+      default:
+        break;
     }
   };
   return (

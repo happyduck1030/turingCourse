@@ -120,33 +120,33 @@ const PersonalInfo = () => {
   }, [setUserInfo]);
 
   // 节流获取验证码
-  const [countdown, setCountdown] = useState(0);
-  const throttleGetCode = throttle(async () => {
-    try {
-      const email = form.getFieldValue("email");
-      if (!email) {
-        return message.error("请先输入邮箱地址");
-      }
-      if (countdown > 0) {
-        return;
-      }
-      const res = await getVerifyCodeAPI({ email: email });
-      message.success("验证码已发送," + res.message + res.data);
+  // const [countdown, setCountdown] = useState(0);
+  // const throttleGetCode = throttle(async () => {
+  //   try {
+  //     const email = form.getFieldValue("email");
+  //     if (!email) {
+  //       return message.error("请先输入邮箱地址");
+  //     }
+  //     if (countdown > 0) {
+  //       return;
+  //     }
+  //     const res = await getVerifyCodeAPI({ email: email });
+  //     message.success("验证码已发送," + res.message + res.data);
 
-      setCountdown(60);
-      const timer = setInterval(() => {
-        setCountdown((prev) => {
-          if (prev <= 1) {
-            clearInterval(timer);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    } catch (error) {
-      message.error("验证码发送失败" + error);
-    }
-  });
+  //     setCountdown(60);
+  //     const timer = setInterval(() => {
+  //       setCountdown((prev) => {
+  //         if (prev <= 1) {
+  //           clearInterval(timer);
+  //           return 0;
+  //         }
+  //         return prev - 1;
+  //       });
+  //     }, 1000);
+  //   } catch (error) {
+  //     message.error("验证码发送失败" + error);
+  //   }
+  // });
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
       <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
@@ -205,24 +205,28 @@ const PersonalInfo = () => {
             }
             className="shadow-md"
           >
-            {/*  <Descriptions bordered column={2}>
-              <Descriptions.Item label="用户名" span={2}>
-                {userInfo.username}
-              </Descriptions.Item>
-              <Descriptions.Item label="邮箱" span={2}>
-                {userInfo.email}
-              </Descriptions.Item>
-              <Descriptions.Item label="id">{userInfo.id}</Descriptions.Item>
-              <Descriptions.Item label="学校名称">
-                {userInfo.schoolName}
-              </Descriptions.Item>
-              <Descriptions.Item label="学校代码">
-                {userInfo.schoolCode}
-              </Descriptions.Item>
-              <Descriptions.Item label="学校地址" span={2}>
-                {userInfo.schoolAddress}
-              </Descriptions.Item>
-            </Descriptions>*/}
+            {userInfo ? (
+              <Descriptions bordered column={2}>
+                <Descriptions.Item label="用户名" span={2}>
+                  {userInfo.username}
+                </Descriptions.Item>
+                <Descriptions.Item label="邮箱" span={2}>
+                  {userInfo.email}
+                </Descriptions.Item>
+                <Descriptions.Item label="id">{userInfo.id}</Descriptions.Item>
+                <Descriptions.Item label="学校名称">
+                  {userInfo.schoolName}
+                </Descriptions.Item>
+                <Descriptions.Item label="学校代码">
+                  {userInfo.schoolCode}
+                </Descriptions.Item>
+                <Descriptions.Item label="学校地址" span={2}>
+                  {userInfo.schoolAddress}
+                </Descriptions.Item>
+              </Descriptions>
+            ) : (
+              <div>加载中.........</div>
+            )}
           </Card>
 
           <Modal

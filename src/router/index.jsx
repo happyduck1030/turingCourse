@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import Login from "@/pages/Login/index";
 import Register from "@/pages/register/index";
+import ForgetPassword from "@/pages/ForgetPassword/index";
 import Switching from "@/pages/Switching/index";
 import Result from "@/pages/Result/index";
 import Scheduling from "@/pages/Scheduling/index";
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
   {
     path: "/register",
     element: <Register />,
+  },
+  {
+    path: "/forgetPassword",
+    element: <ForgetPassword />,
   },
   {
     path: "/home",

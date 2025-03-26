@@ -99,11 +99,17 @@ const Uploading = ({ onUploadSuccess, uploadAPI }) => {
             ellipsis: true,
           }));
           try {
-            const res = await uploadAPI();
+            const taskId = localStorage.getItem("currentTaskId");
+            if (!taskId) {
+              message.error("请先创建排课任务");
+            }
+            const res = await uploadAPI("0", file);
+            // const res = await uploadAPI(taskId, file);
+
             // 将数据传递给父组件
             onUploadSuccess(jsonData, cols);
-            // message.success("上传成功！");
-            console.log("upload组件打印上传数据" + JSON.stringify(jsonData));
+            message.success("上传成功！");
+            // console.log("upload组件打印上传数据" + JSON.stringify(jsonData));
             console.log("调用上传API" + JSON.stringify(res));
           } catch {
             message.error("上传失败！");
