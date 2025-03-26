@@ -2,6 +2,7 @@ import React from "react";
 import { Table, message, Button } from "antd";
 import Uploading from "@/components/Uploading/index";
 import useInfoStore from "../../../stores/modules/infoStore";
+import { uploadClassroom } from "@/apis/upload";
 const RoomInfo = () => {
   const { roomData, setRoomData } = useInfoStore();
   // 更新数据
@@ -29,7 +30,10 @@ const RoomInfo = () => {
   return (
     <div className="bg-white min-h-[420px] rounded-lg p-4 flex flex-col">
       <div className="flex gap-2 mb-4">
-        <Uploading onUploadSuccess={handleUploadSuccess} />
+        <Uploading
+          onUploadSuccess={handleUploadSuccess}
+          uploadAPI={uploadClassroom}
+        />
         <Button
           danger
           onClick={handleClearData}

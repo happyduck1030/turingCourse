@@ -1,11 +1,11 @@
 // 表单组件;
 import React from "react";
 import { SmileOutlined } from "@ant-design/icons";
-import { Form, Input, Button } from "antd";
+import { Form, Input, Button, Checkbox, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 import { loginAPI } from "../../apis/user.js";
-import { message } from "antd";
+import { debounce } from "lodash";
 const formItemLayout = {
   labelCol: {
     xs: {
@@ -26,23 +26,46 @@ const formItemLayout = {
 };
 const Login = () => {
   const navigate = useNavigate();
-  const { setToken, setUserInfo } = useUserStore();
-  const onFinish = async (values) => {
+  const { token, setToken } = useUserStore();
+
+  // 提交表单登录
+  const debounceLogin = debounce(async (values) => {
     try {
-      // const res = await loginAPI(values);
-      // if (res.code === 200) {
-      //   setToken(res.data.token);
-      //   setUserInfo(res.data.userInfo);
-      //   message.success("登陆成功");
-      //   navigate("/");
-      // } else {
-      //   message.error(res.message || "登录失败");
-      // }
-      navigate("/info/classInfo");
+      const res = await loginAPI(values);
+      console.log(res);
+      if (res.code === 200) {
+        setToken(res.data);
+        message.success("登陆成功");
+        navigate("/home");
+      } else {
+        message.error(res.message || "登录失败");
+      }
+
+      if (values.remember) {
+        localStorage.setItem(
+          "rememberedUser",
+          JSON.stringify({
+            account: values.account,
+            password: values.password,
+          })
+        );
+      } else {
+        localStorage.removeItem("rememberedUser");
+      }
     } catch (error) {
       message.error("登录失败" + error + "请重试");
     }
-  };
+  }, 1000);
+
+  // 记住账号密码
+  const [form] = Form.useForm();
+  React.useEffect(() => {
+    const rememberedUser = localStorage.getItem("rememberedUser");
+    if (rememberedUser) {
+      const { account, password } = JSON.parse(rememberedUser);
+      form.setFieldsValue({ account, password, remember: true });
+    }
+  }, [form]);
   return (
     <div className="bg-gray-100 min-h-screen px-4 sm:px-6 md:px-8 lg:px-10">
       <div
@@ -62,12 +85,13 @@ const Login = () => {
           />
           <Form
             {...formItemLayout}
-            className="max-w-[600px] flex flex-col justify-center flex-1"
-            onFinish={onFinish}
+            className="max-w-[600px] flex-1 flex flex-col justify-center mt-20"
+            onFinish={debounceLogin}
+            form={form}
           >
-            <div>
+            <div className="flex flex-col justify-center flex-1 pt-10">
               <Form.Item
-                name="username"
+                name="account"
                 label="账号"
                 hasFeedback
                 rules={[
@@ -80,8 +104,8 @@ const Login = () => {
                     message: "账号只能包含数字",
                   },
                   {
-                    min: 6,
-                    message: "账号长度不能小于6位",
+                    min: 2,
+                    message: "账号长度不能小于2位",
                   },
                   {
                     max: 20,
@@ -102,11 +126,6 @@ const Login = () => {
                     message: "请输入密码",
                   },
                   {
-                    pattern:
-                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-                    message: "密码必须包含大小写字母、数字和特殊字符",
-                  },
-                  {
                     min: 6,
                     message: "密码长度不能小于6位",
                   },
@@ -120,6 +139,14 @@ const Login = () => {
                   placeholder="请输入密码"
                   prefix={<SmileOutlined />}
                 />
+              </Form.Item>
+
+              <Form.Item
+                name="remember"
+                valuePropName="checked"
+                wrapperCol={{ offset: 6, span: 14 }}
+              >
+                <Checkbox>记住密码</Checkbox>
               </Form.Item>
 
               <Form.Item wrapperCol={{ offset: 6, span: 14 }}>

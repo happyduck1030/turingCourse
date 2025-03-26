@@ -67,8 +67,8 @@ const Home = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
-      <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
+    <div className="min-h-screen">
+      <Layout className="h-screen">
         <Header className="flex items-center">
           <div className="demo-logo" />
           <Menu
@@ -102,7 +102,7 @@ const Home = () => {
         <Content
           className="flex-1 relative"
           style={{
-            minHeight: 0, // 修改这里
+            minHeight: 0,
             backgroundImage: `url('/src/assets/homeImg.png')`,
             backgroundSize: "100% 100%",
             backgroundPosition: "center",
@@ -110,7 +110,7 @@ const Home = () => {
             backgroundColor: "#f0f2f5",
           }}
         ></Content>
-        <Footer className="text-center flex-shrink-0">
+        <Footer className="text-center">
           云选课 ©{new Date().getFullYear()} Created by Turing
         </Footer>
       </Layout>

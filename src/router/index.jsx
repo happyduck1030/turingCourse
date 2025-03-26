@@ -9,6 +9,7 @@ import Info from "@/pages/Info/index";
 import Home from "@/pages/Home/index";
 import PersonalInfo from "@/pages/PersonalInfo/index";
 import CourseTask from "@/pages/CourseTask/index";
+import NotFound from "@/pages/NotFound";
 
 import AuthRoute from "./AuthRoute";
 import ClassInfo from "@/pages/Info/ClassInfo";
@@ -27,7 +28,10 @@ import ScheduleAdjustment from "@/pages/Result/ScheduleAdjustment";
 import ScheduleQualityAnalysis from "@/pages/Result/ScheduleQualityAnalysis";
 import ScheduleViewer from "@/pages/Result/ScheduleViewer";
 const router = createBrowserRouter([
-  // 登录注册路由
+  {
+    path: "/",
+    element: <Login />,
+  },
   {
     path: "/login",
     element: <Login />,
@@ -36,27 +40,39 @@ const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
-  // 独立页面路由
   {
     path: "/home",
-    element: <Home />,
-  },
-  {
-    path: "/rules",
-    element: <Rules />,
-  },
-  {
-    path: "/personalInfo",
-    element: <PersonalInfo />,
+    element: (
+      <AuthRoute>
+        <Home />
+      </AuthRoute>
+    ),
   },
   {
     path: "/courseTask",
-    element: <CourseTask />,
+    element: (
+      <AuthRoute>
+        <CourseTask />
+      </AuthRoute>
+    ),
+  },
+  {
+    path: "/personalInfo",
+    element: (
+      <AuthRoute>
+        <PersonalInfo />
+      </AuthRoute>
+    ),
   },
   // 主布局路由
   {
+    // path: "/basiclayout",
     path: "/",
-    element: <BasicLayout />,
+    element: (
+      <AuthRoute>
+        <BasicLayout />
+      </AuthRoute>
+    ),
     children: [
       {
         path: "info",
@@ -68,19 +84,35 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <ClassInfo />,
+            element: (
+              <AuthRoute>
+                <ClassInfo />
+              </AuthRoute>
+            ),
           },
           {
             path: "class",
-            element: <ClassInfo />,
+            element: (
+              <AuthRoute>
+                <ClassInfo />
+              </AuthRoute>
+            ),
           },
           {
             path: "room",
-            element: <RoomInfo />,
+            element: (
+              <AuthRoute>
+                <RoomInfo />
+              </AuthRoute>
+            ),
           },
           {
             path: "course",
-            element: <CourseInfo />,
+            element: (
+              <AuthRoute>
+                <CourseInfo />
+              </AuthRoute>
+            ),
           },
         ],
       },
@@ -145,6 +177,11 @@ const router = createBrowserRouter([
         ],
       },
     ],
+  },
+  // 404
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 

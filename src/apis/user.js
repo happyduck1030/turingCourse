@@ -1,26 +1,52 @@
-import { request } from '@/utils/request';
+import { request } from "@/utils/request";
 
-// 登录接口
 export const loginAPI = (data) => {
   return request({
-    url: '/api/user/login',
-    method: 'POST',
-    data
+    url: "/user/login",
+    method: "POST",
+    data,
   });
 };
-
-// 获取用户信息接口
-export const getUserInfoAPI = () => {
+export const registerAPI = (data) => {
   return request({
-    url: '/api/user/info',
-    method: 'GET'
+    url: "/user/register",
+    method: "POST",
+    data,
   });
 };
-
-// 登出接口
 export const logoutAPI = () => {
   return request({
-    url: '/api/user/logout',
-    method: 'POST'
+    url: "/user/logout",
+    method: "PUT",
+  });
+};
+export const getVerifyCodeAPI = (email) => {
+  return request({
+    url: "/user/verify/code",
+    method: "GET",
+    params: email,
+  });
+};
+
+// 个人信息页面获取信息
+export const getUserInfoAPI = () => {
+  return request({
+    url: "/user/info",
+    method: "GET",
+  });
+};
+// 注销
+export const deleteAccountAPI = () => {
+  return request({
+    url: "/user/delete",
+    method: "PUT",
+  });
+};
+
+export const updateUserInfoAPI = (data) => {
+  return request({
+    url: "/user/update/adminInfo",
+    method: "PUT",
+    data,
   });
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   DownOutlined,
   SettingOutlined,
@@ -21,9 +21,12 @@ import {
   Input,
   Table,
   Tag,
+  Modal,
+  Form,
 } from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
+import { createTaskAPI } from "../../apis/task";
 // 下拉菜单
 const items = [
   {
@@ -164,9 +167,26 @@ const CourseTask = () => {
       user: "张某",
     },
   ];
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [form] = Form.useForm();
+  const handleCreateTask = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleModalOk = async () => {
+    try {
+      // const values = await form.validateFields();
+      // await createTaskAPI(values);
+      // setIsModalOpen(false);
+      // form.resetFields();
+      navigate("/info/class");
+    } catch (error) {
+      message.error("创建新排课任务失败" + error);
+    }
+  };
   return (
-    <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
-      <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
+    <div className="min-h-screen">
+      <Layout className="h-screen">
         <Header className="flex items-center">
           <div className="demo-logo" />
           <Menu
@@ -198,27 +218,65 @@ const CourseTask = () => {
           </Dropdown>
         </Header>
         <Content className="p-6">
-          <div className="flex justify-between mb-4">
-            <div className="flex gap-4">
-              <Button type="primary" icon={<PlusOutlined />}>
-                新增排课任务
-              </Button>
-              <Input
-                placeholder="输入任务名称"
-                prefix={<SearchOutlined />}
-                style={{ width: 200 }}
+          <div className="flex justify-center">
+            <div className="w-[80%]">
+              <div className="flex gap-4 mb-4">
+                <Button
+                  onClick={handleCreateTask}
+                  type="primary"
+                  icon={<PlusOutlined />}
+                >
+                  新增排课任务
+                </Button>
+                <Modal
+                  title="新建排课任务"
+                  open={isModalOpen}
+                  onOk={handleModalOk}
+                  onCancel={() => {
+                    setIsModalOpen(false);
+                    form.resetFields();
+                  }}
+                >
+                  <Form form={form} layout="vertical">
+                    <Form.Item
+                      name="name"
+                      label="任务名称"
+                      rules={[
+                        { required: true, message: "请输入任务名称" },
+                        { max: 15, message: "名称不能超过15个字符" },
+                      ]}
+                    >
+                      <Input placeholder="请输入任务名称" />
+                    </Form.Item>
+                    <Form.Item
+                      name="description"
+                      label="任务描述"
+                      rules={[{ max: 50, message: "描述不能超过50个字符" }]}
+                    >
+                      <Input.TextArea
+                        placeholder="请输入任务描述（选填）"
+                        rows={4}
+                      />
+                    </Form.Item>
+                  </Form>
+                </Modal>
+                <Input
+                  placeholder="输入任务名称"
+                  prefix={<SearchOutlined />}
+                  style={{ width: 200 }}
+                />
+              </div>
+              <Table
+                columns={columns}
+                dataSource={data}
+                bordered
+                pagination={{
+                  position: ["bottomCenter"],
+                  pageSize: 10,
+                }}
               />
             </div>
           </div>
-          <Table
-            columns={columns}
-            dataSource={data}
-            bordered
-            pagination={{
-              position: ["bottomCenter"],
-              pageSize: 10,
-            }}
-          />
         </Content>
         <Footer className="text-center flex-shrink-0">
           云选课 ©{new Date().getFullYear()} Created by Turing

@@ -18,6 +18,7 @@ import {
 } from "antd";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
+import { deleteAccountAPI } from "../../apis/user";
 // 下拉菜单
 const items = [
   {
@@ -101,18 +102,31 @@ const BasicLayout = () => {
 
   // 下拉菜单
   const { logout } = useUserStore();
-  const handleDropDownClick = ({ key }) => {
-    if (key === "3") {
-      try {
-        logout();
-        message.success("退出成功");
-        navigate("/login");
-      } catch {
-        message.error("退出失败");
-      }
-    }
-    if (key === "2") {
-      navigate("/personalInfo");
+  const handleDropDownClick = async ({ key }) => {
+    switch (key) {
+      case "4":
+        // try {
+        //   await deleteAccountAPI();
+        //   message.error("注销账号成功");
+        //   navigate("/login");
+        // } catch {
+        //   message.error("注销账号失败");
+        // }
+        break;
+      case "3":
+        try {
+          await logout();
+          message.success("退出成功");
+          navigate("/login");
+        } catch {
+          message.error("退出失败");
+        }
+        break;
+      case "2":
+        navigate("/personalInfo");
+        break;
+      default:
+        break;
     }
   };
   return (
