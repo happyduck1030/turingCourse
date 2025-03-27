@@ -149,9 +149,9 @@ const BasicLayout = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
-      <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)]">
-        <Header className="flex items-center">
+    <div className="min-h-screen bg-gray-100">
+      <Layout className="min-h-screen">
+        <Header className="flex items-center px-6">
           <div className="demo-logo" />
           <Menu
             theme="dark"
@@ -180,43 +180,46 @@ const BasicLayout = () => {
             </a>
           </Dropdown>
         </Header>
-        <div className="px-12 flex-1 flex flex-col">
-          <Breadcrumb
-            className="my-4"
-            // className="my-6"
-            items={[{ title: "排课任务" }, { title: "智能调课" }]}
-          />
-          <Layout className="flex-1 bg-white rounded-lg">
-            <Sider className="bg-white flex flex-col" width={200}>
-              <div className="flex justify-center">
-                <img
-                  className="w-[127px] h-[127px]"
-                  src="/src/assets/icon.png"
-                  alt=""
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <div className="max-w-7xl mx-auto w-full px-6">
+            <Breadcrumb
+              className="px-12 py-2"
+              items={[{ title: "排课任务" }, { title: "智能调课" }]}
+            />
+            <Layout className="flex-1">
+              <Sider
+                className="bg-white flex flex-col overflow-hidden"
+                width={200}
+              >
+                <div className="flex justify-center p-4">
+                  <img
+                    className="w-[127px] h-[127px]"
+                    src="/src/assets/icon.png"
+                    alt=""
+                  />
+                </div>
+                <Menu
+                  mode="inline"
+                  defaultSelectedKeys={["info"]}
+                  theme="light"
+                  className="flex-1 overflow-y-auto"
+                  style={{
+                    gap: "8px",
+                  }}
+                  items={items2}
+                  onClick={handleMenuClick}
+                  selectedKeys={selectedKey}
                 />
-              </div>
-              <Menu
-                mode="inline"
-                defaultSelectedKeys={["info"]}
-                theme="light"
-                className="flex-1 flex flex-col py-4"
-                style={{
-                  gap: "8px",
-                }}
-                items={items2}
-                onClick={handleMenuClick}
-                selectedKeys={selectedKey}
-              />
-            </Sider>
-            <Content className="px-6 flex flex-col">
-              {/* 二级路由出口 */}
-              <Outlet />
-            </Content>
-          </Layout>
+              </Sider>
+              <Content className="bg-white p-6 mx-6  rounded-lg overflow-auto">
+                <Outlet />
+              </Content>
+            </Layout>
+          </div>
         </div>
-        {/* <Footer className="text-center">
+        <Footer className="text-center">
           云选课 ©{new Date().getFullYear()} Created by Turing
-        </Footer> */}
+        </Footer>
       </Layout>
     </div>
   );

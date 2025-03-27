@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   DownOutlined,
   SettingOutlined,
@@ -25,9 +25,13 @@ import {
   Form,
 } from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
+import dayjs from "dayjs";
+
 import useUserStore from "../../stores/modules/userStore";
 import { createTaskAPI } from "../../apis/task";
 import { deleteAccountAPI } from "../../apis/user";
+import { searchTaskAPI } from "../../apis/task";
+import { publishTaskAPI, copyTaskAPI, deleteTaskAPI } from "../../apis/task";
 
 // 下拉菜单
 const items = [
@@ -64,10 +68,10 @@ const items1 = [
 ];
 
 const CourseTask = () => {
-  const userName = "13324831122";
   // 下拉菜单
-  const { logout, setToken, setUserInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, userInfo } = useUserStore();
   const navigate = useNavigate();
+  const userName = userInfo.username;
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
     navigate(key);
@@ -122,83 +126,129 @@ const CourseTask = () => {
   const columns = [
     {
       title: "名称",
-      dataIndex: "name",
-      key: "name",
+      dataIndex: "taskName",
+      key: "taskName",
+      align: "center",
     },
     {
       title: "状态",
       dataIndex: "status",
       key: "status",
+      align: "center",
       render: (status) => (
-        <Tag color={status === "未完成" ? "red" : "green"}>{status}</Tag>
+        <Tag color={status === "0" ? "red" : "green"}>
+          {status === "0" ? "未完成" : "已完成"}
+        </Tag>
       ),
     },
     {
       title: "创建时间",
       dataIndex: "createTime",
       key: "createTime",
+      align: "center",
+      render: (timeStamp) => {
+        return dayjs(timeStamp).format("YYYY-MM-DD HH:mm:ss");
+      },
     },
     {
       title: "最后更新时间",
-      dataIndex: "updateTime",
-      key: "updateTime",
+      dataIndex: "lastTime",
+      key: "lastTime",
+      align: "center",
+      render: (timeStamp) => {
+        return dayjs(timeStamp).format("YYYY-MM-DD HH:mm:ss");
+      },
     },
     {
       title: "用户",
-      dataIndex: "user",
-      key: "user",
+      dataIndex: "username",
+      key: "username",
+      align: "center",
     },
     {
       title: "操作",
       key: "action",
-      render: () => (
+      align: "center",
+      render: (_, record) => (
         <Space size="middle">
-          <Button type="link" icon={<PlayCircleOutlined />}>
-            排课
-          </Button>
-          <Button type="link" icon={<SendOutlined />}>
-            发布
-          </Button>
-          <Button type="link" icon={<CopyOutlined />}>
-            复用
-          </Button>
-          <Dropdown
-            menu={{
-              items: [
-                { key: "1", label: "修改" },
-                { key: "2", label: "删除" },
-                { key: "3", label: "其他" },
-              ],
+          <Button
+            type="link"
+            icon={<SendOutlined />}
+            onClick={async () => {
+              try {
+                const res = await publishTaskAPI({
+                  task_id: record.id,
+                  schoolCode: userInfo.schoolCode,
+                  type: 0,
+                });
+                console.log(res);
+                if (res.code === 200) {
+                  message.success("发布任务成功");
+                } else {
+                  message.error("发布任务失败");
+                }
+              } catch {
+                message.error("发布任务失败");
+              }
             }}
           >
-            <Button type="link">
-              <MoreOutlined />
-            </Button>
-          </Dropdown>
+            发布
+          </Button>
+          <Button
+            type="link"
+            icon={<CopyOutlined />}
+            onClick={async () => {
+              try {
+                console.log(record.id);
+                const res = await copyTaskAPI(record.id);
+                if (res.code === 200) {
+                  message.success("复用任务成功");
+                } else {
+                  message.error("复用任务失败");
+                }
+                console.log(res);
+              } catch {
+                message.error("复用任务失败");
+              }
+            }}
+          >
+            复用
+          </Button>
+          <Button
+            danger
+            type="link"
+            icon={<PlayCircleOutlined />}
+            onClick={async () => {
+              Modal.confirm({
+                title: "确认删除",
+                content: "确认删除该项排课任务吗？",
+                okText: "确认删除",
+                cancelText: "取消",
+                okButtonProps: {
+                  danger: true,
+                },
+                onOk: async () => {
+                  try {
+                    const res = await deleteTaskAPI(record.id);
+                    console.log(res);
+                    if (res.code === 200) {
+                      message.success("删除任务成功");
+                      fetchData();
+                    }
+                  } catch {
+                    message.error("删除任务失败");
+                  }
+                },
+              });
+            }}
+          >
+            删除
+          </Button>
         </Space>
       ),
     },
   ];
-
-  // 示例数据
-  const data = [
-    {
-      key: "1",
-      name: "数计院排课任务",
-      status: "未完成",
-      createTime: "2025-02-16 20:04",
-      updateTime: "2025-02-16 20:04",
-      user: "张某",
-    },
-    {
-      key: "2",
-      name: "点院排课任务",
-      status: "已完成",
-      createTime: "2025-02-16 20:04",
-      updateTime: "2025-02-16 20:04",
-      user: "张某",
-    },
-  ];
+  // 创建排课任务
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
   const handleCreateTask = () => {
@@ -220,6 +270,24 @@ const CourseTask = () => {
       message.error("创建新排课任务失败" + error);
     }
   };
+  // 示例数据
+  const [data, setData] = useState([]);
+  const fetchData = async () => {
+    try {
+      const res = await searchTaskAPI({
+        page: 1,
+        size: 10,
+      });
+      if (res.code === 200) {
+        setData(res.data.rows);
+      }
+    } catch {
+      message.error("获取任务列表失败");
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, []);
   return (
     <div className="min-h-screen">
       <Layout className="h-screen">

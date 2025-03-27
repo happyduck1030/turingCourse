@@ -43,10 +43,11 @@ const items1 = [
 ];
 
 const Home = () => {
-  const userName = "13324831122";
   // 下拉菜单
-  const { logout, setToken, setUserInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, userInfo } = useUserStore();
   const navigate = useNavigate();
+  const userName = userInfo.username;
+
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
     navigate(key);

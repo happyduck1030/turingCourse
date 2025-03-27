@@ -83,24 +83,12 @@ const PersonalInfo = () => {
     }
   };
 
-  // ！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [form] = Form.useForm();
-
-  const handleModifyInfo = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleModalOk = async () => {
-    try {
-      const values = await updateUserInfoAPI();
-      console.log("修改的信息：", values);
-      message.success("申请修改成功");
-      setIsModalOpen(false);
-    } catch (error) {
-      message.error("请检查表单信息" + error);
-    }
-  };
+  // 添加状态控制编辑模式
+  const [editMode, setEditMode] = useState({
+    username: false,
+    email: false,
+  });
+  const [editForm] = Form.useForm();
   // ！！！！！！！！！！！！！！！！！！！！！！！！！
   useEffect(() => {
     const fetchUserInfo = async () => {
@@ -120,33 +108,36 @@ const PersonalInfo = () => {
   }, [setUserInfo]);
 
   // 节流获取验证码
-  // const [countdown, setCountdown] = useState(0);
-  // const throttleGetCode = throttle(async () => {
-  //   try {
-  //     const email = form.getFieldValue("email");
-  //     if (!email) {
-  //       return message.error("请先输入邮箱地址");
-  //     }
-  //     if (countdown > 0) {
-  //       return;
-  //     }
-  //     const res = await getVerifyCodeAPI({ email: email });
-  //     message.success("验证码已发送," + res.message + res.data);
+  const [countdown, setCountdown] = useState(0);
 
-  //     setCountdown(60);
-  //     const timer = setInterval(() => {
-  //       setCountdown((prev) => {
-  //         if (prev <= 1) {
-  //           clearInterval(timer);
-  //           return 0;
-  //         }
-  //         return prev - 1;
-  //       });
-  //     }, 1000);
-  //   } catch (error) {
-  //     message.error("验证码发送失败" + error);
-  //   }
-  // });
+  const throttleGetCode = throttle(async (email) => {
+    try {
+      if (countdown > 0) {
+        return;
+      }
+      const res = await getVerifyCodeAPI({ email: email });
+      console.log(email);
+      console.log(res);
+      if (res.code === 200) {
+        message.success("验证码已发送," + res.message + res.data);
+
+        setCountdown(60);
+        const timer = setInterval(() => {
+          setCountdown((prev) => {
+            if (prev <= 1) {
+              clearInterval(timer);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+      } else {
+        message.error("验证码发送失败");
+      }
+    } catch (error) {
+      message.error("验证码发送失败" + error);
+    }
+  });
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
       <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
@@ -192,9 +183,9 @@ const PersonalInfo = () => {
             title="个人信息"
             extra={
               <Space>
-                <Button type="primary" onClick={handleModifyInfo}>
+                {/* <Button type="primary" onClick={handleModifyInfo}>
                   申请修改信息
-                </Button>
+                </Button> */}
                 <Avatar
                   size={64}
                   src="https://api.dicebear.com/7.x/miniavs/svg?seed=1"
@@ -208,11 +199,172 @@ const PersonalInfo = () => {
             {userInfo ? (
               <Descriptions bordered column={2}>
                 <Descriptions.Item label="用户名" span={2}>
-                  {userInfo.username}
+                  {editMode.username ? (
+                    <Space>
+                      <Form
+                        form={editForm}
+                        initialValues={{ username: userInfo.username }}
+                      >
+                        <Form.Item name="username" style={{ marginBottom: 0 }}>
+                          <Input style={{ width: 200 }} />
+                        </Form.Item>
+                      </Form>
+                      <Button
+                        size="small"
+                        type="primary"
+                        onClick={async () => {
+                          try {
+                            const values = await editForm.validateFields();
+                            const updateRes = await updateUserInfoAPI({
+                              username: values.username,
+                              email: userInfo.email,
+                              id: 0,
+                            });
+                            console.log(updateRes);
+                            if (updateRes.code === 200) {
+                              message.success("用户名修改成功");
+                              setEditMode({ ...editMode, username: false });
+                              // 重新获取用户信息
+                              const res = await getUserInfoAPI();
+                              if (res.code === 200) {
+                                setUserInfo(res.data);
+                              }
+                            }
+                          } catch {
+                            message.error("修改失败");
+                          }
+                        }}
+                      >
+                        确定
+                      </Button>
+                      <Button
+                        size="small"
+                        onClick={() =>
+                          setEditMode({ ...editMode, username: false })
+                        }
+                      >
+                        取消
+                      </Button>
+                    </Space>
+                  ) : (
+                    <Space>
+                      {userInfo.username}
+                      <Button
+                        type="link"
+                        size="small"
+                        onClick={() =>
+                          setEditMode({ ...editMode, username: true })
+                        }
+                      >
+                        修改
+                      </Button>
+                    </Space>
+                  )}
                 </Descriptions.Item>
                 <Descriptions.Item label="邮箱" span={2}>
-                  {userInfo.email}
+                  {editMode.email ? (
+                    <Space>
+                      <Form
+                        form={editForm}
+                        initialValues={{ email: userInfo.email }}
+                      >
+                        <Form.Item
+                          name="email"
+                          style={{ marginBottom: 0 }}
+                          rules={[
+                            { type: "email", message: "请输入有效的邮箱地址" },
+                          ]}
+                        >
+                          <Input style={{ width: 200 }} />
+                        </Form.Item>
+                        <Space>
+                          <Form.Item
+                            name="verifyCode"
+                            style={{ marginBottom: 0 }}
+                            rules={[
+                              { required: true, message: "请输入验证码" },
+                            ]}
+                          >
+                            <Input
+                              style={{ width: 100 }}
+                              placeholder="验证码"
+                            />
+                          </Form.Item>
+                          <Button
+                            size="small"
+                            onClick={async () => {
+                              const email = await editForm.getFieldValue(
+                                "email"
+                              );
+                              throttleGetCode(email);
+                            }}
+                            disabled={countdown > 0}
+                          >
+                            {countdown > 0
+                              ? `${countdown}秒后重试`
+                              : "获取验证码"}
+                          </Button>
+                        </Space>
+                      </Form>
+                      <Button
+                        size="small"
+                        type="primary"
+                        onClick={async () => {
+                          try {
+                            const values = await editForm.validateFields();
+                            console.log(values);
+                            const Updateres = await updateUserInfoAPI({
+                              username: userInfo.username,
+                              email: values.email,
+                              verifyCode: values.verifyCode,
+                              id: 0,
+                            });
+                            console.log(Updateres);
+                            if (Updateres.code === 200) {
+                              message.success("邮箱修改成功");
+                              setEditMode({ ...editMode, email: false });
+                              // 重新获取用户信息
+                              const res = await getUserInfoAPI();
+                              if (res.code === 200) {
+                                setUserInfo(res.data);
+                              }
+                            } else {
+                              message.error(
+                                "邮箱修改失败,未修改邮箱，不需要验证码"
+                              );
+                            }
+                          } catch {
+                            message.error("修改失败");
+                          }
+                        }}
+                      >
+                        确定
+                      </Button>
+                      <Button
+                        size="small"
+                        onClick={() =>
+                          setEditMode({ ...editMode, email: false })
+                        }
+                      >
+                        取消
+                      </Button>
+                    </Space>
+                  ) : (
+                    <Space>
+                      {userInfo.email}
+                      <Button
+                        type="link"
+                        size="small"
+                        onClick={() =>
+                          setEditMode({ ...editMode, email: true })
+                        }
+                      >
+                        修改
+                      </Button>
+                    </Space>
+                  )}
                 </Descriptions.Item>
+
                 <Descriptions.Item label="id">{userInfo.id}</Descriptions.Item>
                 <Descriptions.Item label="学校名称">
                   {userInfo.schoolName}
@@ -228,71 +380,6 @@ const PersonalInfo = () => {
               <div>加载中.........</div>
             )}
           </Card>
-
-          <Modal
-            title="申请修改信息"
-            open={isModalOpen}
-            onOk={handleModalOk}
-            onCancel={() => setIsModalOpen(false)}
-          >
-            {/* <Form
-              form={form}
-              layout="vertical"
-              initialValues={{
-                username: userInfo.username,
-                email: userInfo.email,
-              }}
-            >
-              <Form.Item
-                name="username"
-                label="用户名"
-                rules={[{ required: true, message: "请输入用户名" }]}
-              >
-                <Input placeholder="请输入用户名" />
-              </Form.Item>
-              <Form.Item
-                label="邮箱"
-                name="email"
-                hasFeedback
-                rules={[
-                  {
-                    required: true,
-                    message: "请输入邮箱地址",
-                  },
-                  {
-                    type: "email",
-                    message: "请输入有效的邮箱地址",
-                  },
-                ]}
-              >
-                <Input placeholder="请输入邮箱地址" />
-              </Form.Item>
-
-              <Form.Item
-                label="验证码"
-                name="verifyCode"
-                hasFeedback
-                rules={[
-                  {
-                    required: true,
-                    message: "验证码错误",
-                  },
-                ]}
-              >
-                <Flex align="center" gap="small">
-                  <Input placeholder="请输入验证码" maxLength={6} />
-                  <Button
-                    variant="solid"
-                    type="primary"
-                    onClick={throttleGetCode}
-                    disabled={countdown > 0}
-                  >
-                    {countdown > 0 ? `${countdown}秒后重试` : "发送验证码"}
-                  </Button>
-                </Flex>
-              </Form.Item>
-            </Form> */}
-          </Modal>
         </Content>
         <Footer className="text-center flex-shrink-0">
           云选课 ©{new Date().getFullYear()} Created by Turing
