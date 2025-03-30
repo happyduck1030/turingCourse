@@ -26,6 +26,14 @@ import {
   getVerifyCodeAPI,
   updateUserInfoAPI,
 } from "../../apis/user";
+import Uploading from "@/components/Uploading/index";
+import {
+  updateTeaInfoAPI,
+  updateStuInfoAPI,
+  getTeaInfoAPI,
+  getStuInfoAPI,
+} from "../../apis/role";
+import { uploadStu, uploadTeacher } from "../../apis/upload";
 import { throttle } from "lodash";
 // 下拉菜单
 const items = [
@@ -39,7 +47,7 @@ const items = [
   },
   {
     key: "2",
-    label: "个人信息",
+    label: "个人中心",
     extra: "⌘P",
   },
   {
@@ -63,7 +71,7 @@ const items1 = [
 
 const PersonalInfo = () => {
   // 下拉菜单
-  const { logout, userInfo, setUserInfo } = useUserStore();
+  const { logout, userInfo, setUserInfo, role } = useUserStore();
   const navigate = useNavigate();
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
@@ -89,23 +97,6 @@ const PersonalInfo = () => {
     email: false,
   });
   const [editForm] = Form.useForm();
-  // ！！！！！！！！！！！！！！！！！！！！！！！！！
-  useEffect(() => {
-    const fetchUserInfo = async () => {
-      try {
-        const res = await getUserInfoAPI();
-        if (res.code === 200) {
-          setUserInfo(res.data);
-          console.log(res);
-        } else {
-          message.error(res.message || "获取用户信息失败");
-        }
-      } catch (error) {
-        message.error("获取用户信息错误" + error);
-      }
-    };
-    fetchUserInfo();
-  }, [setUserInfo]);
 
   // 节流获取验证码
   const [countdown, setCountdown] = useState(0);
@@ -138,6 +129,40 @@ const PersonalInfo = () => {
       message.error("验证码发送失败" + error);
     }
   });
+
+  const updateInfoAPI = async ({
+    username,
+    email,
+    id,
+    role,
+    verifyCode = undefined,
+  }) => {
+    const params = { username, email, id };
+    if (verifyCode !== undefined) {
+      params.verifyCode = verifyCode;
+    }
+
+    switch (role) {
+      case "admin":
+        return await updateUserInfoAPI(params);
+      case "teacher":
+        return await updateTeaInfoAPI(params);
+      case "student":
+        return await updateStuInfoAPI(params);
+    }
+  };
+  const getInfoAPI = async (role) => {
+    console.log(role);
+    switch (role) {
+      case "admin":
+        return await getUserInfoAPI();
+      case "teacher":
+        return await getTeaInfoAPI();
+
+      case "student":
+        return await getStuInfoAPI();
+    }
+  };
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
       <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
@@ -180,12 +205,9 @@ const PersonalInfo = () => {
           }}
         >
           <Card
-            title="个人信息"
+            title="管理员信息"
             extra={
               <Space>
-                {/* <Button type="primary" onClick={handleModifyInfo}>
-                  申请修改信息
-                </Button> */}
                 <Avatar
                   size={64}
                   src="https://api.dicebear.com/7.x/miniavs/svg?seed=1"
@@ -196,9 +218,11 @@ const PersonalInfo = () => {
             }
             className="shadow-md"
           >
+            {/* 是否存在用户信息 */}
             {userInfo ? (
               <Descriptions bordered column={2}>
                 <Descriptions.Item label="用户名" span={2}>
+                  {/* 编辑用户名*/}
                   {editMode.username ? (
                     <Space>
                       <Form
@@ -215,23 +239,28 @@ const PersonalInfo = () => {
                         onClick={async () => {
                           try {
                             const values = await editForm.validateFields();
-                            const updateRes = await updateUserInfoAPI({
+                            const updateRes = await updateInfoAPI({
                               username: values.username,
                               email: userInfo.email,
                               id: 0,
+                              role,
                             });
                             console.log(updateRes);
                             if (updateRes.code === 200) {
                               message.success("用户名修改成功");
                               setEditMode({ ...editMode, username: false });
                               // 重新获取用户信息
-                              const res = await getUserInfoAPI();
+                              const res = await getInfoAPI(role);
+                              console.log(res);
                               if (res.code === 200) {
                                 setUserInfo(res.data);
+                                editForm.setFieldsValue({
+                                  username: res.data.username,
+                                });
                               }
                             }
-                          } catch {
-                            message.error("修改失败");
+                          } catch (error) {
+                            console.log(error);
                           }
                         }}
                       >
@@ -262,6 +291,7 @@ const PersonalInfo = () => {
                   )}
                 </Descriptions.Item>
                 <Descriptions.Item label="邮箱" span={2}>
+                  {/* 编辑邮箱 */}
                   {editMode.email ? (
                     <Space>
                       <Form
@@ -312,26 +342,30 @@ const PersonalInfo = () => {
                         onClick={async () => {
                           try {
                             const values = await editForm.validateFields();
-                            console.log(values);
-                            const Updateres = await updateUserInfoAPI({
+                            const UpdateRes = await updateInfoAPI({
                               username: userInfo.username,
                               email: values.email,
                               verifyCode: values.verifyCode,
                               id: 0,
+                              role: role,
                             });
-                            console.log(Updateres);
-                            if (Updateres.code === 200) {
+                            console.log(UpdateRes);
+                            if (UpdateRes.code === 200) {
                               message.success("邮箱修改成功");
                               setEditMode({ ...editMode, email: false });
                               // 重新获取用户信息
-                              const res = await getUserInfoAPI();
+                              const res = await getInfoAPI(role);
                               if (res.code === 200) {
                                 setUserInfo(res.data);
+                                editForm.setFieldsValue({
+                                  email: res.data.email,
+                                });
                               }
+                            } else if (UpdateRes.message?.includes('Duplicate entry') || 
+                                       UpdateRes.message?.includes('duplicate')) {
+                              message.error("该邮箱已被其他用户使用，请更换其他邮箱");
                             } else {
-                              message.error(
-                                "邮箱修改失败,未修改邮箱，不需要验证码"
-                              );
+                              message.error(UpdateRes.message || "邮箱修改失败");
                             }
                           } catch {
                             message.error("修改失败");
@@ -379,6 +413,12 @@ const PersonalInfo = () => {
             ) : (
               <div>加载中.........</div>
             )}
+          </Card>
+          <Card title="信息上传" className="shadow-md mt-6">
+            <Flex gap="middle" justify="left">
+              <Uploading uploadAPI={uploadStu} buttonText="上传学生信息" />
+              <Uploading uploadAPI={uploadTeacher} buttonText="上传教师信息" />
+            </Flex>
           </Card>
         </Content>
         <Footer className="text-center flex-shrink-0">

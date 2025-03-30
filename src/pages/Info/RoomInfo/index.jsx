@@ -3,20 +3,27 @@ import { Table, message, Button } from "antd";
 import Uploading from "@/components/Uploading/index";
 import useInfoStore from "../../../stores/modules/infoStore";
 import { uploadClassroom } from "@/apis/upload";
+import { getAllRoom } from "@/apis/info/room";
+import { downloadRoomAPI } from "@/apis/download";
 const RoomInfo = () => {
   const { roomData, setRoomData } = useInfoStore();
   // 更新数据
-  const handleUploadSuccess = (data, cols) => {
-    const formattedCols = cols.map((col) => ({
-      ...col,
-      width: 80, // 设置固定列宽
-      align: "center", // 居中对齐
-      ellipsis: true, // 文本溢出显示省略号
-    }));
-    setRoomData({
-      tableData: data,
-      columns: formattedCols,
-    });
+  const handleUploadSuccess = (data) => {
+    const { rows } = data;
+    if (rows && rows.length > 0) {
+      const columns = Object.keys(rows[0]).map((key) => ({
+        title: key,
+        dataIndex: key,
+        key: key,
+        width: 80,
+        align: "center",
+        ellipsis: true,
+      }));
+      setRoomData({
+        tableData: rows,
+        columns: columns,
+      });
+    }
   };
   //清空数据
   const handleClearData = () => {
@@ -33,6 +40,9 @@ const RoomInfo = () => {
         <Uploading
           onUploadSuccess={handleUploadSuccess}
           uploadAPI={uploadClassroom}
+          getAPI={getAllRoom}
+          downloadAPI={downloadRoomAPI}
+          buttonText="上传教室信息"
         />
         <Button
           danger

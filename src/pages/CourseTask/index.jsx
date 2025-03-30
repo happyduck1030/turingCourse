@@ -9,6 +9,7 @@ import {
   PlayCircleOutlined,
   CopyOutlined,
   SendOutlined,
+  FolderOpenTwoTone,
 } from "@ant-design/icons";
 import {
   Layout,
@@ -32,6 +33,7 @@ import { createTaskAPI } from "../../apis/task";
 import { deleteAccountAPI } from "../../apis/user";
 import { searchTaskAPI } from "../../apis/task";
 import { publishTaskAPI, copyTaskAPI, deleteTaskAPI } from "../../apis/task";
+// import { set } from "lodash";
 
 // 下拉菜单
 const items = [
@@ -45,7 +47,7 @@ const items = [
   },
   {
     key: "2",
-    label: "个人信息",
+    label: "个人中心",
     extra: "⌘P",
   },
   {
@@ -131,6 +133,12 @@ const CourseTask = () => {
       align: "center",
     },
     {
+      title: "任务描述",
+      dataIndex: "taskDesc",
+      key: "taskDesc",
+      align: "center",
+    },
+    {
       title: "状态",
       dataIndex: "status",
       key: "status",
@@ -171,6 +179,16 @@ const CourseTask = () => {
       align: "center",
       render: (_, record) => (
         <Space size="middle">
+          <Button
+            type="link"
+            icon={<FolderOpenTwoTone />}
+            onClick={() => {
+              localStorage.setItem("currentTaskId", record.id);
+              navigate("/info/room");
+            }}
+          >
+            排课
+          </Button>
           <Button
             type="link"
             icon={<SendOutlined />}
@@ -278,6 +296,7 @@ const CourseTask = () => {
         page: 1,
         size: 10,
       });
+      console.log(res);
       if (res.code === 200) {
         setData(res.data.rows);
       }

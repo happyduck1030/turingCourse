@@ -3,20 +3,27 @@ import { Table, message, Button } from "antd";
 import Uploading from "@/components/Uploading/index";
 import useInfoStore from "../../../stores/modules/infoStore";
 import { uploadClass } from "@/apis/upload";
+import { getAllClass } from "@/apis/info/class";
+import { downloadClassAPI } from "@/apis/download";
 const ClassInfo = () => {
   const { classData, setClassData } = useInfoStore();
   // 更新数据
-  const handleUploadSuccess = (data, cols) => {
-    const formattedCols = cols.map((col) => ({
-      ...col,
-      width: 80, // 设置固定列宽
-      align: "center", // 居中对齐
-      ellipsis: true, // 文本溢出显示省略号
-    }));
-    setClassData({
-      tableData: data,
-      columns: formattedCols,
-    });
+  const handleUploadSuccess = (data) => {
+    const { rows } = data;
+    if (rows && rows.length > 0) {
+      const columns = Object.keys(rows[0]).map((key) => ({
+        title: key,
+        dataIndex: key,
+        key: key,
+        width: 80,
+        align: "center",
+        ellipsis: true,
+      }));
+      setClassData({
+        tableData: rows,
+        columns: columns,
+      });
+    }
   };
   //清空数据
   const handleClearData = () => {
@@ -33,6 +40,9 @@ const ClassInfo = () => {
         <Uploading
           onUploadSuccess={handleUploadSuccess}
           uploadAPI={uploadClass}
+          getAPI={getAllClass}
+          downloadAPI={downloadClassAPI}
+          buttonText="上传班级信息"
         />
         <Button
           danger

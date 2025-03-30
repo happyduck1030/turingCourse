@@ -20,7 +20,7 @@ const items = [
   },
   {
     key: "2",
-    label: "个人信息",
+    label: "个人中心",
     extra: "⌘P",
   },
   {
@@ -132,20 +132,20 @@ const Home = () => {
             </a>
           </Dropdown>
         </Header>
-        <Content
-          className="flex-1 relative"
-          style={{
-            minHeight: 0,
-            backgroundImage: `url('/src/assets/homeImg.png')`,
-            backgroundSize: "100% 100%",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-            backgroundColor: "#f0f2f5",
-          }}
-        ></Content>
-        <Footer className="text-center">
-          云选课 ©{new Date().getFullYear()} Created by Turing
-        </Footer>
+        <Content className="flex-1 flex flex-col" style={{ minHeight: 0 }}>
+          <div
+            className="flex-1"
+            style={{
+              backgroundImage: `url('/src/assets/home.gif')`,
+              backgroundSize: "100% 100%",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }}
+          ></div>
+          <div className="text-center flex-shrink-0">
+            云选课 ©{new Date().getFullYear()} Created by Turing
+          </div>
+        </Content>
       </Layout>
     </div>
   );

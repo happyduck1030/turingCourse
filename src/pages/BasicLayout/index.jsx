@@ -32,7 +32,7 @@ const items = [
   },
   {
     key: "2",
-    label: "个人信息",
+    label: "个人中心",
     extra: "⌘P",
   },
   {
