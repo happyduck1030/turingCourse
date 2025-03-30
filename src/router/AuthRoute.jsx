@@ -2,17 +2,13 @@
 import { Navigate } from "react-router-dom";
 import useUserStore from "@/stores/modules/userStore";
 
-const AuthRoute = ({ children, roles }) => {
-  const { token, role } = useUserStore((state) => ({
-    token: state.token,
-    role: state.role,
-  }));
+const AuthRoute = ({ children }) => {
+  const token = useUserStore((state) => state.token);
+  console.log("当前token:", token);
   if (!token) {
     return <Navigate to="/login" replace />;
   }
-  if (roles && role && !roles.includes(role)) {
-    return <Navigate to="/404" replace />;
-  }
+
   return children;
 };
 
