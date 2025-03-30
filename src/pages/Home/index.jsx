@@ -44,7 +44,7 @@ const items1 = [
 
 const Home = () => {
   // 下拉菜单
-  const { logout, setToken, setUserInfo, userInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, userInfo, role } = useUserStore();
   const navigate = useNavigate();
   const userName = userInfo.username;
 
@@ -85,7 +85,7 @@ const Home = () => {
         break;
       case "3":
         try {
-          await logout();
+          await logout(role);
           message.success("退出成功");
           navigate("/login");
         } catch {

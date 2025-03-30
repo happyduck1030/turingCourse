@@ -108,20 +108,21 @@ const Login = () => {
 
   const handleRoleChange = (role) => {
     setCurrentRole(role);
-    // form.resetFields();
   };
   return (
-    <div className="bg-gray-100 min-h-screen px-4 sm:px-6 md:px-8 lg:px-10">
+    <div className="bg-gray-100 min-h-screen">
       <div
-        className="flex flex-col items-center justify-center max-w-7xl mx-auto rounded-lg shadow-lg overflow-hidden h-screen bg-cover bg-center"
+        className="w-screen h-screen flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.3)),
-            url('/src/assets/bg1.png')
+            
+            url('/src/assets/bg.png')
           `,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
-        <div className="w-full max-w-4xl h-[500px] max-h-2xl py-12 px-4 sm:px-6 lg:px-8 bg-white rounded-lg shadow-lg overflow-hidden flex gap-4">
+        <div className="w-full max-w-2xl h-[500px] max-h-2xl py-12 px-4 sm:px-6 lg:px-8 bg-white/5 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden flex gap-4">
           <Form
             {...formItemLayout}
             className="max-w-[1000px] flex-1 flex flex-col justify-center "
@@ -233,17 +234,9 @@ const Login = () => {
                 )}
 
                 <Form.Item wrapperCol={{ offset: 6, span: 14 }}>
-                  <Flex justify="space-between" align="center">
-                    <Form.Item name="remember" valuePropName="checked" noStyle>
-                      <Checkbox>记住密码</Checkbox>
-                    </Form.Item>
-                    <span
-                      className="text-blue-500 cursor-pointer hover:text-blue-700"
-                      onClick={() => navigate("/forgetPassword")}
-                    >
-                      忘记密码？
-                    </span>
-                  </Flex>
+                  <Form.Item name="remember" valuePropName="checked" noStyle>
+                    <Checkbox>记住密码</Checkbox>
+                  </Form.Item>
                 </Form.Item>
 
                 <Form.Item wrapperCol={{ offset: 6, span: 14 }}>

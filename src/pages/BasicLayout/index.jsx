@@ -103,7 +103,7 @@ const BasicLayout = () => {
   const userName = "13324831122";
 
   // 下拉菜单
-  const { logout, setToken, setUserInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, role } = useUserStore();
   const handleDropDownClick = async ({ key }) => {
     switch (key) {
       case "4":
@@ -134,7 +134,7 @@ const BasicLayout = () => {
         break;
       case "3":
         try {
-          await logout();
+          await logout(role);
           message.success("退出成功");
           navigate("/login");
         } catch {

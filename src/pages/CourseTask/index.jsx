@@ -71,7 +71,7 @@ const items1 = [
 
 const CourseTask = () => {
   // 下拉菜单
-  const { logout, setToken, setUserInfo, userInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, userInfo, role } = useUserStore();
   const navigate = useNavigate();
   const userName = userInfo.username;
   // header路由跳转
@@ -110,7 +110,7 @@ const CourseTask = () => {
         break;
       case "3":
         try {
-          await logout();
+          await logout(role);
           message.success("退出成功");
           navigate("/login");
         } catch {

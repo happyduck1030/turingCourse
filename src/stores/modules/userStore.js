@@ -14,6 +14,7 @@ const useUserStore = create(
       setUserInfo: (userInfo) => set({ userInfo }),
       setRole: (role) => set({ role }),
       logout: async (role) => {
+        console.log(role);
         try {
           let res;
           switch (role) {
