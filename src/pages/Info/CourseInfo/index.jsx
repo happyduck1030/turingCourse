@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Table, message, Button } from "antd";
 import Uploading from "@/components/Uploading/index";
 import useInfoStore from "../../../stores/modules/infoStore";
@@ -33,7 +33,41 @@ const CourseInfo = () => {
     });
     message.success("数据已清空");
   };
+  // 初始化获得数据
+  const fetchData = async () => {
+    try {
+      const taskId = localStorage.getItem("currentTaskId");
+      console.log("taskId   ", taskId);
+      const res = await getAllCourse({
+        taskId: taskId,
+        page: 1,
+        size: 1000,
+      });
+      if (res.code === 200 && res.data.rows?.length > 0) {
+        const { rows } = res.data;
+        const columns = Object.keys(rows[0]).map((key) => ({
+          title: key,
+          dataIndex: key,
+          key: key,
+          width: 80,
+          align: "center",
+          ellipsis: true,
+        }));
+        setCourseData({
+          tableData: rows,
+          columns: columns,
+        });
+      }
+      console.log("Initres   ", res);
+    } catch (error) {
+      message.error("获取数据失败", error);
+    }
+  };
 
+  // 组件加载时获取数据
+  useEffect(() => {
+    fetchData();
+  }, []);
   return (
     <div className="bg-white min-h-[420px] rounded-lg p-4 flex flex-col">
       <div className="flex gap-2 mb-4">

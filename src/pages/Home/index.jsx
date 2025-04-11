@@ -46,7 +46,7 @@ const Home = () => {
   // 下拉菜单
   const { logout, setToken, setUserInfo, userInfo, role } = useUserStore();
   const navigate = useNavigate();
-  const userName = userInfo.username;
+  const userName = userInfo?.username;
 
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {

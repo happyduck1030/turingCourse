@@ -52,9 +52,9 @@ const { Header, Content, Footer, Sider } = Layout;
 const items1 = [
   { key: "/home", label: "首页" },
   { key: "/courseTask", label: "排课任务" },
-  // { key: "/feedback", label: "意见反馈" },
-  // { key: "/manual", label: "使用手册" },
-  // { key: "/help", label: "帮助中心" },
+  { key: "/feedback", label: "意见反馈" },
+  { key: "/manual", label: "使用手册" },
+  { key: "/help", label: "帮助中心" },
 ];
 const items2 = [
   {
@@ -100,10 +100,11 @@ const BasicLayout = () => {
   // 反向高亮
   const location = useLocation();
   const selectedKey = "/" + location.pathname.split("/")[1];
-  const userName = "13324831122";
 
   // 下拉菜单
-  const { logout, setToken, setUserInfo, role } = useUserStore();
+  const { logout, setToken, setUserInfo, role, userInfo } = useUserStore();
+  const userName = userInfo?.username;
+
   const handleDropDownClick = async ({ key }) => {
     switch (key) {
       case "4":
@@ -150,7 +151,7 @@ const BasicLayout = () => {
   };
   return (
     <div className="min-h-screen bg-gray-100">
-      <Layout className="min-h-screen">
+      <Layout className="min-h-screen flex flex-col">
         <Header className="flex items-center px-6">
           <div className="demo-logo" />
           <Menu
@@ -180,38 +181,54 @@ const BasicLayout = () => {
             </a>
           </Dropdown>
         </Header>
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="max-w-7xl mx-auto w-full px-6">
-            <Breadcrumb
-              className="px-12 py-2"
-              items={[{ title: "排课任务" }, { title: "智能调课" }]}
-            />
-            <Layout className="flex-1">
+        <div className="flex-1 flex flex-col h-[calc(100vh-128px)]">
+          <div className="mx-auto w-full h-full">
+            <Layout className="h-full">
               <Sider
-                className="bg-white flex flex-col overflow-hidden"
-                width={200}
+                className="bg-white flex flex-col rounded-lg overflow-hidden p-4 h-[calc(100vh-20px)] shadow-lg"
+                width={300}
               >
-                <div className="flex justify-center p-4">
-                  <img
-                    className="w-[127px] h-[127px]"
-                    src="/src/assets/icon.png"
-                    alt=""
-                  />
+                <div className="flex-1" />
+                <div className="flex flex-col items-center p-4 space-y-4">
+                  <div className="relative">
+                    <img
+                      className="w-[127px] h-[127px] rounded-full shadow-md hover:shadow-xl transition-all duration-300 border-4 border-blue-100"
+                      src={
+                        userInfo?.avatar
+                          ? userInfo.avatar
+                          : "/src/assets/icon.png"
+                      }
+                      alt=""
+                    />
+                    <div className="absolute top-2 right-2 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-md"></div>
+                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
+                      {userName || "用户名"}
+                    </div>
+                  </div>
+                  <div className="text-gray-500 text-sm">
+                    欢迎使用云选课系统
+                  </div>
                 </div>
                 <Menu
                   mode="inline"
                   defaultSelectedKeys={["info"]}
                   theme="light"
-                  className="flex-1 overflow-y-auto"
+                  className="flex-[2] overflow-y-auto mt-4"
                   style={{
-                    gap: "8px",
+                    background: "transparent",
+                    borderRight: "none",
                   }}
                   items={items2}
                   onClick={handleMenuClick}
                   selectedKeys={selectedKey}
                 />
+                <div className="flex-1 flex items-end justify-center pb-4">
+                  <div className="text-xs text-gray-400">
+                    © {new Date().getFullYear()} Turing Team
+                  </div>
+                </div>
               </Sider>
-              <Content className="bg-white p-6 mx-6  rounded-lg overflow-auto">
+              <Content className="shadow-lg bg-white p-6 mx-6 rounded-lg overflow-hidden h-[calc(100vh-20px)]">
                 <Outlet />
               </Content>
             </Layout>

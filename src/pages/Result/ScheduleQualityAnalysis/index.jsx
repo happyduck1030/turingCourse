@@ -1,5 +1,15 @@
-import React, { useState } from "react";
-import { Card, Statistic, Progress, Table, Space, Button } from "antd";
+import React, { useState, useEffect } from "react";
+import {
+  Card,
+  Statistic,
+  Progress,
+  Table,
+  Space,
+  Button,
+  Row,
+  Col,
+} from "antd";
+import ReactECharts from "echarts-for-react";
 
 const ScheduleQualityAnalysis = () => {
   const [analysisData, setAnalysisData] = useState({
@@ -18,28 +28,128 @@ const ScheduleQualityAnalysis = () => {
     // TODO: 实现导出分析报告功能
   };
 
+  // 教室使用率柱状图配置
+  const classroomUsageOption = {
+    title: { text: "教室资源利用情况" },
+    tooltip: {},
+    xAxis: {
+      data: ["教室A", "教室B", "教室C", "教室D", "教室E"],
+    },
+    yAxis: {},
+    series: [
+      {
+        name: "使用率",
+        type: "bar",
+        data: [85, 70, 95, 60, 75],
+      },
+    ],
+  };
+
+  // 教师工作量折线图配置
+  const teacherWorkloadOption = {
+    title: { text: "教师工作量分析" },
+    tooltip: {},
+    xAxis: {
+      type: "category",
+      data: ["周一", "周二", "周三", "周四", "周五"],
+    },
+    yAxis: {},
+    series: [
+      {
+        name: "课时数",
+        type: "line",
+        data: [10, 8, 12, 6, 9],
+      },
+    ],
+  };
+
+  // 课程分布雷达图配置
+  const courseDistributionOption = {
+    title: { text: "课程安排合理性" },
+    radar: {
+      indicator: [
+        { name: "周一", max: 20 },
+        { name: "周二", max: 20 },
+        { name: "周三", max: 20 },
+        { name: "周四", max: 20 },
+        { name: "周五", max: 20 },
+      ],
+    },
+    series: [
+      {
+        type: "radar",
+        data: [
+          {
+            value: [15, 12, 18, 14, 16],
+            name: "课程分布",
+          },
+        ],
+      },
+    ],
+  };
+
+  // 特殊课程饼图配置
+  const specialCoursesOption = {
+    title: { text: "特殊课程分布" },
+    tooltip: {},
+    series: [
+      {
+        type: "pie",
+        data: [
+          { value: 30, name: "体育课" },
+          { value: 25, name: "实验课" },
+          { value: 20, name: "选修课" },
+          { value: 25, name: "其他" },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="p-4">
-      <Space direction="vertical" className="w-full">
-        <Card title="总体评分">
-          <Statistic value={analysisData.overallScore} suffix="/ 100" />
-        </Card>
-
-        <Card title="质量指标">
-          {analysisData.metrics.map((metric) => (
-            <div key={metric.name} className="mb-4">
-              <div className="flex justify-between mb-2">
-                <span>{metric.name}</span>
-                <span>{metric.score}分</span>
-              </div>
-              <Progress percent={metric.score} />
-            </div>
-          ))}
-        </Card>
-
+      <Space
+        direction="vertical"
+        className="w-full bg-white p-8 border-1 rounded-md"
+      >
         <Button type="primary" onClick={exportReport}>
           导出分析报告
         </Button>
+        <div>
+          <Row gutter={[16, 16]}>
+            <Col span={6}>
+              <Card bodyStyle={{ height: "300px", padding: "12px" }}>
+                <ReactECharts
+                  option={classroomUsageOption}
+                  style={{ height: "100%" }}
+                />
+              </Card>
+            </Col>
+            <Col span={6}>
+              <Card bodyStyle={{ height: "300px", padding: "12px" }}>
+                <ReactECharts
+                  option={teacherWorkloadOption}
+                  style={{ height: "100%" }}
+                />
+              </Card>
+            </Col>
+            <Col span={6}>
+              <Card bodyStyle={{ height: "300px", padding: "12px" }}>
+                <ReactECharts
+                  option={courseDistributionOption}
+                  style={{ height: "100%" }}
+                />
+              </Card>
+            </Col>
+            <Col span={6}>
+              <Card bodyStyle={{ height: "300px", padding: "12px" }}>
+                <ReactECharts
+                  option={specialCoursesOption}
+                  style={{ height: "100%" }}
+                />
+              </Card>
+            </Col>
+          </Row>
+        </div>
       </Space>
     </div>
   );

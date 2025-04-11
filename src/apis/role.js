@@ -27,6 +27,13 @@ export const updateStuInfoAPI = (data) => {
     data,
   });
 };
+export const changeStuPasswordAPI = (data) => {
+  return request({
+    url: "/stu/password/reset",
+    method: "PUT",
+    data,
+  });
+};
 // 教师
 export const teaLoginAPI = (data) => {
   return request({
@@ -51,6 +58,13 @@ export const teaLogoutAPI = () => {
 export const updateTeaInfoAPI = (data) => {
   return request({
     url: "/teacher/update/info",
+    method: "PUT",
+    data,
+  });
+};
+export const changeTeaPasswordAPI = (data) => {
+  return request({
+    url: "/teacher/password/reset",
     method: "PUT",
     data,
   });

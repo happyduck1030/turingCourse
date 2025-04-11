@@ -1,10 +1,11 @@
 // 表单组件;
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { SmileOutlined } from "@ant-design/icons";
-import { Form, Input, Button, Checkbox, message, Flex } from "antd";
+import { Form, Input, Button, Checkbox, message, Select } from "antd";
 import { useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 import { getUserInfoAPI, loginAPI } from "../../apis/user.js";
+import { getSchoolList } from "../../apis/info/school.js";
 import {
   stuLoginAPI,
   teaLoginAPI,
@@ -33,17 +34,35 @@ const formItemLayout = {
 const Login = () => {
   const navigate = useNavigate();
   const { setToken, setUserInfo, setRole } = useUserStore();
-
-  // 记住账号密码
+  const [schoolList, setSchoolList] = useState([]);
   const [form] = Form.useForm();
-  React.useEffect(() => {
+  useEffect(() => {
+    // 记住账号密码
     const rememberedUser = localStorage.getItem("rememberedUser");
     if (rememberedUser) {
       const { account, password, schoolCode } = JSON.parse(rememberedUser);
       form.setFieldsValue({ account, password, schoolCode, remember: true });
     }
+    // 获取学校列表
+    const fetchSchoolList = async () => {
+      try {
+        const res = await getSchoolList();
+        if (res.code === 200 && res.data) {
+          setSchoolList(res.data);
+          console.log("学校列表获取成功:", res.data);
+        } else {
+          console.error("获取学校列表失败:", res.message);
+        }
+      } catch (error) {
+        console.error("获取学校列表出错:", error);
+      }
+    };
+    fetchSchoolList();
   }, [form]);
-
+  // 处理学校选择
+  const handleSchoolSelect = (value) => {
+    form.setFieldsValue({ schoolCode: value });
+  };
   // 角色区分
   const [currentRole, setCurrentRole] = useState("student");
   // 角色配置
@@ -69,10 +88,14 @@ const Login = () => {
     try {
       const loginFn = roleConfig[currentRole].api;
       const res = await loginFn({ ...values });
+      console.log("values   :", values);
       console.log(res);
       if (res.code === 200) {
         setToken(res.data);
         setRole(currentRole);
+        // 临时跳转
+        message.success("登录成功");
+        navigate("/home");
         try {
           const getInfoAPI = roleConfig[currentRole].getInfoAPI;
           const userRes = await getInfoAPI();
@@ -210,26 +233,22 @@ const Login = () => {
                 </Form.Item>
 
                 {currentRole != "admin" && (
-                  <Form.Item
-                    label="学校代码"
-                    hasFeedback
-                    name="schoolCode"
-                    rules={[
-                      {
-                        required: true,
-                        message: "请输入学校代码",
-                      },
-                      {
-                        min: 6,
-                        message: "不能小于6位",
-                      },
-                      {
-                        max: 6,
-                        message: "不能超过6位",
-                      },
-                    ]}
-                  >
-                    <Input placeholder="请输入学校代码" />
+                  <Form.Item label="选择学校" name="schoolCode">
+                    <Select
+                      placeholder="请选择学校"
+                      onChange={handleSchoolSelect}
+                      showSearch
+                      optionFilterProp="children"
+                      filterOption={(input, option) =>
+                        (option?.label ?? "")
+                          .toLowerCase()
+                          .includes(input.toLowerCase())
+                      }
+                      options={schoolList.map((school) => ({
+                        value: school.schoolCode,
+                        label: `${school.schoolName} (${school.schoolCode})`,
+                      }))}
+                    />
                   </Form.Item>
                 )}
 

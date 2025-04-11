@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   DownOutlined,
   SettingOutlined,
@@ -14,27 +14,35 @@ import {
   Card,
   Descriptions,
   Button,
-  Modal,
   Form,
   Input,
   Flex,
+  Upload,
+  Modal,
 } from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
+import { throttle } from "lodash";
+
 import useUserStore from "../../stores/modules/userStore";
 import {
   getUserInfoAPI,
   getVerifyCodeAPI,
   updateUserInfoAPI,
+  changeUserPasswordAPI,
 } from "../../apis/user";
-import Uploading from "@/components/Uploading/index";
 import {
   updateTeaInfoAPI,
   updateStuInfoAPI,
   getTeaInfoAPI,
   getStuInfoAPI,
+  changeTeaPasswordAPI,
+  changeStuPasswordAPI,
 } from "../../apis/role";
-import { uploadStu, uploadTeacher } from "../../apis/upload";
-import { throttle } from "lodash";
+import { deleteAccountAPI } from "../../apis/user";
+import { uploadStu, uploadTeacher, uploadAvatar } from "../../apis/upload";
+import { downloadStuAPI, downloadTeaAPI } from "../../apis/download";
+import Uploading from "@/components/Uploading/index";
+import PasswordForm from "../../components/PasswordForm";
 // 下拉菜单
 const items = [
   {
@@ -71,7 +79,7 @@ const items1 = [
 
 const PersonalInfo = () => {
   // 下拉菜单
-  const { logout, userInfo, setUserInfo, role } = useUserStore();
+  const { logout, userInfo, setUserInfo, role, setToken } = useUserStore();
   const navigate = useNavigate();
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
@@ -79,15 +87,48 @@ const PersonalInfo = () => {
   };
   const location = useLocation();
   const selectedKey = "/" + location.pathname.split("/")[1];
-  const handleDropDownClick = ({ key }) => {
-    if (key === "3") {
-      try {
-        logout();
-        message.success("退出成功");
-        navigate("/login");
-      } catch {
-        message.error("退出失败");
-      }
+  const handleDropDownClick = async ({ key }) => {
+    switch (key) {
+      case "4":
+        Modal.confirm({
+          title: "确认注销账号",
+          content: "注销后账号将被永久删除，所有数据将无法恢复，是否继续？",
+          okText: "确认注销",
+          cancelText: "取消",
+          okButtonProps: {
+            danger: true,
+          },
+          async onOk() {
+            try {
+              const delRes = await deleteAccountAPI();
+              console.log(delRes);
+              if (delRes.code === 200) {
+                localStorage.removeItem("rememberedUser");
+                setToken(null);
+                setUserInfo(null);
+                message.error("注销账号成功");
+                navigate("/login");
+              }
+            } catch {
+              message.error("注销账号失败");
+            }
+          },
+        });
+        break;
+      case "3":
+        try {
+          await logout(role);
+          message.success("退出成功");
+          navigate("/login");
+        } catch {
+          message.error("退出失败");
+        }
+        break;
+      case "2":
+        navigate("/personalInfo");
+        break;
+      default:
+        break;
     }
   };
 
@@ -129,7 +170,7 @@ const PersonalInfo = () => {
       message.error("验证码发送失败" + error);
     }
   });
-
+  // 更新用户信息
   const updateInfoAPI = async ({
     username,
     email,
@@ -152,7 +193,6 @@ const PersonalInfo = () => {
     }
   };
   const getInfoAPI = async (role) => {
-    console.log(role);
     switch (role) {
       case "admin":
         return await getUserInfoAPI();
@@ -163,6 +203,77 @@ const PersonalInfo = () => {
         return await getStuInfoAPI();
     }
   };
+  //更改密码
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [passwordForm] = Form.useForm();
+  const handlePasswordUpdate = async (values) => {
+    try {
+      let res;
+      const { email, verifyCode, password: newPassword } = values;
+      switch (role) {
+        case "admin":
+          res = await changeUserPasswordAPI({ email, verifyCode, newPassword });
+          break;
+        case "teacher":
+          res = await changeTeaPasswordAPI({ email, verifyCode, newPassword });
+          break;
+        case "student":
+          res = await changeStuPasswordAPI({ email, verifyCode, newPassword });
+          break;
+      }
+      console.log(res);
+      if (res?.code === 200) {
+        message.success("密码修改成功");
+        setIsPasswordModalOpen(false);
+        passwordForm.resetFields();
+      } else {
+        message.error(res?.message || "密码修改失败");
+      }
+    } catch (error) {
+      message.error("密码修改失败: " + error);
+    }
+  };
+  // 头像上传
+  const handleAvatarUpload = async (options) => {
+    const { file, onSuccess, onError } = options;
+    const avaRole = role === "admin" ? "user" : role;
+
+    try {
+      const res = await uploadAvatar(file, avaRole);
+      if (res.code === 200) {
+        message.success("头像上传成功");
+        const userRes = await getInfoAPI(role);
+        console.log(userRes);
+        if (userRes.code === 200) {
+          setUserInfo(userRes.data);
+          console.log(userInfo);
+        }
+        onSuccess();
+      } else {
+        message.error(res.message || "上传失败");
+        onError();
+      }
+      console.log("avaRole   " + avaRole);
+      console.log("file, avaRole   " + file + avaRole);
+      console.log(res);
+    } catch (error) {
+      message.error("上传失败" + error);
+      onError();
+    }
+  };
+  //信息定义
+  const [infoTitle, setInfoTitle] = useState("个人信息");
+  useEffect(() => {
+    const infoObject =
+      {
+        student: "学生信息",
+        teacher: "教师信息",
+        admin: "管理员信息",
+      }[role] || "个人信息";
+
+    setInfoTitle(infoObject);
+  }, [role]);
+
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
       <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
@@ -190,7 +301,7 @@ const PersonalInfo = () => {
           <Dropdown menu={{ items, onClick: handleDropDownClick }}>
             <a onClick={(e) => e.preventDefault()}>
               <Space className="text-white">
-                123
+                {userInfo?.username}
                 <DownOutlined />
               </Space>
             </a>
@@ -205,19 +316,49 @@ const PersonalInfo = () => {
           }}
         >
           <Card
-            title="管理员信息"
+            title={infoTitle}
             extra={
               <Space>
-                <Avatar
-                  size={64}
-                  src="https://api.dicebear.com/7.x/miniavs/svg?seed=1"
-                  style={{ backgroundColor: "#87d068" }}
-                  icon={<AntDesignOutlined />}
-                />
+                <Button
+                  color="danger"
+                  variant="dashed"
+                  onClick={() => setIsPasswordModalOpen(true)}
+                >
+                  修改密码
+                </Button>
+                <Upload
+                  accept="image/*"
+                  showUploadList={false}
+                  customRequest={handleAvatarUpload}
+                >
+                  <Avatar
+                    size={64}
+                    src={
+                      userInfo?.avatar ||
+                      "https://api.dicebear.com/7.x/miniavs/svg?seed=1"
+                    }
+                    style={{ backgroundColor: "#87d068", cursor: "pointer" }}
+                    icon={<AntDesignOutlined />}
+                  />
+                </Upload>
               </Space>
             }
             className="shadow-md"
           >
+            <Modal
+              title="修改密码"
+              open={isPasswordModalOpen}
+              onCancel={() => {
+                setIsPasswordModalOpen(false);
+                passwordForm.resetFields();
+              }}
+              footer={null}
+            >
+              <PasswordForm
+                form={passwordForm}
+                onFinish={handlePasswordUpdate}
+              />
+            </Modal>
             {/* 是否存在用户信息 */}
             {userInfo ? (
               <Descriptions bordered column={2}>
@@ -361,11 +502,17 @@ const PersonalInfo = () => {
                                   email: res.data.email,
                                 });
                               }
-                            } else if (UpdateRes.message?.includes('Duplicate entry') || 
-                                       UpdateRes.message?.includes('duplicate')) {
-                              message.error("该邮箱已被其他用户使用，请更换其他邮箱");
+                            } else if (
+                              UpdateRes.message?.includes("Duplicate entry") ||
+                              UpdateRes.message?.includes("duplicate")
+                            ) {
+                              message.error(
+                                "该邮箱已被其他用户使用，请更换其他邮箱"
+                              );
                             } else {
-                              message.error(UpdateRes.message || "邮箱修改失败");
+                              message.error(
+                                UpdateRes.message || "邮箱修改失败"
+                              );
                             }
                           } catch {
                             message.error("修改失败");
@@ -414,12 +561,22 @@ const PersonalInfo = () => {
               <div>加载中.........</div>
             )}
           </Card>
-          <Card title="信息上传" className="shadow-md mt-6">
-            <Flex gap="middle" justify="left">
-              <Uploading uploadAPI={uploadStu} buttonText="上传学生信息" />
-              <Uploading uploadAPI={uploadTeacher} buttonText="上传教师信息" />
-            </Flex>
-          </Card>
+          {role === "admin" && (
+            <Card title="信息上传" className="shadow-md mt-6">
+              <Flex gap="middle" justify="left">
+                <Uploading
+                  uploadAPI={uploadStu}
+                  downloadAPI={downloadStuAPI}
+                  buttonText="上传学生信息"
+                />
+                <Uploading
+                  uploadAPI={uploadTeacher}
+                  downloadAPI={downloadTeaAPI}
+                  buttonText="上传教师信息"
+                />
+              </Flex>
+            </Card>
+          )}
         </Content>
         <Footer className="text-center flex-shrink-0">
           云选课 ©{new Date().getFullYear()} Created by Turing

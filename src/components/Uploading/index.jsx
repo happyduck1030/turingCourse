@@ -139,12 +139,13 @@ const Uploading = ({
   const handleUpload = async (file) => {
     try {
       const taskId = localStorage.getItem("currentTaskId");
-      console.log("taskId" + taskId);
+      console.log("taskId   " + taskId);
       if (!taskId) {
         message.error("请先创建排课任务");
         return;
       }
       const uploadRes = await uploadAPI(taskId, file);
+      console.log("uploadRes   ", uploadRes);
       if (uploadRes.code === 200) {
         message.success("上传成功！");
         // 将数据传递给父组件
@@ -154,7 +155,7 @@ const Uploading = ({
             page: 1,
             size: 1000,
           });
-          console.log(getRes);
+          console.log("getRes   ", getRes);
           onUploadSuccess(getRes.data);
         }
       } else {
@@ -223,7 +224,7 @@ const Uploading = ({
               >
                 下载模板
               </Button>
-              ` `
+
               <Button key="cancel" onClick={() => toggleModal(0, false)}>
                 取消
               </Button>

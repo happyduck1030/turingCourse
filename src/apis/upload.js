@@ -14,10 +14,10 @@ export const uploadClass = (taskId, file) => {
   });
 };
 
-export const uploadAvatar = (taskId, file) => {
+export const uploadAvatar = (file, avaRole) => {
   const formData = new FormData();
-  formData.append("taskId", taskId);
   formData.append("file", file);
+  formData.append("role", avaRole);
   return request({
     url: "/upload_file/avatar",
     method: "POST",

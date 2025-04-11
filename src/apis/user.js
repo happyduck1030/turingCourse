@@ -52,10 +52,9 @@ export const updateUserInfoAPI = (data) => {
   });
 };
 // 更改密码
-export const updatePasswordAPI = (data) => {
+export const changeUserPasswordAPI = ({ email, verifyCode, newPassword }) => {
   return request({
-    url: "/user/update/password",
+    url: `/user/password/reset?email=${email}&verifyCode=${verifyCode}&newPassword=${newPassword}`,
     method: "PUT",
-    data,
   });
 };
