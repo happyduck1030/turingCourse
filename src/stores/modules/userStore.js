@@ -6,11 +6,14 @@ import { stuLoginAPI, teaLogoutAPI } from "../../apis/role";
 
 const useUserStore = create(
   persist(
-    (set) => ({
+    (set, get) => ({
       token: null,
       userInfo: null,
       role: null,
-      setToken: (token) => set({ token }),
+      setToken: (token) => {
+        set({ token });
+        console.log('当前token:', token);
+      },
       setUserInfo: (userInfo) => set({ userInfo }),
       setRole: (role) => set({ role }),
       logout: async (role) => {
@@ -55,7 +58,13 @@ const useUserStore = create(
         }
       },
     }),
-    { name: "user-storage" }
+    { 
+      name: "user-storage",
+      onRehydrateStorage: () => (state) => {
+        // 在状态恢复后打印token
+        console.log('页面加载时的token:', state?.token);
+      }
+    }
   )
 );
 

@@ -24,8 +24,9 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
         size: 10,
         className: value,
       };
-
+      console.log("班级查询参数 ",params)
       const res = await getClassByCondition(params);
+      console.log("班级查询结果 ",res)
       if (res.code === 200 && res.data) {
         const options = res.data.rows.map((item) => ({
           value: item.className,

@@ -1,5 +1,6 @@
 import {request} from '@/utils/request'
 import useUserStore from "@/stores/modules/userStore";
+
 //班级不排课
 export const classScheduleAPI = (params) => {
   return request({
@@ -145,6 +146,7 @@ export const splitCoursesAPI = (params) => {
 }
 //查询合班
 export const getMergedCoursesAPI = (params) => {
+  console.log(params)
   return request({
     url: `/course_info/queryMerge`,
     method: 'GET',
@@ -325,6 +327,26 @@ export const getCourseUnscheduledAPI = (params) => {
   })
 }
 
+//生成课表
+export const generateScheduleAPI = (params) => {
+  return request({
+    url: `/rule/generate/${params.taskId}`,
+    method: 'POST',
+    params: {
+      startDate: params.startDate,
+    }
+  })
+}
+//查询课表生成状态
+export const getScheduleStatusAPI = (params) => {
+  return request({
+    url: `/course-table/status/${params.taskId}`,
+    method: 'GET',
+    params: {
+      taskId: params.taskId
+    }
+  })
+}
 // 获取班级课表
 export const getClassSchedule = (data) => {
   return request({

@@ -85,6 +85,7 @@ const ScheduleAdjustment = () => {
           // classId: 664545026220037,
           // className: "24软工1班",
         });
+        console.log("班级课表数据res.data  ", res);
       } else {
         if (!teacherInfo.code || !teacherInfo.name) return;
         res = await getTeacherSchedule({
