@@ -1,33 +1,35 @@
 import React from "react";
-import { Checkbox } from "antd";
+import { Checkbox, List } from "antd";
 
-const FilterList = ({ data, onCheckAll, onCheckItem, checkedList }) => {
+const FilterList = ({ data, checkedList, onCheckAll, onCheckItem, idField = "班级编号", nameField = "班级名称" }) => {
+  const isAllChecked = data.length > 0 && data.every((item) => checkedList.includes(item[idField]));
+  
   return (
-    <>
-      <div className="p-2 border-b">
+    <div className="p-2">
+      <div className="mb-2">
         <Checkbox
+          checked={isAllChecked}
           onChange={onCheckAll}
-          checked={data.length === checkedList.length && data.length !== 0}
-          indeterminate={
-            checkedList.length > 0 && checkedList.length < data.length
-          }
+          disabled={data.length === 0}
         >
           全选
         </Checkbox>
       </div>
-      <div className="max-h-[300px] overflow-y-auto">
-        {data.map((item) => (
-          <div id={item["班级编号"]} className="p-2 border-b last:border-0">
+      <List
+        size="small"
+        dataSource={data}
+        renderItem={(item) => (
+          <List.Item className="p-1">
             <Checkbox
-              checked={checkedList.includes(item["班级编号"])}
-              onChange={(e) => onCheckItem(item["班级编号"], e.target.checked)}
+              checked={checkedList.includes(item[idField])}
+              onChange={(e) => onCheckItem(item[idField], e.target.checked)}
             >
-              {item["班级编号"]}
+              {item[nameField]} {item["课程名称"] ? `(${item["课程名称"]})` : ''}
             </Checkbox>
-          </div>
-        ))}
-      </div>
-    </>
+          </List.Item>
+        )}
+      />
+    </div>
   );
 };
 

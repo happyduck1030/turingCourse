@@ -7,7 +7,6 @@ const useInfoStore = create(
       classData: { tableData: [], columns: [] },
       courseData: { tableData: [], columns: [] },
       roomData: { tableData: [], columns: [] },
-
       setClassData: (data) => set({ classData: data }),
       setCourseData: (data) => set({ courseData: data }),
       setRoomData: (data) => set({ roomData: data }),

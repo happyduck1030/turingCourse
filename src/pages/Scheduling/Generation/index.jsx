@@ -1,28 +1,149 @@
-import React, { useState } from "react";
-import { Card, InputNumber, Button } from "antd";
+import React, { useState, useEffect } from "react";
+import { Card, InputNumber, Button, message, Spin } from "antd";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { MenuOutlined } from "@ant-design/icons";
+import { getPriorityAPI, priorityAPI } from "@/apis/priority";
+import { useLocation } from "react-router-dom";
 
 const Generation = () => {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
+  
+  const [loading, setLoading] = useState(false);
   const [mainRules, setMainRules] = useState([
-    { id: "1", title: "课程性质", weight: 5, order: 1 },
-    { id: "2", title: "开课院系", weight: 3, order: 2 },
-    { id: "3", title: "学生所在院系", weight: 3, order: 3 },
-    { id: "4", title: "学时类型", weight: 1, order: 4 },
-    { id: "5", title: "课程类型", weight: 1, order: 5 },
+    { id: "664544705998856", title: "课程性质", weight: 5, order: 1 },
+    { id: "664544705998857", title: "开课院系", weight: 3, order: 2 },
+    { id: "664544705998853", title: "学生所在院系", weight: 3, order: 3 },
+    { id: "664544705998854", title: "学时类型", weight: 1, order: 4 },
+    { id: "664544705998855", title: "课程类型", weight: 1, order: 5 },
   ]);
 
+  // 子规则映射表
   const [subRules, setSubRules] = useState({
-    1: [
-      { id: "sub1", title: "必修课", weight: 5 },
-      { id: "sub2", title: "专业选修课", weight: 3 },
-      { id: "sub3", title: "专业拓展课", weight: 3 },
-      { id: "sub4", title: "公共必修课", weight: 1 },
-      { id: "sub5", title: "公共选修课", weight: 1 },
+    "664544705998856": [ // 课程性质
+      { id: "664545345122309", title: "专业必修", weight: 3 },
+      { id: "664545344471045", title: "专业选修", weight: 3 },
+      { id: "664545344790533", title: "公共必修", weight: 3 },
+    ],
+    "664544705998857": [ // 开课院系
+      { id: "664545345777669", title: "外国语学院", weight: 3 },
+      { id: "664545346117637", title: "经济管理学院", weight: 3 },
+      { id: "664545346433029", title: "公共课部", weight: 3 },
+      { id: "664545346756613", title: "机械工程学院", weight: 3 },
+      { id: "664545347088389", title: "信息工程学院", weight: 3 },
+      { id: "664545347411973", title: "理学院", weight: 3 },
+      { id: "664545347739653", title: "计算机学院", weight: 3 },
+    ],
+    "664544705998853": [ // 学生所在院系
+      { id: "664544705998858", title: "学时所在院系", weight: 3 },
+    ],
+    "664544705998854": [ // 学时类型
+      { id: "664544705998859", title: "64学时以上", weight: 5 },
+      { id: "664544705998860", title: "32~64学时", weight: 3 },
+      { id: "664544705998861", title: "32学时以下", weight: 1 },
+    ],
+    "664544705998855": [ // 课程类型
+      { id: "664544705998862", title: "理论", weight: 3 },
+      { id: "664544705998863", title: "实验", weight: 3 },
+      { id: "664544705998864", title: "上机", weight: 3 },
     ],
   });
 
-  const [selectedRule, setSelectedRule] = useState("1");
+  const [selectedRule, setSelectedRule] = useState("664544705998856"); // 默认选中课程性质
+
+  // 获取优先级设置
+  useEffect(() => {
+    fetchPrioritySettings();
+  }, [taskId]);
+
+  const fetchPrioritySettings = async () => {
+    if (!taskId) return;
+    
+    setLoading(true);
+    try {
+      const res = await getPriorityAPI({ taskId });
+      if (res.code === 200 && res.data) {
+        // 处理主规则
+        const mainRuleData = res.data.filter(item => item.parentId === "null");
+        if (mainRuleData.length > 0) {
+          const updatedMainRules = mainRules.map(rule => {
+            const matchedRule = mainRuleData.find(item => item.ruleName === rule.title);
+            return matchedRule ? { ...rule, weight: matchedRule.priority } : rule;
+          });
+          setMainRules(updatedMainRules);
+        }
+
+        // 处理子规则
+        const newSubRules = { ...subRules };
+        Object.keys(newSubRules).forEach(parentId => {
+          const childRules = res.data.filter(item => item.parentId === parentId);
+          if (childRules.length > 0) {
+            newSubRules[parentId] = newSubRules[parentId].map(rule => {
+              const matchedRule = childRules.find(item => item.ruleName === rule.title);
+              return matchedRule ? { ...rule, weight: matchedRule.priority } : rule;
+            });
+          }
+        });
+        setSubRules(newSubRules);
+      }
+    } catch (error) {
+      console.error("获取优先级设置失败:", error);
+      message.error("获取优先级设置失败");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 保存优先级设置
+  const savePrioritySettings = async () => {
+    if (!taskId) {
+      message.error("请先创建排课任务");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // 构建请求数据
+      const priorityDTOs = [];
+      
+      // 添加主规则
+      mainRules.forEach(rule => {
+        priorityDTOs.push({
+          id: rule.id,
+          priority: rule.weight
+        });
+      });
+
+      // 添加子规则
+      Object.values(subRules).flat().forEach(rule => {
+        priorityDTOs.push({
+          id: rule.id,
+          priority: rule.weight
+        });
+      });
+      
+      console.log("priorityDTOs:", priorityDTOs);
+      
+      // 修改API调用方式，确保数据格式正确
+      const res = await priorityAPI({
+        taskId,
+        priorityDTOs
+      });
+      
+      console.log("保存优先级设置响应:", res);
+      if (res.code === 200) {
+        message.success("保存成功");
+      } else {
+        message.error(res.message || "保存失败");
+      }
+    } catch (error) {
+      console.error("保存优先级设置失败:", error);
+      message.error("保存优先级设置失败");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleDragEnd = (result) => {
     if (!result.destination) return;
@@ -54,123 +175,127 @@ const Generation = () => {
   };
 
   return (
-    <div className="flex gap-4">
-      <Card title="排课优先级调整" className="w-1/2">
-        <div className="mb-3 text-gray-500 text-sm">
-          调整数值来设置优先级，数值越大优先级越高
-        </div>
-        <DragDropContext onDragEnd={handleDragEnd}>
-          <Droppable droppableId="mainRules">
-            {(provided) => (
-              <div {...provided.droppableProps} ref={provided.innerRef}>
-                {mainRules.map((rule, index) => (
-                  <Draggable key={rule.id} draggableId={rule.id} index={index}>
-                    {(provided, snapshot) => (
-                      <div
-                        ref={provided.innerRef}
-                        {...provided.draggableProps}
-                        className={`flex items-center justify-between p-3 mb-2 border rounded cursor-pointer transition-all
-                          ${
-                            selectedRule === rule.id ? "bg-blue-50" : "bg-white"
-                          }
-                          ${
-                            snapshot.isDragging
-                              ? "shadow-lg border-blue-400"
-                              : ""
-                          }
-                          hover:border-blue-400`}
-                        onClick={() => setSelectedRule(rule.id)}
-                      >
-                        <div className="flex items-center">
-                          <span
-                            {...provided.dragHandleProps}
-                            className="mr-2 p-1 hover:bg-gray-100 rounded cursor-move"
+    <Spin spinning={loading}>
+      <div className="flex gap-4 flex-col">
+        <div className="flex gap-4">
+          <Card title="排课优先级调整" className="w-1/2">
+            <div className="mb-3 text-gray-500 text-sm">
+              调整数值来设置优先级，数值越大优先级越高
+            </div>
+            <DragDropContext onDragEnd={handleDragEnd}>
+              <Droppable droppableId="mainRules">
+                {(provided) => (
+                  <div {...provided.droppableProps} ref={provided.innerRef}>
+                    {mainRules.map((rule, index) => (
+                      <Draggable key={rule.id} draggableId={rule.id} index={index}>
+                        {(provided, snapshot) => (
+                          <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            className={`flex items-center justify-between p-3 mb-2 border rounded cursor-pointer transition-all
+                              ${
+                                selectedRule === rule.id ? "bg-blue-50" : "bg-white"
+                              }
+                              ${
+                                snapshot.isDragging
+                                  ? "shadow-lg border-blue-400"
+                                  : ""
+                              }
+                              hover:border-blue-400`}
+                            onClick={() => setSelectedRule(rule.id)}
                           >
-                            <MenuOutlined />
-                          </span>
-                          <span>{rule.title}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-gray-500 text-sm">权重</span>
-                          <InputNumber
-                            min={1}
-                            max={5}
-                            value={rule.weight}
-                            onChange={(value) => {
-                              const updatedRules = mainRules.map((r) =>
-                                r.id === rule.id ? { ...r, weight: value } : r
-                              );
-                              setMainRules(updatedRules);
-                            }}
-                            onClick={(e) => e.stopPropagation()}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </Draggable>
-                ))}
-                {provided.placeholder}
-              </div>
-            )}
-          </Droppable>
-        </DragDropContext>
-      </Card>
+                            <div className="flex items-center">
+                              <span
+                                {...provided.dragHandleProps}
+                                className="mr-2 p-1 hover:bg-gray-100 rounded cursor-move"
+                              >
+                                <MenuOutlined />
+                              </span>
+                              <span>{rule.title}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-gray-500 text-sm">权重</span>
+                              <InputNumber
+                                min={1}
+                                max={5}
+                                value={rule.weight}
+                                onChange={(value) => {
+                                  const updatedRules = mainRules.map((r) =>
+                                    r.id === rule.id ? { ...r, weight: value } : r
+                                  );
+                                  setMainRules(updatedRules);
+                                }}
+                                onClick={(e) => e.stopPropagation()}
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            </DragDropContext>
+          </Card>
 
-      <Card title="课程性质优先级调整" className="w-1/2">
-        <DragDropContext onDragEnd={handleSubDragEnd}>
-          <Droppable droppableId="subRules">
-            {(provided) => (
-              <div {...provided.droppableProps} ref={provided.innerRef}>
-                {subRules[selectedRule]?.map((rule, index) => (
-                  <Draggable key={rule.id} draggableId={rule.id} index={index}>
-                    {(provided) => (
-                      <div
-                        ref={provided.innerRef}
-                        {...provided.draggableProps}
-                        className="flex items-center justify-between p-3 mb-2 border rounded bg-white"
-                      >
-                        <div className="flex items-center">
-                          <span {...provided.dragHandleProps} className="mr-2">
-                            <MenuOutlined />
-                          </span>
-                          <span>{rule.title}</span>
-                        </div>
-                        <InputNumber
-                          min={1}
-                          max={5}
-                          value={rule.weight}
-                          onChange={(value) => {
-                            const updatedRules = subRules[selectedRule].map(
-                              (r) =>
-                                r.id === rule.id ? { ...r, weight: value } : r
-                            );
-                            setSubRules({
-                              ...subRules,
-                              [selectedRule]: updatedRules,
-                            });
-                          }}
-                        />
-                      </div>
-                    )}
-                  </Draggable>
-                ))}
-                {provided.placeholder}
-              </div>
-            )}
-          </Droppable>
-        </DragDropContext>
-      </Card>
+          <Card title={`${mainRules.find(r => r.id === selectedRule)?.title || ''}优先级调整`} className="w-1/2">
+            <DragDropContext onDragEnd={handleSubDragEnd}>
+              <Droppable droppableId="subRules">
+                {(provided) => (
+                  <div {...provided.droppableProps} ref={provided.innerRef}>
+                    {subRules[selectedRule]?.map((rule, index) => (
+                      <Draggable key={rule.id} draggableId={rule.id} index={index}>
+                        {(provided) => (
+                          <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            className="flex items-center justify-between p-3 mb-2 border rounded bg-white"
+                          >
+                            <div className="flex items-center">
+                              <span {...provided.dragHandleProps} className="mr-2">
+                                <MenuOutlined />
+                              </span>
+                              <span>{rule.title}</span>
+                            </div>
+                            <InputNumber
+                              min={1}
+                              max={5}
+                              value={rule.weight}
+                              onChange={(value) => {
+                                const updatedRules = subRules[selectedRule].map(
+                                  (r) =>
+                                    r.id === rule.id ? { ...r, weight: value } : r
+                                );
+                                setSubRules({
+                                  ...subRules,
+                                  [selectedRule]: updatedRules,
+                                });
+                              }}
+                            />
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            </DragDropContext>
+          </Card>
+        </div>
 
-      <Button
-        type="primary"
-        className="fixed bottom-4 right-4"
-        onClick={() => {
-          // 处理开始生成逻辑
-        }}
-      >
-        开始生成
-      </Button>
-    </div>
+        <div className="flex justify-end">
+          <Button
+            type="primary"
+            onClick={savePrioritySettings}
+            loading={loading}
+          >
+            保存设置
+          </Button>
+        </div>
+      </div>
+    </Spin>
   );
 };
 

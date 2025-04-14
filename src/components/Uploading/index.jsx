@@ -111,8 +111,9 @@ const Uploading = ({ onUploadSuccess, uploadAPI }) => {
             message.success("上传成功！");
             // console.log("upload组件打印上传数据" + JSON.stringify(jsonData));
             console.log("调用上传API" + JSON.stringify(res));
-          } catch {
+          } catch(error){
             message.error("上传失败！");
+            console.log("上传失败！",error);
             return;
           }
         }
