@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { Select, Button, Card, message, Modal } from "antd";
+import { Select, Button, Card, message } from "antd";
 import { TeamOutlined, CalendarOutlined } from "@ant-design/icons";
 import { getClassSchedule, getTeacherSchedule } from "../../../apis/schedule";
 import ClassSelector from "../components/ClassSelector";
@@ -17,7 +17,6 @@ const ScheduleViewer = () => {
   // 状态
   const [selectedObject, setSelectedObject] = useState("班级课表");
   const [selectedWeek, setSelectedWeek] = useState("");
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [loadingSchedule, setLoadingSchedule] = useState(false);
   // 筛选课表对象
   const objectOptions = [
@@ -91,35 +90,35 @@ const ScheduleViewer = () => {
     }
   }, [selectedWeek, fetchScheduleData]);
   // 添加初始化筛选条件的 effect
-  useEffect(() => {
-    const cachedFilter = localStorage.getItem("viewer-schedule-filter");
-    if (cachedFilter) {
-      const filter = JSON.parse(cachedFilter);
-      setSelectedObject(filter.selectedObject);
-      setSelectedWeek(filter.selectedWeek);
-      if (filter.selectedObject === "班级课表") {
-        setClassInfo({ code: filter.code, name: filter.name });
-      } else {
-        setTeacherInfo({ code: filter.code, name: filter.name });
-      }
-    }
-  }, []);
+  // useEffect(() => {
+  //   const cachedFilter = localStorage.getItem("viewer-schedule-filter");
+  //   if (cachedFilter) {
+  //     const filter = JSON.parse(cachedFilter);
+  //     setSelectedObject(filter.selectedObject);
+  //     setSelectedWeek(filter.selectedWeek);
+  //     if (filter.selectedObject === "班级课表") {
+  //       setClassInfo({ code: filter.code, name: filter.name });
+  //     } else {
+  //       setTeacherInfo({ code: filter.code, name: filter.name });
+  //     }
+  //   }
+  // }, []);
 
   // 监听筛选条件变化并缓存
-  useEffect(() => {
-    if (selectedWeek && (classInfo.code || teacherInfo.code)) {
-      const filterData = {
-        selectedObject,
-        selectedWeek,
-        code: selectedObject === "班级课表" ? classInfo.code : teacherInfo.code,
-        name: selectedObject === "班级课表" ? classInfo.name : teacherInfo.name,
-      };
-      localStorage.setItem(
-        "viewer-schedule-filter",
-        JSON.stringify(filterData)
-      );
-    }
-  }, [selectedObject, selectedWeek, classInfo, teacherInfo]);
+  // useEffect(() => {
+  //   if (selectedWeek && (classInfo.code || teacherInfo.code)) {
+  //     const filterData = {
+  //       selectedObject,
+  //       selectedWeek,
+  //       code: selectedObject === "班级课表" ? classInfo.code : teacherInfo.code,
+  //       name: selectedObject === "班级课表" ? classInfo.name : teacherInfo.name,
+  //     };
+  //     localStorage.setItem(
+  //       "viewer-schedule-filter",
+  //       JSON.stringify(filterData)
+  //     );
+  //   }
+  // }, [selectedObject, selectedWeek, classInfo, teacherInfo]);
   // 处理选择课表对象
   const handleObjectChange = (value) => {
     setSelectedObject(value);
@@ -187,7 +186,7 @@ const ScheduleViewer = () => {
             />
           </div>
 
-          {selectedObject === "班级课表" ? (
+          {/* {selectedObject === "班级课表" ? (
             <ClassSelector
               onClassSelect={(info) => {
                 setClassInfo(info);
@@ -204,6 +203,23 @@ const ScheduleViewer = () => {
                 Promise.resolve().then(() => {
                   fetchScheduleData();
                 });
+              }}
+              taskId={taskId}
+            />
+          )} */}
+          {selectedObject === "班级课表" ? (
+            <ClassSelector
+              onClassSelect={(info) => {
+                setClassInfo(info);
+                if (selectedWeek) fetchScheduleData();
+              }}
+              taskId={taskId}
+            />
+          ) : (
+            <TeacherSelector
+              onTeacherSelect={(info) => {
+                setTeacherInfo(info);
+                if (selectedWeek) fetchScheduleData();
               }}
               taskId={taskId}
             />
@@ -225,18 +241,6 @@ const ScheduleViewer = () => {
           </Card>
         </div>
       </div>
-      <Modal
-        title="确认调课"
-        open={showConfirmModal}
-        onOk={() => {
-          // 处理调课逻辑
-          message.success("调课成功");
-          setShowConfirmModal(false);
-        }}
-        onCancel={() => setShowConfirmModal(false)}
-      >
-        <p>确认要调整选中的课程时间吗？</p>
-      </Modal>
     </div>
   );
 };

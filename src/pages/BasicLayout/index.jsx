@@ -7,16 +7,7 @@ import {
   SettingOutlined,
   AntDesignOutlined,
 } from "@ant-design/icons";
-import {
-  Breadcrumb,
-  Layout,
-  Menu,
-  Dropdown,
-  Space,
-  Avatar,
-  message,
-  Modal,
-} from "antd";
+import { Layout, Menu, Dropdown, Space, Avatar, message, Modal } from "antd";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 import { deleteAccountAPI } from "../../apis/user";
@@ -79,6 +70,7 @@ const items2 = [
   },
 ];
 
+// 在 BasicLayout 组件中添加状态
 const BasicLayout = () => {
   const navigate = useNavigate();
 

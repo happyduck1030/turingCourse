@@ -76,14 +76,14 @@ const ScheduleAdjustment = () => {
       if (selectedObject === "班级课表") {
         if (!classInfo.code || !classInfo.name) return;
         res = await getClassSchedule({
-          // taskId,
-          // week: selectedWeek,
-          // classCode: classInfo.code,
-          // className: classInfo.name,
-          taskId: 664544704684037,
+          taskId,
           week: selectedWeek,
-          classId: 664545026220037,
-          className: "24软工1班",
+          classId: classInfo.code,
+          className: classInfo.name,
+          // taskId: 664544704684037,
+          // week: selectedWeek,
+          // classId: 664545026220037,
+          // className: "24软工1班",
         });
       } else {
         if (!teacherInfo.code || !teacherInfo.name) return;
@@ -125,32 +125,32 @@ const ScheduleAdjustment = () => {
   }, [selectedWeek, fetchScheduleData]);
 
   // 添加初始化筛选条件的 effect
-  useEffect(() => {
-    const cachedFilter = localStorage.getItem("schedule-filter");
-    if (cachedFilter) {
-      const filter = JSON.parse(cachedFilter);
-      setSelectedObject(filter.selectedObject);
-      setSelectedWeek(filter.selectedWeek);
-      if (filter.selectedObject === "班级课表") {
-        setClassInfo({ code: filter.code, name: filter.name });
-      } else {
-        setTeacherInfo({ code: filter.code, name: filter.name });
-      }
-    }
-  }, []);
+  // useEffect(() => {
+  //   const cachedFilter = localStorage.getItem("schedule-filter");
+  //   if (cachedFilter) {
+  //     const filter = JSON.parse(cachedFilter);
+  //     setSelectedObject(filter.selectedObject);
+  //     setSelectedWeek(filter.selectedWeek);
+  //     if (filter.selectedObject === "班级课表") {
+  //       setClassInfo({ code: filter.code, name: filter.name });
+  //     } else {
+  //       setTeacherInfo({ code: filter.code, name: filter.name });
+  //     }
+  //   }
+  // }, []);
 
   // 监听筛选条件变化并缓存
-  useEffect(() => {
-    if (selectedWeek && (classInfo.code || teacherInfo.code)) {
-      const filterData = {
-        selectedObject,
-        selectedWeek,
-        code: selectedObject === "班级课表" ? classInfo.code : teacherInfo.code,
-        name: selectedObject === "班级课表" ? classInfo.name : teacherInfo.name,
-      };
-      localStorage.setItem("schedule-filter", JSON.stringify(filterData));
-    }
-  }, [selectedObject, selectedWeek, classInfo, teacherInfo]);
+  // useEffect(() => {
+  //   if (selectedWeek && (classInfo.code || teacherInfo.code)) {
+  //     const filterData = {
+  //       selectedObject,
+  //       selectedWeek,
+  //       code: selectedObject === "班级课表" ? classInfo.code : teacherInfo.code,
+  //       name: selectedObject === "班级课表" ? classInfo.name : teacherInfo.name,
+  //     };
+  //     localStorage.setItem("schedule-filter", JSON.stringify(filterData));
+  //   }
+  // }, [selectedObject, selectedWeek, classInfo, teacherInfo]);
 
   // 处理选择课表对象
   const handleObjectChange = (value) => {
@@ -195,9 +195,7 @@ const ScheduleAdjustment = () => {
             <ClassSelector
               onClassSelect={(info) => {
                 setClassInfo(info);
-                Promise.resolve().then(() => {
-                  fetchScheduleData();
-                });
+                if (selectedWeek) fetchScheduleData();
               }}
               taskId={taskId}
             />
@@ -205,9 +203,7 @@ const ScheduleAdjustment = () => {
             <TeacherSelector
               onTeacherSelect={(info) => {
                 setTeacherInfo(info);
-                Promise.resolve().then(() => {
-                  fetchScheduleData();
-                });
+                if (selectedWeek) fetchScheduleData();
               }}
               taskId={taskId}
             />

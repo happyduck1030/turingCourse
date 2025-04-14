@@ -44,5 +44,31 @@ request.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+// 新的axios实例：专门用于长时间请求
+const longRequest = axios.create({
+  baseURL: "/api",
+  timeout: 1800000, // 30分钟
+});
 
-export { request };
+longRequest.interceptors.request.use(
+  (config) => {
+    const token = useUserStore.getState().token;
+    if (token) {
+      config.headers.Authorization = `${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+longRequest.interceptors.response.use(
+  (response) => {
+    return response.data;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+export { request, longRequest };

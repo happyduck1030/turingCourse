@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from "react";
 import {
   Card,
-  Statistic,
+  message,
   Progress,
   Table,
   Space,
   Button,
   Row,
   Col,
+  Modal,
 } from "antd";
 import ReactECharts from "echarts-for-react";
-
+import { useNavigate } from "react-router-dom";
+import { changeStatusAPI } from "@/apis/task";
 const ScheduleQualityAnalysis = () => {
+  const navigate = useNavigate();
   const [analysisData, setAnalysisData] = useState({
     overallScore: 0,
     metrics: [],
@@ -104,16 +107,44 @@ const ScheduleQualityAnalysis = () => {
       },
     ],
   };
-
+  const handleFinishTask = () => {
+    Modal.confirm({
+      title: "确认完成排课任务",
+      content: "确认完成当前排课任务并退出吗？",
+      okText: "确认",
+      cancelText: "取消",
+      onOk: async () => {
+        try {
+          const currentTaskId = localStorage.getItem("currentTaskId");
+          const res = await changeStatusAPI(currentTaskId, "1");
+          if (res.code === 200) {
+            message.success("排课任务已完成");
+            navigate("/courseTask");
+          } else {
+            message.error("更新任务状态失败");
+          }
+          console.log("完成res  ", res);
+        } catch (error) {
+          message.error("操作失败", error);
+        }
+      },
+    });
+  };
   return (
     <div className="p-4">
       <Space
         direction="vertical"
         className="w-full bg-white p-8 border-1 rounded-md"
       >
-        <Button type="primary" onClick={exportReport}>
-          导出分析报告
-        </Button>
+        <div className="flex left gap-4">
+          <Button type="primary" onClick={exportReport}>
+            导出分析报告
+          </Button>
+          <Button type="primary" onClick={handleFinishTask}>
+            完成排课任务
+          </Button>
+        </div>
+
         <div>
           <Row gutter={[16, 16]}>
             <Col span={6}>

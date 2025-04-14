@@ -20,11 +20,19 @@ export const searchTaskAPI = ({ page, size }) => {
     method: "PUT",
   });
 };
-
-export const changeStatusAPI = (taskId) => {
+export const searchTaskByConditonAPI = ({ page, size, taskName }) => {
+  return request({
+    url: `/scheduling-task/page?page=${page}&size=${size}&taskName=${taskName}`,
+    method: "PUT",
+  });
+};
+export const changeStatusAPI = (taskId, status) => {
   return request({
     url: `/scheduling-task/status/${taskId}`,
     method: "PUT",
+    params: {
+      status,
+    },
   });
 };
 export const publishTaskAPI = ({ task_id, schoolCode, type }) => {

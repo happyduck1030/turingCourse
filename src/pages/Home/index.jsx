@@ -1,10 +1,19 @@
-import React from "react";
+import React, { useState, useRef } from "react";
 import {
   DownOutlined,
   SettingOutlined,
   AntDesignOutlined,
 } from "@ant-design/icons";
-import { Layout, Menu, Dropdown, Space, Avatar, message, Modal } from "antd";
+import {
+  Layout,
+  Menu,
+  Dropdown,
+  Space,
+  Avatar,
+  message,
+  Modal,
+  Tour,
+} from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
 import useUserStore from "../../stores/modules/userStore";
 import { deleteAccountAPI } from "../../apis/user";
@@ -40,6 +49,9 @@ const { Header, Content, Footer } = Layout;
 const items1 = [
   { key: "/home", label: "首页" },
   { key: "/courseTask", label: "排课任务" },
+  { key: "/feedback", label: "意见反馈" },
+  { key: "/manual", label: "使用手册" },
+  { key: "/help", label: "帮助中心" },
 ];
 
 const Home = () => {
@@ -99,19 +111,58 @@ const Home = () => {
         break;
     }
   };
+  //漫游导航
+  const [open, setOpen] = useState(true);
+  // 修改 ref 的设置方式
+  const menuRef = useRef(null);
+  const courseTaskRef = useRef(null);
+
+  const steps = [
+    {
+      title: "开始使用",
+      description: "点击排课任务去创建新任务吧！",
+      target: () => courseTaskRef.current,
+      placement: "right",
+      mask: {
+        style: {
+          boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.75)",
+        },
+      },
+      nextButtonProps: {
+        children: "我知道了",
+      },
+    },
+  ];
+
+  // 在 return 中修改 Menu 部分
   return (
     <div className="min-h-screen">
       <Layout className="h-screen">
         <Header className="flex items-center">
           <div className="demo-logo" />
-          <Menu
-            theme="dark"
-            mode="horizontal"
-            items={items1}
-            className="flex-1 min-w-0"
-            onClick={handleTopMenuClick}
-            selectedKeys={selectedKey}
-          />
+          <div ref={menuRef} className="flex-1 min-w-0">
+            <Menu
+              theme="dark"
+              mode="horizontal"
+              items={items1}
+              onClick={handleTopMenuClick}
+              selectedKeys={selectedKey}
+            />
+            <div
+              ref={courseTaskRef}
+              style={{
+                position: "absolute",
+                top: "0",
+                left: "0",
+                padding: "10px 35px",
+                transform: "translateX(120px)",
+                height: "50px",
+                display: "flex",
+                alignItems: "center",
+                pointerEvents: "none",
+              }}
+            />
+          </div>
           <Avatar
             size={{
               xs: 20,
@@ -147,6 +198,13 @@ const Home = () => {
           </div>
         </Content>
       </Layout>
+      <Tour
+        open={open}
+        onClose={() => setOpen(false)}
+        steps={steps}
+        type="primary"
+        mask={true}
+      />
     </div>
   );
 };

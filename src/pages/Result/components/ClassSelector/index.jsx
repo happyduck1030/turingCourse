@@ -35,6 +35,7 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
         }));
         setClassOptions(options);
       }
+      console.log("班级信息:", res);
     } catch (error) {
       console.error("查询班级出错:", error);
     } finally {

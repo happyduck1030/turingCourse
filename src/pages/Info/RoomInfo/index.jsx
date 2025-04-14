@@ -1,12 +1,83 @@
-import React, { useEffect } from "react";
-import { Table, message, Button } from "antd";
+import React, { useEffect, useState } from "react";
+import {
+  Table,
+  message,
+  Button,
+  Modal,
+  Space,
+  Form,
+  Input,
+  Row,
+  Col,
+} from "antd";
 import Uploading from "@/components/Uploading/index";
 import useInfoStore from "../../../stores/modules/infoStore";
 import { uploadClassroom } from "@/apis/upload";
 import { getAllRoom } from "@/apis/info/room";
 import { downloadRoomAPI } from "@/apis/download";
+import { deleteRoom } from "../../../apis/info/delete";
 const RoomInfo = () => {
   const { roomData, setRoomData } = useInfoStore();
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [editingRecord, setEditingRecord] = useState(null);
+  const [form] = Form.useForm();
+  //列表操作
+  const handleEdit = (record) => {
+    setEditingRecord(record);
+    form.setFieldsValue(record);
+    setIsModalVisible(true);
+  };
+
+  const handleEditSubmit = async () => {
+    try {
+      const values = await form.validateFields();
+      // TODO: 调用编辑API
+      console.log("编辑的值：", values);
+      setIsModalVisible(false);
+      message.success("编辑成功");
+      fetchData(); // 刷新数据
+    } catch (error) {
+      message.error("编辑失败");
+    }
+  };
+
+  const handleDelete = (record) => {
+    Modal.confirm({
+      title: "确认删除",
+      content: "确定要删除这条记录吗？",
+      okText: "确认",
+      cancelText: "取消",
+      onOk: async () => {
+        try {
+          // TODO: 调用删除API
+          console.log("删除的记录：", record);
+          message.success("删除成功");
+          fetchData(); // 刷新数据
+        } catch {
+          message.error("删除失败");
+        }
+      },
+    });
+  };
+
+  const operationColumns = [
+    {
+      title: "操作",
+      key: "operation",
+      fixed: "right",
+      align: "center",
+      render: (_, record) => (
+        <Space size="middle">
+          <Button type="link" onClick={() => handleEdit(record)}>
+            编辑
+          </Button>
+          <Button type="link" danger onClick={() => handleDelete(record)}>
+            删除
+          </Button>
+        </Space>
+      ),
+    },
+  ];
   // 更新数据
   const handleUploadSuccess = (data) => {
     const { rows } = data;
@@ -26,7 +97,22 @@ const RoomInfo = () => {
     }
   };
   //清空数据
-  const handleClearData = () => {
+  const handleClearData = async () => {
+    const taskId = localStorage.getItem("currentTaskId");
+    try {
+      const res = await deleteRoom(taskId);
+      console.log("清空res   ", res);
+      if (res.code === 200) {
+        setRoomData({
+          tableData: [],
+          columns: [],
+        });
+        message.success("数据已清空");
+      }
+    } catch (error) {
+      message.error("删除失败 " + error);
+      return;
+    }
     setRoomData({
       tableData: [],
       columns: [],
@@ -89,7 +175,7 @@ const RoomInfo = () => {
       {roomData?.tableData?.length > 0 && (
         <div className="flex-1 overflow-auto">
           <Table
-            columns={roomData.columns}
+            columns={[...(roomData.columns || []), ...operationColumns]}
             dataSource={roomData.tableData}
             scroll={{ x: "max-content", y: 400 }}
             bordered
@@ -98,6 +184,34 @@ const RoomInfo = () => {
               pageSize: 10,
             }}
           />
+
+          <Modal
+            title="编辑教室信息"
+            open={isModalVisible}
+            width={800}
+            onOk={handleEditSubmit}
+            onCancel={() => {
+              setIsModalVisible(false);
+              form.resetFields();
+            }}
+          >
+            <Form form={form} layout="vertical">
+              <Row gutter={16}>
+                {editingRecord &&
+                  Object.keys(editingRecord).map((key) => (
+                    <Col span={12} key={key}>
+                      <Form.Item
+                        name={key}
+                        label={key}
+                        rules={[{ required: true, message: `请输入${key}` }]}
+                      >
+                        <Input />
+                      </Form.Item>
+                    </Col>
+                  ))}
+              </Row>
+            </Form>
+          </Modal>
         </div>
       )}
     </div>

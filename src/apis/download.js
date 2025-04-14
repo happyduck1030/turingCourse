@@ -1,4 +1,4 @@
-import { request } from "@/utils/request";
+import { request, longRequest } from "@/utils/request";
 // 模板下载
 export const downloadClassAPI = () => {
   return request({
@@ -37,9 +37,7 @@ export const downloadStuAPI = () => {
 };
 // 课表下载
 export const downloadScheduleAPI = (taskId) => {
-  return request({
-    url: `/course-table/excel/${taskId}`,
-    method: "GET",
+  return longRequest.get(`/schedule/download/${taskId}`, {
     responseType: "blob",
   });
 };

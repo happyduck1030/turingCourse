@@ -24,6 +24,7 @@ import {
   Tag,
   Modal,
   Form,
+  Badge,
 } from "antd";
 import { useNavigate, useLocation } from "react-router-dom";
 import dayjs from "dayjs";
@@ -31,9 +32,13 @@ import dayjs from "dayjs";
 import useUserStore from "../../stores/modules/userStore";
 import { createTaskAPI } from "../../apis/task";
 import { deleteAccountAPI } from "../../apis/user";
-import { searchTaskAPI } from "../../apis/task";
-import { publishTaskAPI, copyTaskAPI, deleteTaskAPI } from "../../apis/task";
-// import { set } from "lodash";
+import {
+  publishTaskAPI,
+  copyTaskAPI,
+  deleteTaskAPI,
+  searchTaskAPI,
+  searchTaskByConditonAPI,
+} from "../../apis/task";
 
 // 下拉菜单
 const items = [
@@ -73,6 +78,11 @@ const items1 = [
 ];
 
 const CourseTask = () => {
+  //发布标记
+  const [lastPublishedId, setLastPublishedId] = useState(null);
+  //任务搜索
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
   // 下拉菜单
   const { logout, setToken, setUserInfo, userInfo, role } = useUserStore();
   const navigate = useNavigate();
@@ -134,18 +144,36 @@ const CourseTask = () => {
       dataIndex: "taskName",
       key: "taskName",
       align: "center",
+      width: 150,
+      render: (text, record) => (
+        <Space>
+          {text}
+          {record.id === lastPublishedId && (
+            <Badge
+              count="已发布"
+              style={{
+                backgroundColor: "#52c41a",
+                fontSize: "12px",
+                padding: "0 6px",
+              }}
+            />
+          )}
+        </Space>
+      ),
     },
     {
       title: "任务描述",
       dataIndex: "taskDesc",
       key: "taskDesc",
       align: "center",
+      width: 200,
     },
     {
       title: "状态",
       dataIndex: "status",
       key: "status",
       align: "center",
+      width: 100,
       render: (status) => (
         <Tag color={status === "0" ? "red" : "green"}>
           {status === "0" ? "未完成" : "已完成"}
@@ -157,6 +185,7 @@ const CourseTask = () => {
       dataIndex: "createTime",
       key: "createTime",
       align: "center",
+      width: 180,
       render: (timeStamp) => {
         return dayjs(timeStamp).format("YYYY-MM-DD HH:mm:ss");
       },
@@ -166,6 +195,7 @@ const CourseTask = () => {
       dataIndex: "lastTime",
       key: "lastTime",
       align: "center",
+      width: 180,
       render: (timeStamp) => {
         return dayjs(timeStamp).format("YYYY-MM-DD HH:mm:ss");
       },
@@ -175,11 +205,13 @@ const CourseTask = () => {
       dataIndex: "username",
       key: "username",
       align: "center",
+      width: 120,
     },
     {
       title: "操作",
       key: "action",
       align: "center",
+      width: 400,
       render: (_, record) => (
         <Space size="middle">
           <Button
@@ -203,14 +235,15 @@ const CourseTask = () => {
                   schoolCode: userInfo.schoolCode,
                   type: 0,
                 });
-                console.log(res);
                 if (res.code === 200) {
                   message.success("发布任务成功");
+                  setLastPublishedId(record.id);
+                  console.log("发布res  ", res, "发布id ", record.id);
                 } else {
-                  message.error("发布任务失败");
+                  message.error("发布任务失败  " + res.message);
                 }
-              } catch {
-                message.error("发布任务失败");
+              } catch (error) {
+                message.error("发布任务失败  " + error);
               }
             }}
           >
@@ -228,7 +261,6 @@ const CourseTask = () => {
                 } else {
                   message.error("复用任务失败");
                 }
-                console.log(res);
               } catch {
                 message.error("复用任务失败");
               }
@@ -327,8 +359,25 @@ const CourseTask = () => {
       </div>
     );
   }
+
+  const handleSearch = async (value) => {
+    try {
+      const res = await searchTaskByConditonAPI({
+        page: 1,
+        size: 10,
+        taskName: value || "",
+      });
+      console.log("searchRes   ", res);
+      if (res.code === 200) {
+        setSearchResults(res.data.rows);
+        message.success(`找到${res.data.rows.length}条结果`);
+      }
+    } catch {
+      message.error("搜索失败");
+    }
+  };
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Layout className="h-screen  bg-white">
         <Header className="flex items-center">
           <div className="demo-logo" />
@@ -360,7 +409,7 @@ const CourseTask = () => {
             </a>
           </Dropdown>
         </Header>
-        <Content className="p-6">
+        <Content className="p-6 flex-1 overflow-auto">
           <div className="flex justify-center">
             <div className="w-[80%]">
               <div className="flex gap-4 mb-4">
@@ -403,25 +452,49 @@ const CourseTask = () => {
                     </Form.Item>
                   </Form>
                 </Modal>
-                <Input
+                <Input.Search
                   placeholder="输入任务名称"
                   prefix={<SearchOutlined />}
                   style={{ width: 200 }}
+                  value={searchKeyword}
+                  onChange={(e) => setSearchKeyword(e.target.value)}
+                  onSearch={handleSearch}
+                  enterButton
                 />
               </div>
+              {searchResults.length > 0 && searchKeyword && (
+                <div className="mb-4">
+                  <div className="text-sm text-gray-600 mb-2">
+                    搜索结果：共 {searchResults.length} 条
+                  </div>
+                  <Table
+                    columns={columns}
+                    dataSource={searchResults}
+                    bordered
+                    pagination={{
+                      position: ["bottomCenter"],
+                      pageSize: 8,
+                    }}
+                    size="small"
+                  />
+                </div>
+              )}
               <Table
                 columns={columns}
                 dataSource={data}
                 bordered
                 pagination={{
                   position: ["bottomCenter"],
-                  pageSize: 8,
+                  pageSize: 7,
                 }}
+                rowClassName={(record) =>
+                  record.id === lastPublishedId ? "bg-green-50" : ""
+                }
               />
             </div>
           </div>
         </Content>
-        <Footer className="text-center flex-shrink-0">
+        <Footer className="text-center mt-auto bg-white">
           云选课 ©{new Date().getFullYear()} Created by Turing
         </Footer>
       </Layout>
