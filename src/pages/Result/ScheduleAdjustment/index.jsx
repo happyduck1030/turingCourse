@@ -76,15 +76,16 @@ const ScheduleAdjustment = () => {
       if (selectedObject === "班级课表") {
         if (!classInfo.code || !classInfo.name) return;
         res = await getClassSchedule({
-          // taskId,
-          // week: selectedWeek,
-          // classCode: classInfo.code,
-          // className: classInfo.name,
-          taskId: 664544704684037,
+          taskId,
           week: selectedWeek,
-          classId: 664545026220037,
-          className: "24软工1班",
+          classId: classInfo.code,
+          className: classInfo.name,
+          // taskId: 664544704684037,
+          // week: selectedWeek,
+          // classId: 664545026220037,
+          // className: "24软工1班",
         });
+        console.log("班级课表数据res.data  ", res);
       } else {
         if (!teacherInfo.code || !teacherInfo.name) return;
         res = await getTeacherSchedule({

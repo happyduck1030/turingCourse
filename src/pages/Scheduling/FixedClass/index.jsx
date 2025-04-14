@@ -24,6 +24,7 @@ const FixedClass = () => {
     size: 1000
   });
 
+
   // 筛选条件
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [selectedMajor, setSelectedMajor] = useState("");
@@ -85,7 +86,19 @@ const FixedClass = () => {
   useEffect(() => {
     const fetchMergedCourses = async () => {
       try {
-        const res = await getMergedCoursesAPI({ taskId: queryParams.taskId });
+        // 只有在选择了课程时才执行查询
+        if (!selectedCourse) return;
+        
+        // 获取选中课程的信息
+        const courseInfo = courseData.find(item => item.courseName === selectedCourse);
+        if (!courseInfo || !courseInfo.courseCode) return;
+        
+        const res = await getMergedCoursesAPI({ 
+          taskId: queryParams.taskId, 
+          courseCode: courseInfo.courseCode 
+        });
+        
+        console.log('获取合班信息:', res);
         if (res.code === 200 && res.data) {
           // 转换数据格式，确保 classComposition 和 className 是数组
           const mergedData = res.data.map(item => ({
@@ -102,7 +115,7 @@ const FixedClass = () => {
     };
 
     fetchMergedCourses();
-  }, [queryParams.taskId]);
+  }, [selectedCourse, courseData, queryParams.taskId]); // 依赖项添加 selectedCourse 和 courseData
 
   // 当选择课程时，获取该课程的合班信息
   useEffect(() => {
