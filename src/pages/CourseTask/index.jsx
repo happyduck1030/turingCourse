@@ -298,7 +298,7 @@ const CourseTask = () => {
     try {
       const res = await searchTaskAPI({
         page: 1,
-        size: 10,
+        size: 30,
       });
       if (res.code === 200) {
         setData(res.data.rows);
