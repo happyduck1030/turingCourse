@@ -31,8 +31,8 @@ const TimeConstrant = () => {
   const [checkedList, setCheckedList] = useState([]);
   const [currentWeek, setCurrentWeek] = useState(1);
   const [queryParams, setQueryParams] = useState({
-    // taskId: localStorage.getItem("currentTaskId") || 0,
-    taskId:0,
+    taskId: localStorage.getItem("currentTaskId") || 0,
+
     page: 1,
     size: 1000
   });

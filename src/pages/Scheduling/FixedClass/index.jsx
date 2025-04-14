@@ -18,7 +18,8 @@ const FixedClass = () => {
   const [loading, setLoading] = useState(false);
   const [activeStep, setActiveStep] = useState('course'); // 'course' 或 'class'
   const [queryParams] = useState({
-    taskId: 0,
+    //获取本地的taskId
+    taskId: localStorage.getItem("currentTaskId") || 0,
     page: 1,
     size: 1000
   });
