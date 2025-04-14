@@ -24,7 +24,7 @@ const PreScheduling = () => {
   const [activeTab, setActiveTab] = useState("1");
   const [scheduleMatrix, setScheduleMatrix] = useState([]);
   const [queryParams] = useState({
-    taskId: 0,
+    taskId: localStorage.getItem("currentTaskId") || 0,
     page: 1,
     size: 1000
   });

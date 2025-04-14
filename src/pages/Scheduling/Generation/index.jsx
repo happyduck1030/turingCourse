@@ -71,7 +71,7 @@ const Generation = () => {
     if (generatingStatus === 1) {
       statusInterval = setInterval(() => {
         checkScheduleStatus();
-      }, 3000); // 每3秒检查一次状态
+      }, 30000); // 每30秒检查一次状态
     }
     
     return () => {
