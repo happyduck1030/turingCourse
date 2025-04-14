@@ -14,11 +14,10 @@ export const copyTaskAPI = (taskId) => {
   });
 };
 
-export const searchTaskAPI = (data) => {
+export const searchTaskAPI = ({ page, size }) => {
   return request({
-    url: "/scheduling-task/page",
+    url: `/scheduling-task/page?page=${page}&size=${size}`,
     method: "PUT",
-    data,
   });
 };
 

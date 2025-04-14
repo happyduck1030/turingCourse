@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Button, Modal, Upload, message } from "antd";
 import { createStyles, useTheme } from "antd-style";
-import { InboxOutlined } from "@ant-design/icons";
-import * as XLSX from "xlsx";
+import {
+  InboxOutlined,
+  LoadingOutlined,
+  CheckCircleOutlined,
+} from "@ant-design/icons";
 
-// 将 useStyle 移到组件外部
 const useStyle = createStyles(({ token }) => ({
   "my-modal-body": {
     background: token.blue1,
@@ -24,6 +26,7 @@ const useStyle = createStyles(({ token }) => ({
   },
 }));
 
+// 添加新的图标导入
 const Uploading = ({
   onUploadSuccess,
   uploadAPI,
@@ -34,6 +37,7 @@ const Uploading = ({
   // 添加 props
   // 对话框组件
   const [isModalOpen, setIsModalOpen] = useState([false, false]);
+  const [uploadStatus, setUploadStatus] = useState("idle");
   const { styles } = useStyle();
   const token = useTheme();
   const toggleModal = (idx, target) => {
@@ -136,17 +140,21 @@ const Uploading = ({
   //   reader.readAsArrayBuffer(file);
   //   return false;
   // };
+
   const handleUpload = async (file) => {
     try {
+      setUploadStatus("loading");
       const taskId = localStorage.getItem("currentTaskId");
       console.log("taskId   " + taskId);
       if (!taskId) {
         message.error("请先创建排课任务");
+        setUploadStatus("idle");
         return;
       }
       const uploadRes = await uploadAPI(taskId, file);
       console.log("uploadRes   ", uploadRes);
       if (uploadRes.code === 200) {
+        setUploadStatus("success");
         message.success("上传成功！");
         // 将数据传递给父组件
         if (onUploadSuccess) {
@@ -159,9 +167,11 @@ const Uploading = ({
           onUploadSuccess(getRes.data);
         }
       } else {
+        setUploadStatus("idle");
         message.error("上传失败！   " + "请检查文件格式是否正确");
       }
     } catch {
+      setUploadStatus("idle");
       message.error("上传失败！");
       return;
     }
@@ -240,7 +250,16 @@ const Uploading = ({
         </p>
         <Dragger {...uploadProps}>
           <p className="ant-upload-drag-icon">
-            <InboxOutlined />
+            {uploadStatus === "loading" ? (
+              <LoadingOutlined
+                style={{ fontSize: 48, color: "#1890ff" }}
+                spin
+              />
+            ) : uploadStatus === "success" ? (
+              <CheckCircleOutlined style={{ fontSize: 48, color: "#52c41a" }} />
+            ) : (
+              <InboxOutlined style={{ fontSize: 48 }} />
+            )}
           </p>
           <p className="ant-upload-text">点击或拖拽文件到此区域上传</p>
           <p className="ant-upload-hint">
