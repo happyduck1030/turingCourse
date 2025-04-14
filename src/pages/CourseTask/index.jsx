@@ -5,13 +5,14 @@ import {
   AntDesignOutlined,
   PlusOutlined,
   SearchOutlined,
-  MoreOutlined,
   PlayCircleOutlined,
   CopyOutlined,
   SendOutlined,
+  FolderOpenTwoTone,
 } from "@ant-design/icons";
 import {
   Layout,
+  Result,
   Menu,
   Dropdown,
   Space,
@@ -32,6 +33,7 @@ import { createTaskAPI } from "../../apis/task";
 import { deleteAccountAPI } from "../../apis/user";
 import { searchTaskAPI } from "../../apis/task";
 import { publishTaskAPI, copyTaskAPI, deleteTaskAPI } from "../../apis/task";
+// import { set } from "lodash";
 
 // 下拉菜单
 const items = [
@@ -45,7 +47,7 @@ const items = [
   },
   {
     key: "2",
-    label: "个人信息",
+    label: "个人中心",
     extra: "⌘P",
   },
   {
@@ -65,13 +67,16 @@ const { Header, Content, Footer } = Layout;
 const items1 = [
   { key: "/home", label: "首页" },
   { key: "/courseTask", label: "排课任务" },
+  { key: "/feedback", label: "意见反馈" },
+  { key: "/manual", label: "使用手册" },
+  { key: "/help", label: "帮助中心" },
 ];
 
 const CourseTask = () => {
   // 下拉菜单
-  const { logout, setToken, setUserInfo, userInfo } = useUserStore();
+  const { logout, setToken, setUserInfo, userInfo, role } = useUserStore();
   const navigate = useNavigate();
-  const userName = userInfo.username;
+  const userName = userInfo?.username;
   // header路由跳转
   const handleTopMenuClick = ({ key }) => {
     navigate(key);
@@ -108,7 +113,7 @@ const CourseTask = () => {
         break;
       case "3":
         try {
-          await logout();
+          await logout(role);
           message.success("退出成功");
           navigate("/login");
         } catch {
@@ -128,6 +133,12 @@ const CourseTask = () => {
       title: "名称",
       dataIndex: "taskName",
       key: "taskName",
+      align: "center",
+    },
+    {
+      title: "任务描述",
+      dataIndex: "taskDesc",
+      key: "taskDesc",
       align: "center",
     },
     {
@@ -171,6 +182,17 @@ const CourseTask = () => {
       align: "center",
       render: (_, record) => (
         <Space size="middle">
+          <Button
+            type="link"
+            icon={<FolderOpenTwoTone />}
+            onClick={() => {
+              localStorage.setItem("currentTaskId", record.id);
+              console.log(localStorage.getItem("currentTaskId", record.id));
+              navigate("/info/room");
+            }}
+          >
+            排课
+          </Button>
           <Button
             type="link"
             icon={<SendOutlined />}
@@ -270,7 +292,7 @@ const CourseTask = () => {
       message.error("创建新排课任务失败" + error);
     }
   };
-  // 示例数据
+  // 数据
   const [data, setData] = useState([]);
   const fetchData = async () => {
     try {
@@ -281,6 +303,7 @@ const CourseTask = () => {
       if (res.code === 200) {
         setData(res.data.rows);
       }
+      console.log(res.data);
     } catch {
       message.error("获取任务列表失败");
     }
@@ -288,9 +311,25 @@ const CourseTask = () => {
   useEffect(() => {
     fetchData();
   }, []);
+  if (role !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Result
+          status="403"
+          title="无权限访问"
+          subTitle="抱歉，您没有管理员权限，无法访问此页面"
+          extra={
+            <Button type="primary" onClick={() => navigate("/home")}>
+              返回首页
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen">
-      <Layout className="h-screen">
+      <Layout className="h-screen  bg-white">
         <Header className="flex items-center">
           <div className="demo-logo" />
           <Menu
@@ -376,7 +415,7 @@ const CourseTask = () => {
                 bordered
                 pagination={{
                   position: ["bottomCenter"],
-                  pageSize: 10,
+                  pageSize: 8,
                 }}
               />
             </div>

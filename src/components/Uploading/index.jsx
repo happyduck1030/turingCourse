@@ -24,7 +24,13 @@ const useStyle = createStyles(({ token }) => ({
   },
 }));
 
-const Uploading = ({ onUploadSuccess, uploadAPI }) => {
+const Uploading = ({
+  onUploadSuccess,
+  uploadAPI,
+  getAPI,
+  downloadAPI,
+  buttonText = "上传数据",
+} = {}) => {
   // 添加 props
   // 对话框组件
   const [isModalOpen, setIsModalOpen] = useState([false, false]);
@@ -65,64 +71,100 @@ const Uploading = ({ onUploadSuccess, uploadAPI }) => {
   };
   //拖拽上传文件
   const { Dragger } = Upload;
-  const handleUpload = (file) => {
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      try {
-        const data = new Uint8Array(e.target.result);
-        const workbook = XLSX.read(data, { type: "array" });
-        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+  // const handleUpload = (file) => {
+  //   const reader = new FileReader();
+  //   reader.onload = async (e) => {
+  //     try {
+  //       const data = new Uint8Array(e.target.result);
+  //       const workbook = XLSX.read(data, { type: "array" });
+  //       const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
 
-        // 先读取第一行数据
-        const firstRowData = XLSX.utils.sheet_to_json(firstSheet, {
-          range: 0,
-          header: 1,
-        })[0];
+  //       // 先读取第一行数据
+  //       const firstRowData = XLSX.utils.sheet_to_json(firstSheet, {
+  //         range: 0,
+  //         header: 1,
+  //       })[0];
 
-        // 判断第一行是否为表单名称（如果第一行只有一个单元格，很可能是表单名称）
-        const startRange = firstRowData.length === 1 ? 1 : 0;
+  //       // 判断第一行是否为表单名称（如果第一行只有一个单元格，很可能是表单名称）
+  //       const startRange = firstRowData.length === 1 ? 1 : 0;
 
-        // 根据判断结果决定从哪一行开始读取
-        const jsonData = XLSX.utils.sheet_to_json(firstSheet, {
-          range: startRange,
-          defval: "",
-          blankrows: false,
-        });
+  //       // 根据判断结果决定从哪一行开始读取
+  //       const jsonData = XLSX.utils.sheet_to_json(firstSheet, {
+  //         range: startRange,
+  //         defval: "",
+  //         blankrows: false,
+  //       });
 
-        if (jsonData.length > 0) {
-          const cols = Object.keys(jsonData[0]).map((key) => ({
-            title: key,
-            dataIndex: key,
-            key: key,
-            width: 120,
-            align: "center",
-            ellipsis: true,
-          }));
-          try {
-            const taskId = localStorage.getItem("currentTaskId");
-            if (!taskId) {
-              message.error("请先创建排课任务");
-            }
-            const res = await uploadAPI("0", file);
-            // const res = await uploadAPI(taskId, file);
+  //       if (jsonData.length > 0) {
+  //         const cols = Object.keys(jsonData[0]).map((key) => ({
+  //           title: key,
+  //           dataIndex: key,
+  //           key: key,
+  //           width: 120,
+  //           align: "center",
+  //           ellipsis: true,
+  //         }));
+  //         try {
+  //           // const taskId = localStorage.getItem("currentTaskId");
+  //           // if (!taskId) {
+  //           //   message.error("请先创建排课任务");
+  //           // }
+  //           // const res = await uploadAPI("0", file);
+  //           const res = await uploadAPI(taskId, file);
+  //           // if (res.code === 200) {
+  //           //   // 将数据传递给父组件
+  //           //   if (onUploadSuccess) {
+  //           //     onUploadSuccess(jsonData, cols);
+  //           //   }
 
-            // 将数据传递给父组件
-            onUploadSuccess(jsonData, cols);
-            message.success("上传成功！");
-            // console.log("upload组件打印上传数据" + JSON.stringify(jsonData));
-            console.log("调用上传API" + JSON.stringify(res));
-          } catch(error){
-            message.error("上传失败！");
-            console.log("上传失败！",error);
-            return;
-          }
-        }
-      } catch (error) {
-        message.error("文件解析失败：" + error);
+  //           //   message.success("上传成功！");
+  //           //   console.log("upload组件打印上传数据" + JSON.stringify(jsonData));
+  //           //   console.log("调用上传API" + JSON.stringify(res));
+  //           // }
+  //           console.log(jsonData);
+  //           console.log(cols);
+  //           onUploadSuccess(jsonData, cols);
+  //         } catch {
+  //           message.error("上传失败！");
+  //           return;
+  //         }
+  //       }
+  //     } catch (error) {
+  //       message.error("文件解析失败：" + error);
+  //     }
+  //   };
+  //   reader.readAsArrayBuffer(file);
+  //   return false;
+  // };
+  const handleUpload = async (file) => {
+    try {
+      const taskId = localStorage.getItem("currentTaskId");
+      console.log("taskId   " + taskId);
+      if (!taskId) {
+        message.error("请先创建排课任务");
+        return;
       }
-    };
-    reader.readAsArrayBuffer(file);
-    return false;
+      const uploadRes = await uploadAPI(taskId, file);
+      console.log("uploadRes   ", uploadRes);
+      if (uploadRes.code === 200) {
+        message.success("上传成功！");
+        // 将数据传递给父组件
+        if (onUploadSuccess) {
+          const getRes = await getAPI({
+            taskId: taskId,
+            page: 1,
+            size: 1000,
+          });
+          console.log("getRes   ", getRes);
+          onUploadSuccess(getRes.data);
+        }
+      } else {
+        message.error("上传失败！   " + "请检查文件格式是否正确");
+      }
+    } catch {
+      message.error("上传失败！");
+      return;
+    }
   };
 
   const uploadProps = {
@@ -135,7 +177,7 @@ const Uploading = ({ onUploadSuccess, uploadAPI }) => {
   return (
     <div>
       <Button type="primary" onClick={() => toggleModal(0, true)}>
-        上传数据
+        {buttonText}
       </Button>
       <Modal
         title="上传信息"
@@ -149,17 +191,40 @@ const Uploading = ({ onUploadSuccess, uploadAPI }) => {
                 className="mr-2"
                 key="download"
                 type="primary"
-                onClick={() => {
-                  const link = document.createElement("a");
-                  link.href = "/src/assets/template.xlsx";
-                  link.download = "班级信息模板.xlsx";
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
+                onClick={async () => {
+                  try {
+                    const taskId = localStorage.getItem("currentTaskId");
+                    if (!taskId) {
+                      message.error("请先创建排课任务");
+                      return;
+                    }
+                    const res = await downloadAPI(taskId);
+                    console.log(res);
+                    if (
+                      res.type ===
+                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    ) {
+                      const blob = new Blob([res], { type: res.type });
+                      const url = window.URL.createObjectURL(blob);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = "模板.xlsx";
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      window.URL.revokeObjectURL(url);
+                    } else {
+                      message.error("下载模板失败");
+                    }
+                  } catch (error) {
+                    console.error("下载错误:", error);
+                    message.error("下载模板失败");
+                  }
                 }}
               >
                 下载模板
               </Button>
+
               <Button key="cancel" onClick={() => toggleModal(0, false)}>
                 取消
               </Button>

@@ -1,34 +1,32 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { Divider, Popover, Steps } from "antd";
-//气泡卡片组件
-const customDot = (dot, { status, index }) => (
-  <Popover
-    content={
-      <span>
-        step {index} 状态: {status}
-      </span>
-    }
-  >
-    {dot}
-  </Popover>
-);
+import { Divider, Steps } from "antd";
+import { LoadingOutlined, CheckOutlined } from "@ant-design/icons"; // 添加 CheckOutlined
+
 const ModuleContainer = ({ steps, current }) => {
   const navigate = useNavigate();
+
+  const processedSteps = steps?.map((step, index) => ({
+    ...step,
+    status: index < current ? "finish" : index === current ? "process" : "wait",
+    icon:
+      index < current ? (
+        <CheckOutlined />
+      ) : index === current ? (
+        <LoadingOutlined />
+      ) : null,
+  }));
   const handleStepClick = (current) => {
-    console.log("current" + current);
-    console.log("steps[current].path" + steps[current].path);
     if (steps[current]?.path) {
       navigate(steps[current].path);
     }
   };
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full pt-8">
       {steps && (
         <Steps
           current={current}
-          items={steps}
+          items={processedSteps}
           className="[&_.ant-steps-item-active_.ant-steps-item-title]:!text-blue-600"
-          progressDot={customDot}
           onChange={handleStepClick}
         />
       )}

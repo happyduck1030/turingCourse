@@ -1,7 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Login from "@/pages/Login/index";
 import Register from "@/pages/register/index";
-import ForgetPassword from "@/pages/ForgetPassword/index";
 import Switching from "@/pages/Switching/index";
 import Result from "@/pages/Result/index";
 import Scheduling from "@/pages/Scheduling/index";
@@ -11,6 +10,9 @@ import Home from "@/pages/Home/index";
 import PersonalInfo from "@/pages/PersonalInfo/index";
 import CourseTask from "@/pages/CourseTask/index";
 import NotFound from "@/pages/NotFound";
+import Feedback from "@/pages/Feedback/index";
+import Manual from "@/pages/Manual/index";
+import Help from "@/pages/Help/index";
 
 import AuthRoute from "./AuthRoute";
 import ClassInfo from "@/pages/Info/ClassInfo";
@@ -22,7 +24,6 @@ import FixedRoom from "@/pages/Scheduling/FixedRoom/index";
 import PreScheduling from "@/pages/Scheduling/PreScheduling/index";
 import Generation from "@/pages/Scheduling/Generation/index";
 import InlineSettings from "@/pages/Scheduling/InlineSettings/index";
-import Rules from "@/pages/Scheduling/Rules/index";
 import FixedClass from "@/pages/Scheduling/FixedClass/index";
 
 import ScheduleAdjustment from "@/pages/Result/ScheduleAdjustment";
@@ -42,10 +43,6 @@ const router = createBrowserRouter([
     element: <Register />,
   },
   {
-    path: "/forgetPassword",
-    element: <ForgetPassword />,
-  },
-  {
     path: "/home",
     element: (
       <AuthRoute>
@@ -58,6 +55,30 @@ const router = createBrowserRouter([
     element: (
       <AuthRoute>
         <CourseTask />
+      </AuthRoute>
+    ),
+  },
+  {
+    path: "/feedback",
+    element: (
+      <AuthRoute>
+        <Feedback />
+      </AuthRoute>
+    ),
+  },
+  {
+    path: "/manual",
+    element: (
+      <AuthRoute>
+        <Manual />
+      </AuthRoute>
+    ),
+  },
+  {
+    path: "/help",
+    element: (
+      <AuthRoute>
+        <Help />
       </AuthRoute>
     ),
   },

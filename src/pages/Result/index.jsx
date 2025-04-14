@@ -7,19 +7,19 @@ const Result = () => {
   const steps = [
     {
       title: "调整课表",
-      description: "调整课表",
+      description: "手动调整班级/教师课表",
       status: "finish",
       path: "/result/adjustment",
     },
     {
       title: "查看课表",
-      description: "查看课表",
+      description: "查看最终课表结果",
       status: "finish",
       path: "/result/viewer",
     },
     {
       title: "课表质量",
-      description: "课表质量",
+      description: "评估本次智排课表质量",
       status: "finish",
       path: "/result/quality",
     },
