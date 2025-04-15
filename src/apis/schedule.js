@@ -372,3 +372,10 @@ export const adjustCourseAPI = (data) => {
     data,
   });
 };
+//生成调课后的课程表
+export const generateAdjustScheduleAPI = (params) => {
+  return request({
+    url: `/adjust-course/generate/${params.taskId}`,
+    method: 'POST',
+  })
+}

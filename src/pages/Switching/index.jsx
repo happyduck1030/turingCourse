@@ -4,7 +4,7 @@ import { EditOutlined, DeleteOutlined, ReloadOutlined, PlayCircleOutlined } from
 import locale from "antd/es/date-picker/locale/zh_CN";
 import dayjs from "dayjs";
 import { getHolidaysAPI, addHolidayAPI, updateHolidayAPI, deleteHolidayAPI, toggleHolidayStatusAPI } from "@/apis/holiday";
-import { generateScheduleAPI, getScheduleStatusAPI } from "@/apis/schedule";
+import { generateAdjustScheduleAPI, getScheduleStatusAPI } from "@/apis/schedule";
 import { useLocation } from "react-router-dom";
 
 const { RangePicker } = DatePicker;
@@ -23,10 +23,12 @@ const Switching = () => {
   const [form] = Form.useForm();
   
   // 添加生成课表相关状态
+  // 在组件顶部的状态定义中
+  // 移除 startDate 状态，保留其他状态
   const [generatingStatus, setGeneratingStatus] = useState(0); // 0: 未生成, 1: 正在生成, 2: 已生成
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [startDate, setStartDate] = useState(null);
+  const [isModalVisible, setIsModalVisible] = useState(false); // 这个状态可以保留但不再使用
   const [checkingStatus, setCheckingStatus] = useState(false);
+  const [startDate, setStartDate] = useState(null);
 
   // 获取假期列表
   useEffect(() => {
@@ -74,7 +76,8 @@ const Switching = () => {
 
   // 生成课表
   const handleGenerateSchedule = () => {
-    setIsModalVisible(true);
+    // 直接生成调课后的课表，不需要选择开学日期
+    confirmGenerate();
   };
 
   // 确认生成课表
@@ -84,37 +87,22 @@ const Switching = () => {
       return;
     }
     
-    if (!startDate) {
-      message.error("请选择开学日期");
-      return;
-    }
-    
     setLoading(true);
     try {
-      // 使用原生 Date 对象格式化日期
-      const date = new Date(startDate);
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1; // 月份从0开始
-      const day = date.getDate();
-      const formattedDate = `${year}-${month}-${day}`;
-      
-      console.log("格式化后的日期:", formattedDate);
-      const res = await generateScheduleAPI({
-        taskId,
-        startDate: formattedDate
+      const res = await generateAdjustScheduleAPI({
+        taskId
       });
       
-      console.log("生成课表响应:", res);
+      console.log("生成调课后课表响应:", res);
       if (res.code === 200) {
-        message.success("开始生成课表");
+        message.success("开始生成调课后课表");
         setGeneratingStatus(1); // 设置为正在生成状态
-        setIsModalVisible(false);
       } else {
-        message.error(res.message || "生成课表失败");
+        message.error(res.message || "生成调课后课表失败");
       }
     } catch (error) {
-      console.error("生成课表失败:", error);
-      message.error("生成课表失败");
+      console.error("生成调课后课表失败:", error);
+      message.error("生成调课后课表失败");
     } finally {
       setLoading(false);
     }
@@ -163,7 +151,6 @@ const Switching = () => {
   };
 
   const fetchHolidays = async () => {
-    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -195,7 +182,7 @@ const Switching = () => {
 
   // 表格列定义
   const columns = [
-    // 保持原有代码不变
+
     {
       title: "启用",
       dataIndex: "selected",
@@ -427,14 +414,7 @@ const Switching = () => {
         </div>
 
         {/* 添加生成课表状态进度条 */}
-        <Card title="课表生成状态" className="mb-4">
-          <Progress 
-            percent={getProgressPercent()} 
-            status={getProgressStatus()} 
-            format={() => getProgressText()}
-          />
-        </Card>
-
+       
         <Table
           columns={columns}
           dataSource={holidays}
@@ -488,25 +468,7 @@ const Switching = () => {
           </Form>
         </Modal>
 
-        {/* 添加开学日期选择模态框 */}
-        <Modal
-          title="设置开学日期"
-          open={isModalVisible}
-          onOk={confirmGenerate}
-          onCancel={() => setIsModalVisible(false)}
-          confirmLoading={loading}
-        >
-          <div className="mb-4">
-            <p className="mb-2">请选择开学日期：</p>
-            <DatePicker 
-              style={{ width: '100%' }} 
-              onChange={(date) => setStartDate(date)}
-              placeholder="选择开学日期"
-              locale={locale}
-            />
-          </div>
-          <p className="text-gray-500">注意：生成课表后将无法修改假期设置</p>
-        </Modal>
+      
       </div>
     </Spin>
   );

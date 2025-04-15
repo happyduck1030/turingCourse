@@ -8,7 +8,7 @@ import useUserStore from "@/stores/modules/userStore";
 const request = axios.create({
   // baseURL: "https://turingteam.xyz:18080",
   baseURL: "/api",
-  timeout: 5000,
+  timeout: 15000,
 });
 
 // 请求拦截器

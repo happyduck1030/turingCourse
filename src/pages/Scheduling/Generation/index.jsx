@@ -9,7 +9,8 @@ import { useLocation } from "react-router-dom";
 const Generation = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
+  // const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
+    const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
   
   const [loading, setLoading] = useState(false);
   const [generatingStatus, setGeneratingStatus] = useState(0); // 0: 未生成, 1: 正在生成, 2: 已生成
@@ -67,6 +68,7 @@ const Generation = () => {
 
   // 定期检查课表生成状态
   useEffect(() => {
+    console.log(taskId)
     let statusInterval;
     if (generatingStatus === 1) {
       statusInterval = setInterval(() => {
