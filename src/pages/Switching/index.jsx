@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Table, Button, DatePicker, Input, Checkbox, Space, message, Modal, Form, Spin } from "antd";
+import { Table, Button, DatePicker, Input, Checkbox, Space, message, Modal, Form, Spin, Progress, Card } from "antd";
 import { EditOutlined, DeleteOutlined, ReloadOutlined, PlayCircleOutlined } from "@ant-design/icons";
 import locale from "antd/es/date-picker/locale/zh_CN";
 import dayjs from "dayjs";
 import { getHolidaysAPI, addHolidayAPI, updateHolidayAPI, deleteHolidayAPI, toggleHolidayStatusAPI } from "@/apis/holiday";
+import { generateScheduleAPI, getScheduleStatusAPI } from "@/apis/schedule";
 import { useLocation } from "react-router-dom";
 
 const { RangePicker } = DatePicker;
@@ -20,13 +21,149 @@ const Switching = () => {
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [currentRecord, setCurrentRecord] = useState(null);
   const [form] = Form.useForm();
+  
+  // 添加生成课表相关状态
+  const [generatingStatus, setGeneratingStatus] = useState(0); // 0: 未生成, 1: 正在生成, 2: 已生成
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [startDate, setStartDate] = useState(null);
+  const [checkingStatus, setCheckingStatus] = useState(false);
 
   // 获取假期列表
   useEffect(() => {
     fetchHolidays();
+    // 初始获取课表生成状态
+    checkScheduleStatus();
   }, [taskId]);
 
+  // 定期检查课表生成状态
+  useEffect(() => {
+    let statusInterval;
+    if (generatingStatus === 1) {
+      statusInterval = setInterval(() => {
+        checkScheduleStatus();
+      }, 3000); // 每3秒检查一次状态
+    }
+    
+    return () => {
+      if (statusInterval) clearInterval(statusInterval);
+    };
+  }, [generatingStatus, taskId]);
+
+  // 检查课表生成状态
+  const checkScheduleStatus = async () => {
+    if (!taskId) return;
+    
+    setCheckingStatus(true);
+    try {
+      const res = await getScheduleStatusAPI({ taskId });
+      console.log("课表生成状态:", res);
+      if (res.code === 200 && res.data) {
+        setGeneratingStatus(res.data.status);
+        
+        // 如果生成完成，停止轮询
+        if (res.data.status === 2) {
+          message.success("课表生成成功！");
+        }
+      }
+    } catch (error) {
+      console.error("获取课表生成状态失败:", error);
+    } finally {
+      setCheckingStatus(false);
+    }
+  };
+
+  // 生成课表
+  const handleGenerateSchedule = () => {
+    setIsModalVisible(true);
+  };
+
+  // 确认生成课表
+  const confirmGenerate = async () => {
+    if (!taskId) {
+      message.error("请先创建排课任务");
+      return;
+    }
+    
+    if (!startDate) {
+      message.error("请选择开学日期");
+      return;
+    }
+    
+    setLoading(true);
+    try {
+      // 使用原生 Date 对象格式化日期
+      const date = new Date(startDate);
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1; // 月份从0开始
+      const day = date.getDate();
+      const formattedDate = `${year}-${month}-${day}`;
+      
+      console.log("格式化后的日期:", formattedDate);
+      const res = await generateScheduleAPI({
+        taskId,
+        startDate: formattedDate
+      });
+      
+      console.log("生成课表响应:", res);
+      if (res.code === 200) {
+        message.success("开始生成课表");
+        setGeneratingStatus(1); // 设置为正在生成状态
+        setIsModalVisible(false);
+      } else {
+        message.error(res.message || "生成课表失败");
+      }
+    } catch (error) {
+      console.error("生成课表失败:", error);
+      message.error("生成课表失败");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 获取进度条状态
+  const getProgressStatus = () => {
+    switch (generatingStatus) {
+      case 0:
+        return "normal";
+      case 1:
+        return "active";
+      case 2:
+        return "success";
+      default:
+        return "normal";
+    }
+  };
+
+  // 获取进度条百分比
+  const getProgressPercent = () => {
+    switch (generatingStatus) {
+      case 0:
+        return 0;
+      case 1:
+        return 50;
+      case 2:
+        return 100;
+      default:
+        return 0;
+    }
+  };
+
+  // 获取进度条文本
+  const getProgressText = () => {
+    switch (generatingStatus) {
+      case 0:
+        return "未生成";
+      case 1:
+        return "正在生成...";
+      case 2:
+        return "已生成";
+      default:
+        return "未知状态";
+    }
+  };
+
   const fetchHolidays = async () => {
+    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -58,6 +195,7 @@ const Switching = () => {
 
   // 表格列定义
   const columns = [
+    // 保持原有代码不变
     {
       title: "启用",
       dataIndex: "selected",
@@ -106,6 +244,7 @@ const Switching = () => {
 
   // 切换假期状态
   const handleToggleStatus = async (record, checked) => {
+    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -135,6 +274,7 @@ const Switching = () => {
 
   // 添加假期
   const handleAddHoliday = async () => {
+    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -175,6 +315,7 @@ const Switching = () => {
 
   // 编辑假期
   const handleEdit = (record) => {
+    // 保持原有代码不变
     setCurrentRecord(record);
     
     // 解析日期范围
@@ -190,6 +331,7 @@ const Switching = () => {
 
   // 保存编辑
   const handleSaveEdit = async () => {
+    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -225,6 +367,7 @@ const Switching = () => {
 
   // 删除假期
   const handleDelete = (record) => {
+    // 保持原有代码不变
     if (!taskId) {
       message.warning("请先创建排课任务");
       return;
@@ -267,10 +410,9 @@ const Switching = () => {
     });
   };
 
-  // 开始生成
+  // 开始生成 - 修改为调用生成课表函数
   const handleGenerate = () => {
-    // 这里可以调用API开始生成课表
-    message.success("开始生成课表");
+    handleGenerateSchedule();
   };
 
   return (
@@ -283,6 +425,15 @@ const Switching = () => {
             <Button type="primary" icon={<PlayCircleOutlined />} onClick={handleGenerate}>开始生成</Button>
           </Space>
         </div>
+
+        {/* 添加生成课表状态进度条 */}
+        <Card title="课表生成状态" className="mb-4">
+          <Progress 
+            percent={getProgressPercent()} 
+            status={getProgressStatus()} 
+            format={() => getProgressText()}
+          />
+        </Card>
 
         <Table
           columns={columns}
@@ -335,6 +486,26 @@ const Switching = () => {
               <RangePicker locale={locale} style={{ width: "100%" }} />
             </Form.Item>
           </Form>
+        </Modal>
+
+        {/* 添加开学日期选择模态框 */}
+        <Modal
+          title="设置开学日期"
+          open={isModalVisible}
+          onOk={confirmGenerate}
+          onCancel={() => setIsModalVisible(false)}
+          confirmLoading={loading}
+        >
+          <div className="mb-4">
+            <p className="mb-2">请选择开学日期：</p>
+            <DatePicker 
+              style={{ width: '100%' }} 
+              onChange={(date) => setStartDate(date)}
+              placeholder="选择开学日期"
+              locale={locale}
+            />
+          </div>
+          <p className="text-gray-500">注意：生成课表后将无法修改假期设置</p>
         </Modal>
       </div>
     </Spin>
