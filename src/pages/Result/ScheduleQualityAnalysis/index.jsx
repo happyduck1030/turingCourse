@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Card,
   message,
@@ -15,21 +15,6 @@ import { useNavigate } from "react-router-dom";
 import { changeStatusAPI } from "@/apis/task";
 const ScheduleQualityAnalysis = () => {
   const navigate = useNavigate();
-  const [analysisData, setAnalysisData] = useState({
-    overallScore: 0,
-    metrics: [],
-    details: [],
-  });
-
-  // 分析课表质量
-  const analyzeSchedule = () => {
-    // TODO: 实现课表质量分析逻辑
-  };
-
-  // 导出分析报告
-  const exportReport = () => {
-    // TODO: 实现导出分析报告功能
-  };
 
   // 教室使用率柱状图配置
   const classroomUsageOption = {
@@ -137,9 +122,6 @@ const ScheduleQualityAnalysis = () => {
         className="w-full bg-white p-8 border-1 rounded-md"
       >
         <div className="flex left gap-4">
-          <Button type="primary" onClick={exportReport}>
-            导出分析报告
-          </Button>
           <Button type="primary" onClick={handleFinishTask}>
             完成排课任务
           </Button>

@@ -193,7 +193,7 @@ const BasicLayout = () => {
                       alt=""
                     />
                     <div className="absolute top-2 right-2 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-md"></div>
-                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
+                    <div className="max-w-[150px] whitespace-nowrap overflow-ellipsis absolute -bottom-2 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
                       {userName || "用户名"}
                     </div>
                   </div>
@@ -220,13 +220,13 @@ const BasicLayout = () => {
                   </div>
                 </div>
               </Sider>
-              <Content className="shadow-lg bg-white p-6 mx-6 rounded-lg overflow-hidden h-[calc(100vh-20px)]">
+              <Content className="shadow-lg bg-white p-4 mx-4 rounded-lg overflow-hidden h-[calc(100vh-20px)]">
                 <Outlet />
               </Content>
             </Layout>
           </div>
         </div>
-        <Footer className="text-center">
+        <Footer className="text-center mt-4">
           云选课 ©{new Date().getFullYear()} Created by Turing
         </Footer>
       </Layout>

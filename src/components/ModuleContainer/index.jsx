@@ -36,7 +36,7 @@ const ModuleContainer = ({ steps, current }) => {
           margin: 20,
         }}
       />
-      <div className="flex-1 bg-gray-100 rounded-lg p-6">
+      <div className="flex-1 bg-gray-100 rounded-lg p-4">
         <Outlet />
       </div>
     </div>
