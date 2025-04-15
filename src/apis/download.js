@@ -37,7 +37,7 @@ export const downloadStuAPI = () => {
 };
 // 课表下载
 export const downloadScheduleAPI = (taskId) => {
-  return longRequest.get(`/schedule/download/${taskId}`, {
+  return longRequest.get(`/course-table/excel/${taskId}`, {
     responseType: "blob",
   });
 };

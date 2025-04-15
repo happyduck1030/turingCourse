@@ -351,8 +351,8 @@ const CourseTask = () => {
           title="无权限访问"
           subTitle="抱歉，您没有管理员权限，无法访问此页面"
           extra={
-            <Button type="primary" onClick={() => navigate("/home")}>
-              返回首页
+            <Button type="primary" onClick={() => navigate("/personalInfo")}>
+              去个人中心查看我的课表
             </Button>
           }
         />

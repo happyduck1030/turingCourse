@@ -17,7 +17,7 @@ export const getStuInfoAPI = () => {
 export const stuLogoutAPI = () => {
   return request({
     url: "/stu/logout",
-    method: "POST",
+    method: "PUT",
   });
 };
 export const updateStuInfoAPI = (data) => {
@@ -52,7 +52,7 @@ export const getTeaInfoAPI = () => {
 export const teaLogoutAPI = () => {
   return request({
     url: "/teacher/logout",
-    method: "POST",
+    method: "PUT",
   });
 };
 export const updateTeaInfoAPI = (data) => {

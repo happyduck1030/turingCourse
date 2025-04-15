@@ -18,6 +18,7 @@ const ScheduleViewer = () => {
   const [selectedObject, setSelectedObject] = useState("班级课表");
   const [selectedWeek, setSelectedWeek] = useState("");
   const [loadingSchedule, setLoadingSchedule] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   // 筛选课表对象
   const objectOptions = [
     { value: "班级课表", label: "班级课表" },
@@ -42,14 +43,14 @@ const ScheduleViewer = () => {
       if (selectedObject === "班级课表") {
         if (!classInfo.code || !classInfo.name) return;
         res = await getClassSchedule({
-          // taskId,
-          // week: selectedWeek,
-          // classCode: classInfo.code,
-          // className: classInfo.name,
-          taskId: 664544704684037,
+          taskId,
           week: selectedWeek,
-          classId: 664545026220037,
-          className: "24软工1班",
+          classCode: classInfo.code,
+          className: classInfo.name,
+          // taskId: 664544704684037,
+          // week: selectedWeek,
+          // classId: 664545026220037,
+          // className: "24软工1班",
         });
       } else {
         if (!teacherInfo.code || !teacherInfo.name) return;
@@ -89,36 +90,7 @@ const ScheduleViewer = () => {
       fetchScheduleData();
     }
   }, [selectedWeek, fetchScheduleData]);
-  // 添加初始化筛选条件的 effect
-  // useEffect(() => {
-  //   const cachedFilter = localStorage.getItem("viewer-schedule-filter");
-  //   if (cachedFilter) {
-  //     const filter = JSON.parse(cachedFilter);
-  //     setSelectedObject(filter.selectedObject);
-  //     setSelectedWeek(filter.selectedWeek);
-  //     if (filter.selectedObject === "班级课表") {
-  //       setClassInfo({ code: filter.code, name: filter.name });
-  //     } else {
-  //       setTeacherInfo({ code: filter.code, name: filter.name });
-  //     }
-  //   }
-  // }, []);
 
-  // 监听筛选条件变化并缓存
-  // useEffect(() => {
-  //   if (selectedWeek && (classInfo.code || teacherInfo.code)) {
-  //     const filterData = {
-  //       selectedObject,
-  //       selectedWeek,
-  //       code: selectedObject === "班级课表" ? classInfo.code : teacherInfo.code,
-  //       name: selectedObject === "班级课表" ? classInfo.name : teacherInfo.name,
-  //     };
-  //     localStorage.setItem(
-  //       "viewer-schedule-filter",
-  //       JSON.stringify(filterData)
-  //     );
-  //   }
-  // }, [selectedObject, selectedWeek, classInfo, teacherInfo]);
   // 处理选择课表对象
   const handleObjectChange = (value) => {
     setSelectedObject(value);
@@ -138,24 +110,31 @@ const ScheduleViewer = () => {
         message.error("请先创建排课任务");
         return;
       }
+      setDownloading(true);
+      message.loading("正在生成课表，请耐心等待...", 0);
       const res = await downloadScheduleAPI(taskId);
+      setDownloading(false);
+      message.destroy();
       console.log(res);
-      if (res instanceof Blob) {
+      if (res.type === "application/vnd.ms-excel") {
         const blob = new Blob([res], { type: res.type });
         const url = window.URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "模板.xlsx";
+        link.download = "课程表.xlsx";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         window.URL.revokeObjectURL(url);
       } else {
-        message.error("下载模板失败");
+        message.error("下载课程表失败");
       }
     } catch (error) {
+      message.destroy();
       console.error("下载错误:", error);
-      message.error("下载模板失败");
+      message.error("下载课程表失败");
+    } finally {
+      setDownloading(false);
     }
   };
   return (
@@ -186,27 +165,6 @@ const ScheduleViewer = () => {
             />
           </div>
 
-          {/* {selectedObject === "班级课表" ? (
-            <ClassSelector
-              onClassSelect={(info) => {
-                setClassInfo(info);
-                Promise.resolve().then(() => {
-                  fetchScheduleData();
-                });
-              }}
-              taskId={taskId}
-            />
-          ) : (
-            <TeacherSelector
-              onTeacherSelect={(info) => {
-                setTeacherInfo(info);
-                Promise.resolve().then(() => {
-                  fetchScheduleData();
-                });
-              }}
-              taskId={taskId}
-            />
-          )} */}
           {selectedObject === "班级课表" ? (
             <ClassSelector
               onClassSelect={(info) => {
@@ -232,7 +190,11 @@ const ScheduleViewer = () => {
             title="课程时间表"
             loading={loadingSchedule}
             extra={
-              <Button type="primary" onClick={handleDownloadAllSchedules}>
+              <Button
+                type="primary"
+                onClick={handleDownloadAllSchedules}
+                loading={downloading}
+              >
                 下载所有课程表
               </Button>
             }

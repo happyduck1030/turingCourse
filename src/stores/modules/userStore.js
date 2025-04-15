@@ -12,7 +12,7 @@ const useUserStore = create(
       role: null,
       setToken: (token) => {
         set({ token });
-        console.log('当前token:', token);
+        console.log("当前token:", token);
       },
       setUserInfo: (userInfo) => set({ userInfo }),
       setRole: (role) => set({ role }),
@@ -58,12 +58,12 @@ const useUserStore = create(
         }
       },
     }),
-    { 
+    {
       name: "user-storage",
       onRehydrateStorage: () => (state) => {
         // 在状态恢复后打印token
-        console.log('页面加载时的token:', state?.token);
-      }
+        console.log("页面加载时的token:", state?.token);
+      },
     }
   )
 );

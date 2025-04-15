@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   DownOutlined,
   SettingOutlined,
@@ -41,8 +41,10 @@ import {
 import { deleteAccountAPI } from "../../apis/user";
 import { uploadStu, uploadTeacher, uploadAvatar } from "../../apis/upload";
 import { downloadStuAPI, downloadTeaAPI } from "../../apis/download";
+import { getClassSchedule, getTeacherSchedule } from "../../apis/schedule";
 import Uploading from "@/components/Uploading/index";
 import PasswordForm from "../../components/PasswordForm";
+import ShowTable from "../../pages/Result/components/ShowTable/index";
 // 下拉菜单
 const items = [
   {
@@ -75,9 +77,19 @@ const { Header, Content, Footer } = Layout;
 const items1 = [
   { key: "/home", label: "首页" },
   { key: "/courseTask", label: "排课任务" },
+  { key: "/feedback", label: "意见反馈" },
+  { key: "/manual", label: "使用手册" },
+  { key: "/help", label: "帮助中心" },
 ];
 
 const PersonalInfo = () => {
+  // const [classInfo, setClassInfo] = useState({ name: "", code: "" });
+  // const [teacherInfo, setTeacherInfo] = useState({ name: "", code: "" });
+  // const [selectedWeek, setSelectedWeek] = useState("");
+  // const [loadingSchedule, setLoadingSchedule] = useState(false);
+  // const [downloading, setDownloading] = useState(false);
+  // const [scheduleData, setScheduleData] = useState([]);
+  // const [taskId, setTaskId] = useState("");
   // 下拉菜单
   const { logout, userInfo, setUserInfo, role, setToken } = useUserStore();
   const navigate = useNavigate();
@@ -273,7 +285,107 @@ const PersonalInfo = () => {
 
     setInfoTitle(infoObject);
   }, [role]);
+  // taskId
+  // useEffect(() => {
+  // 获取taskid
+  //   const currentTaskId = localStorage.getItem("currentTaskId");
+  //   if (currentTaskId) {
+  //     setTaskId(currentTaskId);
+  //   }
+  // }, []);
+  //课表信息获取
+  // const fetchScheduleData = useCallback(async () => {
+  //   if (!taskId || !selectedWeek) return;
 
+  //   try {
+  //     let res;
+  //     if (role === "student") {
+  //       if (!classInfo.code || !classInfo.name) return;
+  //       res = await getClassSchedule({
+  //         taskId,
+  //         week: selectedWeek,
+  //         classCode: classInfo.code,
+  //         className: classInfo.name,
+  //       });
+  //     }
+  //     if (role === "teacher") {
+  //       if (!teacherInfo.code || !teacherInfo.name) return;
+  //       res = await getTeacherSchedule({
+  //         taskId,
+  //         week: selectedWeek,
+  //         teacherCode: teacherInfo.code,
+  //         teacherName: teacherInfo.name,
+  //       });
+  //     }
+  //     if (res.code === 200) {
+  //       setScheduleData(res.data);
+  //       console.log("班级课表数据res.data  ", res.data);
+  //       message.success("课表数据获取成功");
+  //     } else {
+  //       message.error("获取课表数据失败");
+  //     }
+  //   } catch (error) {
+  //     console.error("获取课表数据错误:", error);
+  //     message.error("获取课表数据失败");
+  //   } finally {
+  //     setLoadingSchedule(false);
+  //   }
+  // }, [taskId, selectedWeek, classInfo, teacherInfo]);
+
+  // const weekOptions = useMemo(() => {
+  //   return Array.from({ length: 20 }, (_, i) => ({
+  //     value: `${i + 1}`,
+  //     label: `第${i + 1}周`,
+  //   }));
+  // }, []);
+
+  // 监听周次和数据变化
+  // useEffect(() => {
+  //   if (selectedWeek) {
+  //     fetchScheduleData();
+  //   }
+  // }, [selectedWeek, fetchScheduleData]);
+
+  // 处理周次选择
+  // const handleWeekChange = async (value) => {
+  //   await setSelectedWeek(value);
+  // };
+
+  //下载课程表
+  // const handleDownloadAllSchedules = async () => {
+  //   try {
+  //     const taskId = localStorage.getItem("currentTaskId");
+  //     if (!taskId) {
+  //       message.error("请先创建排课任务");
+  //       return;
+  //     }
+  //     setDownloading(true);
+  //     message.loading("正在生成课表，请耐心等待...", 0);
+  //     const res = await downloadScheduleAPI(taskId);
+  //     setDownloading(false);
+  //     message.destroy();
+  //     console.log(res);
+  //     if (res.type === "application/vnd.ms-excel") {
+  //       const blob = new Blob([res], { type: res.type });
+  //       const url = window.URL.createObjectURL(blob);
+  //       const link = document.createElement("a");
+  //       link.href = url;
+  //       link.download = "课程表.xlsx";
+  //       document.body.appendChild(link);
+  //       link.click();
+  //       document.body.removeChild(link);
+  //       window.URL.revokeObjectURL(url);
+  //     } else {
+  //       message.error("下载课程表失败");
+  //     }
+  //   } catch (error) {
+  //     message.destroy();
+  //     console.error("下载错误:", error);
+  //     message.error("下载课程表失败");
+  //   } finally {
+  //     setDownloading(false);
+  //   }
+  // };
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
       <Layout className="max-w-7xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden h-[calc(100vh-80px)] flex flex-col">
@@ -546,11 +658,13 @@ const PersonalInfo = () => {
                   )}
                 </Descriptions.Item>
 
-                <Descriptions.Item label="id">{userInfo.id}</Descriptions.Item>
-                <Descriptions.Item label="学校名称">
+                <Descriptions.Item label="id" span={1}>
+                  {userInfo.id}
+                </Descriptions.Item>
+                <Descriptions.Item label="学校名称" span={1}>
                   {userInfo.schoolName}
                 </Descriptions.Item>
-                <Descriptions.Item label="学校代码">
+                <Descriptions.Item label="学校代码" span={1}>
                   {userInfo.schoolCode}
                 </Descriptions.Item>
                 <Descriptions.Item label="学校地址" span={2}>
@@ -577,6 +691,48 @@ const PersonalInfo = () => {
               </Flex>
             </Card>
           )}
+          {/* {role != "admin" && (
+            <Card title="信息上传" className="shadow-md mt-6">
+              <div className="bg-white min-h-[420px] rounded-lg p-4 flex flex-col">
+                <div className="flex gap-4">
+                  <Card className="w-[200px]" title="课表筛选项">
+                    <div className="mt-4">
+                      <div className="mb-2 text-sm font-medium text-gray-700">
+                        <CalendarOutlined className="mr-1 text-blue-500" />
+                        调课课表周次
+                      </div>
+                      <Select
+                        value={selectedWeek}
+                        onChange={handleWeekChange}
+                        style={{ width: "100%", marginBottom: "15px" }}
+                        options={weekOptions}
+                        placeholder="请选择课表的周次"
+                      />
+                    </div>
+                  </Card> */}
+
+          {/* 右侧课表区域
+                  <div className="flex-1">
+                    <Card
+                      title="课程时间表"
+                      loading={loadingSchedule}
+                      extra={
+                        <Button
+                          type="primary"
+                          onClick={handleDownloadAllSchedules}
+                          loading={downloading}
+                        >
+                          下载所有课程表
+                        </Button>
+                      }
+                    >
+                      <ShowTable scheduleData={scheduleData} />
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          )} */}
         </Content>
         <Footer className="text-center flex-shrink-0">
           云选课 ©{new Date().getFullYear()} Created by Turing

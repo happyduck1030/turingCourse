@@ -119,7 +119,7 @@ const Login = () => {
             localStorage.removeItem("rememberedUser");
           }
         } catch {
-          message.error("获取用户信息失败");
+          console.log("获取用户信息失败");
         }
       } else {
         message.error(res.message || "登录失败");
