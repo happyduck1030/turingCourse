@@ -1,13 +1,25 @@
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useState, useEffect } from "react";
 import Popover from "../Popover";
 import { message } from "antd";
 const ScheduleTable = ({ scheduleData, onTimeSlotSelect, adjustmentQueue }) => {
   const [selectedCourse, setSelectedCourse] = useState(null);
+  
+  // 调试：打印接收到的数据
+  useEffect(() => {
+    console.log('[ScheduleTable] 接收到 scheduleData:', scheduleData);
+    if (scheduleData && scheduleData.length > 0) {
+      console.log('[ScheduleTable] 数据示例:', scheduleData[0]);
+      console.log('[ScheduleTable] displayPeriod 范围:', 
+        scheduleData.map(c => c.displayPeriod).filter(p => p).sort((a, b) => a - b));
+    }
+  }, [scheduleData]);
 
   const handleCellClick = (rowIndex, colIndex) => {
     const targetClassPeriod = colIndex * 8 + (rowIndex + 1);
+    // 支持两种格式：displayPeriod（新格式）或 classPeriod（旧格式兼容）
     const course = scheduleData.find(
-      (c) => c.classPeriod === targetClassPeriod
+      (c) => c.displayPeriod === targetClassPeriod || 
+             ((c.dayOfWeek === colIndex + 1) && c.classPeriod === rowIndex + 1)
     );
     // 如果已经选中了源课程
     if (selectedCourse) {
@@ -71,8 +83,10 @@ const ScheduleTable = ({ scheduleData, onTimeSlotSelect, adjustmentQueue }) => {
           <div className="bg-white p-2 text-center">{rowIndex + 1}</div>
           {[...Array(7)].map((_, colIndex) => {
             const targetClassPeriod = colIndex * 8 + (rowIndex + 1);
+            // 支持两种格式：displayPeriod（新格式）或 classPeriod（旧格式兼容）
             const courseInfo = scheduleData.find(
-              (course) => course.classPeriod === targetClassPeriod
+              (course) => course.displayPeriod === targetClassPeriod || 
+                         ((course.dayOfWeek === colIndex + 1) && course.classPeriod === rowIndex + 1)
             );
 
             const isSelected =

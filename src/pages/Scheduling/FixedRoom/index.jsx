@@ -50,9 +50,13 @@ const FixedRoom = () => {
   const fetchClassroomInfo = async () => {
     setLoading(true);
     try {
-      // 添加时间戳防止缓存
-      const timestamp = new Date().getTime();
-      const res = await getRoomInfoAPI({ _t: timestamp });
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        setLoading(false);
+        return;
+      }
+      const res = await getRoomInfoAPI({ taskId });
       if (res.code === 200 && res.data?.rows) {
         console.log('获取到的教室数据:', res.data.rows);
         
@@ -62,19 +66,14 @@ const FixedRoom = () => {
           level: `${item.level}楼`,
           // 根据是否有classCode或courseCode判断状态
           status: (item.classCode || item.courseCode) ? '占用' : '空闲',
-          studentMaxNumber: `${item.studentMaxNumber}人`,
-          _timestamp: timestamp // 添加时间戳标记，确保数据是最新的
+          studentMaxNumber: `${item.studentMaxNumber}人`
         }));
 
         // 先设置原始数据
         setRoomData(processedData);
 
         // 获取课程和班级信息，以便显示正确的占用信息
-        // 添加时间戳防止缓存
-        await Promise.all([
-          fetchCourseData({ _t: timestamp }),
-          fetchClassData({ _t: timestamp })
-        ]);
+       
 
         // 设置表格列配置
         const columns = [
@@ -176,8 +175,15 @@ const FixedRoom = () => {
   // 获取课程信息
   const fetchCourseData = async (additionalParams = {}) => {
     try {
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        return;
+      }
       const res = await getTeacherInfoAPI({
-        ...queryParams,
+        taskId,
+        page: 1,
+        size: 1000,
         ...additionalParams
       });
       if (res.code === 200 && res.data?.rows) {
@@ -198,7 +204,11 @@ const FixedRoom = () => {
         
         // 保存原始数据用于筛选
         setOriginalCourseList(uniqueCourses);
-        setCourseList(uniqueCourses);
+        // 只传递 label 和 value 给 Select，避免 React 警告
+        setCourseList(uniqueCourses.map(item => ({
+          label: item.label,
+          value: item.value
+        })));
         
         // 提取学院和课程类型选项
         const departments = Array.from(new Set(uniqueCourses.map(item => item.courseFaculty)));
@@ -216,8 +226,15 @@ const FixedRoom = () => {
   // 获取班级信息
   const fetchClassData = async (additionalParams = {}) => {
     try {
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        return;
+      }
       const res = await getClassInfoAPI({
-        ...queryParams,
+        taskId,
+        page: 1,
+        size: 1000,
         ...additionalParams
       });
       if (res.code === 200 && res.data?.rows) {
@@ -233,7 +250,11 @@ const FixedRoom = () => {
         
         // 保存原始数据用于筛选
         setOriginalClassList(classes);
-        setClassList(classes);
+        // 只传递 label 和 value 给 Select，避免 React 警告
+        setClassList(classes.map(item => ({
+          label: item.label,
+          value: item.value
+        })));
         
         // 提取学院和专业选项
         const departments = Array.from(new Set(classes.map(item => item.faculty)));
@@ -288,7 +309,11 @@ const FixedRoom = () => {
       );
     }
     
-    setCourseList(filtered);
+    // 只传递 label 和 value 给 Select，避免 React 警告
+    setCourseList(filtered.map(item => ({
+      label: item.label,
+      value: item.value
+    })));
   };
   
   // 筛选班级
@@ -311,7 +336,11 @@ const FixedRoom = () => {
       );
     }
     
-    setClassList(filtered);
+    // 只传递 label 和 value 给 Select，避免 React 警告
+    setClassList(filtered.map(item => ({
+      label: item.label,
+      value: item.value
+    })));
   };
   
   // 在弹窗中显示占用信息
@@ -503,7 +532,11 @@ const FixedRoom = () => {
     setSelectedCourseType('');
     setCourseSearchText('');
     if (originalCourseList.length) {
-      setCourseList(originalCourseList);
+      // 只传递 label 和 value 给 Select，避免 React 警告
+      setCourseList(originalCourseList.map(item => ({
+        label: item.label,
+        value: item.value
+      })));
     }
     courseForm.resetFields(['courseCode']);
   };
@@ -514,7 +547,11 @@ const FixedRoom = () => {
     setSelectedClassMajor('');
     setClassSearchText('');
     if (originalClassList.length) {
-      setClassList(originalClassList);
+      // 只传递 label 和 value 给 Select，避免 React 警告
+      setClassList(originalClassList.map(item => ({
+        label: item.label,
+        value: item.value
+      })));
     }
     classForm.resetFields(['classCode']);
   };
@@ -545,8 +582,15 @@ const FixedRoom = () => {
         }
       }
       
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        setBindLoading(false);
+        return;
+      }
+      
       const params = {
-        taskId: queryParams.taskId,
+        taskId,
         classroomCode: selectedRoom.classroomCode,
         courseCode: values.courseCode
       };
@@ -594,8 +638,15 @@ const FixedRoom = () => {
         }
       }
       
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        setBindLoading(false);
+        return;
+      }
+      
       const params = {
-        taskId: queryParams.taskId,
+        taskId,
         classroomCode: selectedRoom.classroomCode,
         classCode: values.classCode
       };
@@ -652,7 +703,8 @@ const FixedRoom = () => {
 
   // 校区选项
   const campusOptions = useMemo(() => {
-    const campuses = new Set(roomData.map(item => item.campus));
+    if (!roomData || roomData.length === 0) return [];
+    const campuses = new Set(roomData.map(item => item.campus).filter(Boolean));
     return Array.from(campuses).map(campus => ({
       label: campus,
       value: campus
@@ -661,12 +713,13 @@ const FixedRoom = () => {
 
   // 教学楼选项，根据选择的校区筛选
   const buildingOptions = useMemo(() => {
+    if (!roomData || roomData.length === 0) return [];
     let filteredData = roomData;
     if (selectedCampus) {
       filteredData = filteredData.filter(item => item.campus === selectedCampus);
     }
     
-    const buildings = new Set(filteredData.map(item => item.teachingBuilding));
+    const buildings = new Set(filteredData.map(item => item.teachingBuilding).filter(Boolean));
     return Array.from(buildings).map(building => ({
       label: building,
       value: building
@@ -766,11 +819,9 @@ const FixedRoom = () => {
             dataSource={taskData.tableData}
             scroll={{ x: "max-content", y: 400 }}
             bordered
-            rowKey={(record) =>
-              record.id || Math.random().toString(36).substr(2)
-            }
+            rowKey={(record) => record._id || record.classroomCode || record.id || Math.random().toString(36).substr(2)}
             pagination={{
-              position: ["bottomCenter"],
+              placement: "bottomCenter",
               pageSize: 10,
             }}
           />

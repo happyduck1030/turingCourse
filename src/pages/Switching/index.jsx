@@ -95,7 +95,7 @@ const Switching = () => {
       
       console.log("生成调课后课表响应:", res);
       if (res.code === 200) {
-        message.success("开始生成调课后课表");
+        message.success("成功生成调课后课表");
         setGeneratingStatus(1); // 设置为正在生成状态
       } else {
         message.error(res.message || "生成调课后课表失败");
@@ -414,7 +414,14 @@ const Switching = () => {
         </div>
 
         {/* 添加生成课表状态进度条 */}
-       
+        <Card title="课表生成状态" className="mb-4">
+          <Progress 
+            percent={getProgressPercent()} 
+            status={getProgressStatus()} 
+            format={() => getProgressText()}
+          />
+        </Card>
+
         <Table
           columns={columns}
           dataSource={holidays}

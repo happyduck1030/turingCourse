@@ -16,23 +16,48 @@ import { uploadClass } from "@/apis/upload";
 import { getAllClass } from "@/apis/info/class";
 import { downloadClassAPI } from "@/apis/download";
 import { deleteClass } from "../../../apis/info/delete";
+
+// 字段名到中文标题的映射
+const fieldNameMap = {
+  _id: "ID",
+  taskId: "任务ID",
+  classCode: "班级编号",
+  className: "班级名称",
+  classNumber: "班级人数",
+  faculty: "院系",
+  major: "专业",
+  majorCode: "专业代码",
+  campus: "校区",
+  classroomCode: "固定教室编号",
+  __v: "版本",
+};
+
 const ClassInfo = () => {
   const { classData, setClassData } = useInfoStore();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [editingRecord, setEditingRecord] = useState(null);
   const [form] = Form.useForm();
+  // 生成列配置
+  const generateColumns = (rows) => {
+    if (!rows || rows.length === 0) return [];
+    
+    return Object.keys(rows[0])
+      .filter((key) => key !== "__v") // 过滤掉不需要显示的字段
+      .map((key) => ({
+        title: fieldNameMap[key] || key,
+        dataIndex: key,
+        key: key,
+        width: 120,
+        align: "center",
+        ellipsis: true,
+      }));
+  };
+
   // 更新数据
   const handleUploadSuccess = (data) => {
     const { rows } = data;
     if (rows && rows.length > 0) {
-      const columns = Object.keys(rows[0]).map((key) => ({
-        title: key,
-        dataIndex: key,
-        key: key,
-        width: 80,
-        align: "center",
-        ellipsis: true,
-      }));
+      const columns = generateColumns(rows);
       setClassData({
         tableData: rows,
         columns: columns,
@@ -67,14 +92,7 @@ const ClassInfo = () => {
       });
       if (res.code === 200 && res.data.rows?.length > 0) {
         const { rows } = res.data;
-        const columns = Object.keys(rows[0]).map((key) => ({
-          title: key,
-          dataIndex: key,
-          key: key,
-          width: 80,
-          align: "center",
-          ellipsis: true,
-        }));
+        const columns = generateColumns(rows);
         setClassData({
           tableData: rows,
           columns: columns,
@@ -169,10 +187,11 @@ const ClassInfo = () => {
           <Table
             columns={[...(classData.columns || []), ...operationColumns]}
             dataSource={classData.tableData}
+            rowKey={(record) => record._id || record.classCode || record.id}
             scroll={{ x: "max-content", y: 400 }}
             bordered
             pagination={{
-              position: ["bottomCenter"],
+              placement: "bottomCenter",
               pageSize: 10,
             }}
           />
@@ -190,17 +209,19 @@ const ClassInfo = () => {
             <Form form={form} layout="vertical">
               <Row gutter={16}>
                 {editingRecord &&
-                  Object.keys(editingRecord).map((key) => (
-                    <Col span={12} key={key}>
-                      <Form.Item
-                        name={key}
-                        label={key}
-                        rules={[{ required: true, message: `请输入${key}` }]}
-                      >
-                        <Input />
-                      </Form.Item>
-                    </Col>
-                  ))}
+                  Object.keys(editingRecord)
+                    .filter((key) => key !== "__v" && key !== "_id")
+                    .map((key) => (
+                      <Col span={12} key={key}>
+                        <Form.Item
+                          name={key}
+                          label={fieldNameMap[key] || key}
+                          rules={[{ required: true, message: `请输入${fieldNameMap[key] || key}` }]}
+                        >
+                          <Input />
+                        </Form.Item>
+                      </Col>
+                    ))}
               </Row>
             </Form>
           </Modal>

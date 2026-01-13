@@ -32,7 +32,6 @@ const TimeConstrant = () => {
   const [currentWeek, setCurrentWeek] = useState(1);
   const [queryParams, setQueryParams] = useState({
     taskId: localStorage.getItem("currentTaskId") || 0,
-
     page: 1,
     size: 1000
   });
@@ -235,11 +234,11 @@ const TimeConstrant = () => {
       const courseNames = new Set(
         (courseData?.tableData || [])
           .filter((item) => 
-            item["所属院系"] === selectedDepartment && 
+            item["所属院系"] === selectedDepartment &&
             item["校区"] === selectedMajor &&
             item["courseStyle"] === selectedCampus
           )
-          .map((item) => item["courseName"])
+          .map((item) => item["课程名称"])
       );
       return Array.from(courseNames).map((name) => ({
         value: name,
@@ -307,12 +306,13 @@ const TimeConstrant = () => {
       );
     } else if (selectedObject === "课程不排课时间") {
       // 课程不排课使用courseData，但按课程编号过滤
+      // selectedMajor 代表校区，selectedCampus 代表课程类型（courseStyle），selectedCourseStyle 代表课程名称
       return (courseData?.tableData || []).filter(
         (item) =>
           item["所属院系"] === selectedDepartment &&
           item["校区"] === selectedMajor &&
           item["courseStyle"] === selectedCampus &&
-          (selectedCourseStyle ? item["courseName"] === selectedCourseStyle : true)
+          (selectedCourseStyle ? item["课程名称"] === selectedCourseStyle : true)
       );
     }
     return [];
@@ -626,7 +626,7 @@ const TimeConstrant = () => {
               ? "班级名称" 
               : selectedObject === "教师不排课时间"
                 ? "教师姓名"
-                : "courseName"
+                : "课程名称"
             }
           />
         </div>
@@ -689,23 +689,47 @@ const TimeConstrant = () => {
               />
             )}
             
-            <InputNumber
-              min={1}
-              max={20}
-              value={currentWeek}
-              onChange={(value) => {
-                setCurrentWeek(value);
-                // 当周次变化时，重新获取不排课时间
-                if (checkedList.length > 0) {
-                  setTimeout(() => {
-                    fetchUnscheduledTimes();
-                  }, 300);
-                }
-              }}
-              addonBefore="第"
-              addonAfter="周"
-              style={{ width: 120 }}
-            />
+            <Space.Compact style={{ display: 'flex' }}>
+              <span style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                padding: '0 8px', 
+                border: '1px solid #d9d9d9',
+                borderRight: 'none',
+                borderTopLeftRadius: '6px',
+                borderBottomLeftRadius: '6px',
+                background: '#fafafa'
+              }}>
+                第
+              </span>
+              <InputNumber
+                min={1}
+                max={20}
+                value={currentWeek}
+                onChange={(value) => {
+                  setCurrentWeek(value);
+                  // 当周次变化时，重新获取不排课时间
+                  if (checkedList.length > 0) {
+                    setTimeout(() => {
+                      fetchUnscheduledTimes();
+                    }, 300);
+                  }
+                }}
+                style={{ width: 80, borderRadius: 0 }}
+              />
+              <span style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                padding: '0 8px', 
+                border: '1px solid #d9d9d9',
+                borderLeft: 'none',
+                borderTopRightRadius: '6px',
+                borderBottomRightRadius: '6px',
+                background: '#fafafa'
+              }}>
+                周
+              </span>
+            </Space.Compact>
           </Space>
           
           <Space className="mb-4">

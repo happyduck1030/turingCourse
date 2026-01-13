@@ -16,6 +16,22 @@ import { uploadClassroom } from "@/apis/upload";
 import { getAllRoom } from "@/apis/info/room";
 import { downloadRoomAPI } from "@/apis/download";
 import { deleteRoom } from "../../../apis/info/delete";
+
+// 字段名到中文标题的映射
+const fieldNameMap = {
+  _id: "ID",
+  taskId: "任务ID",
+  classroomCode: "教室编号",
+  classroomName: "教室名称",
+  campus: "校区",
+  teachingBuilding: "教学楼",
+  level: "所在楼层",
+  classroomType: "教室类型",
+  studentMaxNumber: "容纳最大学生数",
+  status: "状态",
+  __v: "版本",
+};
+
 const RoomInfo = () => {
   const { roomData, setRoomData } = useInfoStore();
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -78,18 +94,38 @@ const RoomInfo = () => {
       ),
     },
   ];
+  // 生成列配置
+  const generateColumns = (rows) => {
+    if (!rows || rows.length === 0) return [];
+    
+    return Object.keys(rows[0])
+      .filter((key) => key !== "__v") // 过滤掉不需要显示的字段
+      .map((key) => {
+        const column = {
+          title: fieldNameMap[key] || key,
+          dataIndex: key,
+          key: key,
+          width: 120,
+          align: "center",
+          ellipsis: true,
+        };
+        
+        // 状态字段特殊处理
+        if (key === "status") {
+          column.render = (value) => {
+            return value === 1 ? "启用" : "不启用";
+          };
+        }
+        
+        return column;
+      });
+  };
+
   // 更新数据
   const handleUploadSuccess = (data) => {
     const { rows } = data;
     if (rows && rows.length > 0) {
-      const columns = Object.keys(rows[0]).map((key) => ({
-        title: key,
-        dataIndex: key,
-        key: key,
-        width: 80,
-        align: "center",
-        ellipsis: true,
-      }));
+      const columns = generateColumns(rows);
       setRoomData({
         tableData: rows,
         columns: columns,
@@ -131,14 +167,7 @@ const RoomInfo = () => {
       });
       if (res.code === 200 && res.data.rows?.length > 0) {
         const { rows } = res.data;
-        const columns = Object.keys(rows[0]).map((key) => ({
-          title: key,
-          dataIndex: key,
-          key: key,
-          width: 80,
-          align: "center",
-          ellipsis: true,
-        }));
+        const columns = generateColumns(rows);
         setRoomData({
           tableData: rows,
           columns: columns,
@@ -177,10 +206,11 @@ const RoomInfo = () => {
           <Table
             columns={[...(roomData.columns || []), ...operationColumns]}
             dataSource={roomData.tableData}
+            rowKey={(record) => record._id || record.classroomCode || record.id}
             scroll={{ x: "max-content", y: 400 }}
             bordered
             pagination={{
-              position: ["bottomCenter"],
+              placement: "bottomCenter",
               pageSize: 10,
             }}
           />
@@ -198,17 +228,23 @@ const RoomInfo = () => {
             <Form form={form} layout="vertical">
               <Row gutter={16}>
                 {editingRecord &&
-                  Object.keys(editingRecord).map((key) => (
-                    <Col span={12} key={key}>
-                      <Form.Item
-                        name={key}
-                        label={key}
-                        rules={[{ required: true, message: `请输入${key}` }]}
-                      >
-                        <Input />
-                      </Form.Item>
-                    </Col>
-                  ))}
+                  Object.keys(editingRecord)
+                    .filter((key) => key !== "__v" && key !== "_id")
+                    .map((key) => (
+                      <Col span={12} key={key}>
+                        <Form.Item
+                          name={key}
+                          label={fieldNameMap[key] || key}
+                          rules={[{ required: true, message: `请输入${fieldNameMap[key] || key}` }]}
+                        >
+                          {key === "status" ? (
+                            <Input type="number" placeholder="1=启用, 0=不启用" />
+                          ) : (
+                            <Input />
+                          )}
+                        </Form.Item>
+                      </Col>
+                    ))}
               </Row>
             </Form>
           </Modal>

@@ -30,10 +30,12 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
       if (res.code === 200 && res.data) {
         const options = res.data.rows.map((item) => ({
           value: item.className,
-          label: `${item.className} (${item.id})`,
+          label: `${item.className} (${item.classNumber})`,
           className: item.className,
-          classId: item.id.toString(),
+          classId: item.id,
+          classCode: item.classCode,
         }));
+        
         setClassOptions(options);
       }
       console.log("班级信息:", res);
@@ -70,10 +72,12 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
 
   // 处理班级名称选择
   const handleClassNameSelect = (value, option) => {
+    console.log("班级名称选择:", value, option);
     const newClassInfo = {
       name: value,
-      code: option.classId,
+      code: option.classCode,
     };
+    console.log("班级信息1234:", newClassInfo);
     setClassInfo(newClassInfo);
     onClassSelect(newClassInfo);
   };
@@ -84,6 +88,7 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
       code: option.classId,
       name: value,
     };
+    console
     setClassInfo(newClassInfo);
     onClassSelect(newClassInfo);
   };
@@ -123,7 +128,7 @@ const ClassSelector = ({ onClassSelect, taskId }) => {
       <AutoComplete
         value={classInfo.name}
         options={classOptions}
-        onSearch={handleNameInputChange}
+        onChange={handleNameInputChange}
         onSelect={handleClassNameSelect}
         style={{ width: "100%", marginBottom: "15px" }}
         placeholder="输入班级名称搜索"

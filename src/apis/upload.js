@@ -7,9 +7,7 @@ export const uploadClass = (taskId, file) => {
   return request({
     url: "/upload_file/class",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };
@@ -21,9 +19,7 @@ export const uploadAvatar = (file, avaRole) => {
   return request({
     url: "/upload_file/avatar",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };
@@ -34,9 +30,7 @@ export const uploadClassroom = (taskId, file) => {
   return request({
     url: "/upload_file/classroom",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };
@@ -45,11 +39,9 @@ export const uploadCourse = (taskId, file) => {
   formData.append("taskId", taskId);
   formData.append("courseFile", file);
   return request({
-    url: "/upload_file/course  ",
+    url: "/upload_file/course",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };
@@ -61,9 +53,7 @@ export const uploadStu = (taskId, file) => {
   return request({
     url: "/upload_file/stu",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };
@@ -75,9 +65,7 @@ export const uploadTeacher = (taskId, file) => {
   return request({
     url: "/upload_file/teacher",
     method: "POST",
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    // 不要手动设置 Content-Type，让浏览器自动设置（包含 boundary）
     data: formData,
   });
 };

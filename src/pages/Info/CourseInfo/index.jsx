@@ -16,23 +16,74 @@ import { uploadCourse } from "@/apis/upload";
 import { getAllCourse } from "@/apis/info/course";
 import { downloadCourseAPI } from "@/apis/download";
 import { deleteCourse } from "../../../apis/info/delete";
+
+// 字段名到中文标题的映射
+const fieldNameMap = {
+  _id: "ID",
+  taskId: "任务ID",
+  courseCode: "课程编号",
+  courseName: "课程名称",
+  teacherCode: "教师工号",
+  teacherName: "教师名称",
+  courseStyle: "课程类型",
+  courseType: "课程性质",
+  courseCampus: "开课校区",
+  courseFaculty: "开课院系",
+  totalStudyHour: "总学时",
+  studyWeek: "开课周次",
+  studyWeekHour: "周学时",
+  continueTimes: "连排节次",
+  classroomType: "指定教室类型",
+  classroomCode: "指定教室",
+  classComposition: "教学班组成",
+  __v: "版本",
+};
+
 const CourseInfo = () => {
   const { courseData, setCourseData } = useInfoStore();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [editingRecord, setEditingRecord] = useState(null);
   const [form] = Form.useForm();
+  // 生成列配置
+  const generateColumns = (rows) => {
+    if (!rows || rows.length === 0) return [];
+    
+    return Object.keys(rows[0])
+      .filter((key) => key !== "__v") // 过滤掉不需要显示的字段
+      .map((key) => {
+        const column = {
+          title: fieldNameMap[key] || key,
+          dataIndex: key,
+          key: key,
+          width: 120,
+          align: "center",
+          ellipsis: true,
+        };
+        
+        // 课程类型字段特殊处理
+        if (key === "courseStyle") {
+          column.render = (value) => {
+            const styleMap = { 0: "理论", 1: "实验", 2: "上机" };
+            return styleMap[value] || value;
+          };
+        }
+        
+        // 教学班组成字段特殊处理（数组转字符串）
+        if (key === "classComposition" && Array.isArray(rows[0]?.[key])) {
+          column.render = (value) => {
+            return Array.isArray(value) ? value.join(", ") : value;
+          };
+        }
+        
+        return column;
+      });
+  };
+
   // 更新数据
   const handleUploadSuccess = (data) => {
     const { rows } = data;
     if (rows && rows.length > 0) {
-      const columns = Object.keys(rows[0]).map((key) => ({
-        title: key,
-        dataIndex: key,
-        key: key,
-        width: 80,
-        align: "center",
-        ellipsis: true,
-      }));
+      const columns = generateColumns(rows);
       setCourseData({
         tableData: rows,
         columns: columns,
@@ -68,14 +119,7 @@ const CourseInfo = () => {
       });
       if (res.code === 200 && res.data.rows?.length > 0) {
         const { rows } = res.data;
-        const columns = Object.keys(rows[0]).map((key) => ({
-          title: key,
-          dataIndex: key,
-          key: key,
-          width: 80,
-          align: "center",
-          ellipsis: true,
-        }));
+        const columns = generateColumns(rows);
         setCourseData({
           tableData: rows,
           columns: columns,
@@ -169,10 +213,11 @@ const CourseInfo = () => {
           <Table
             columns={[...(courseData.columns || []), ...operationColumns]}
             dataSource={courseData.tableData}
+            rowKey={(record) => record._id || record.courseCode || record.id}
             scroll={{ x: "max-content", y: 400 }}
             bordered
             pagination={{
-              position: ["bottomCenter"],
+              placement: "bottomCenter",
               pageSize: 10,
             }}
           />
@@ -190,17 +235,25 @@ const CourseInfo = () => {
             <Form form={form} layout="vertical">
               <Row gutter={16}>
                 {editingRecord &&
-                  Object.keys(editingRecord).map((key) => (
-                    <Col span={12} key={key}>
-                      <Form.Item
-                        name={key}
-                        label={key}
-                        rules={[{ required: true, message: `请输入${key}` }]}
-                      >
-                        <Input />
-                      </Form.Item>
-                    </Col>
-                  ))}
+                  Object.keys(editingRecord)
+                    .filter((key) => key !== "__v" && key !== "_id")
+                    .map((key) => (
+                      <Col span={12} key={key}>
+                        <Form.Item
+                          name={key}
+                          label={fieldNameMap[key] || key}
+                          rules={[{ required: true, message: `请输入${fieldNameMap[key] || key}` }]}
+                        >
+                          {key === "courseStyle" ? (
+                            <Input type="number" placeholder="0=理论, 1=实验, 2=上机" />
+                          ) : key === "classComposition" && Array.isArray(editingRecord[key]) ? (
+                            <Input placeholder="用逗号分隔班级编号" />
+                          ) : (
+                            <Input />
+                          )}
+                        </Form.Item>
+                      </Col>
+                    ))}
               </Row>
             </Form>
           </Modal>

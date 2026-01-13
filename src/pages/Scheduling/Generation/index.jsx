@@ -9,7 +9,7 @@ import { useLocation } from "react-router-dom";
 const Generation = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  // const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
+
     const taskId = queryParams.get("taskId") || localStorage.getItem("currentTaskId");
   
   const [loading, setLoading] = useState(false);
@@ -457,7 +457,7 @@ const Generation = () => {
         {/* 添加开学日期选择模态框 */}
         <Modal
           title="设置开学日期"
-          visible={isModalVisible}
+          open={isModalVisible}
           onOk={confirmGenerate}
           onCancel={() => setIsModalVisible(false)}
           confirmLoading={loading}

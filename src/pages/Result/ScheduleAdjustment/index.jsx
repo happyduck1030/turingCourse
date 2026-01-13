@@ -69,42 +69,65 @@ const ScheduleAdjustment = () => {
   // 添加获取课表数据的函数
   const fetchScheduleData = useCallback(async () => {
     console.log("fetchScheduleData触发条件(ID,Week)  ", taskId, selectedWeek);
-    if (!taskId || !selectedWeek) return;
+    
+    // 验证基本条件
+    if (!taskId || !selectedWeek) {
+      console.log("缺少必要参数: taskId=", taskId, "selectedWeek=", selectedWeek);
+      return;
+    }
+    
+    // 验证具体条件
+    if (selectedObject === "班级课表" && (!classInfo.code || !classInfo.name)) {
+      console.log("缺少班级信息: classInfo=", classInfo);
+      message.warning("请先选择班级");
+      return;
+    }
+    
+    if (selectedObject === "教师课表" && (!teacherInfo.code || !teacherInfo.name)) {
+      console.log("缺少教师信息: teacherInfo=", teacherInfo);
+      message.warning("请先选择教师");
+      return;
+    }
+    
     setLoadingSchedule(true);
     try {
       let res;
       if (selectedObject === "班级课表") {
-        if (!classInfo.code || !classInfo.name) return;
         res = await getClassSchedule({
           taskId,
           week: selectedWeek,
           classId: classInfo.code,
           className: classInfo.name,
-          // taskId: 664544704684037,
-          // week: selectedWeek,
-          // classId: 664545026220037,
-          // className: "24软工1班",
         });
-        console.log("班级课表数据res.data  ", res);
+        console.log("班级课表数据res: ", res);
       } else {
-        if (!teacherInfo.code || !teacherInfo.name) return;
         res = await getTeacherSchedule({
           taskId,
           week: selectedWeek,
           teacherCode: teacherInfo.code,
           teacherName: teacherInfo.name,
         });
+        console.log("教师课表数据res: ", res);
       }
-      if (res.code === 200) {
-        setScheduleData(res.data);
-        console.log("班级课表数据res.data  ", res.data);
-        message.success("课表数据获取成功");
+      
+      if (res && res.code === 200) {
+        console.log("课表数据res.data: ", res.data);
+        console.log("数据数量:", res.data?.length || 0);
+        if (res.data && res.data.length > 0) {
+          console.log("第一条数据示例:", res.data[0]);
+        }
+        setScheduleData(res.data || []);
+        if (res.data && res.data.length > 0) {
+          message.success(`课表数据获取成功，共 ${res.data.length} 条记录`);
+        } else {
+          message.warning("该周次暂无课表数据");
+        }
       } else {
-        message.error("获取课表数据失败");
+        message.error(res?.message || "获取课表数据失败");
       }
     } catch (error) {
       console.error("获取课表数据错误:", error);
-      message.error("获取课表数据失败");
+      message.error(error?.response?.data?.message || error?.message || "获取课表数据失败");
     } finally {
       setLoadingSchedule(false);
     }

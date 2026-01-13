@@ -512,7 +512,7 @@ const FixedClass = () => {
               taskId: queryParams.taskId,
               courseCode: courseInfo.courseCode 
             });
-            console.log('获取更新后的合班信息结果:', updatedRes);
+            
             if (updatedRes.code === 200 && updatedRes.data) {
               // 转换数据格式
               const mergedData = updatedRes.data.map(item => ({

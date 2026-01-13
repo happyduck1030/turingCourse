@@ -13,8 +13,7 @@ export const priorityAPI = (params) => {
 //获取课程优先级
 export const getPriorityAPI = (params) => {
   return request({
-    url: '/rule/priority',
-    method: 'GET',
-    params: params
+    url: `/rule/priority/${params.taskId}`,
+    method: 'GET'
   })
 }

@@ -158,23 +158,36 @@ const Uploading = ({
         message.success("上传成功！");
         // 将数据传递给父组件
         if (onUploadSuccess) {
-          const getRes = await getAPI({
-            taskId: taskId,
-            page: 1,
-            size: 1000,
-          });
-          console.log("getRes   ", getRes);
-          onUploadSuccess(getRes.data);
+          // 如果提供了 getAPI，则先获取数据再调用 onUploadSuccess
+          if (getAPI && typeof getAPI === 'function') {
+            try {
+              const getRes = await getAPI({
+                taskId: taskId,
+                page: 1,
+                size: 1000,
+              });
+              console.log("getRes   ", getRes);
+              onUploadSuccess(getRes.data);
+            } catch (error) {
+              console.error("获取数据失败:", error);
+              message.error("上传成功，但获取数据失败: " + (error.message || "未知错误"));
+            }
+          } else {
+            // 如果没有提供 getAPI，直接调用 onUploadSuccess，让父组件自己处理数据刷新
+            onUploadSuccess(uploadRes.data);
+          }
         }
       } else {
         setUploadStatus("idle");
-        message.error("上传失败！   " + "请检查文件格式是否正确");
+        message.error("上传失败！" + (uploadRes.message || "请检查文件格式是否正确"));
       }
-    } catch {
+    } catch (error) {
       setUploadStatus("idle");
-      message.error("上传失败！");
-      return;
+      console.error("上传错误:", error);
+      message.error("上传失败！" + (error.response?.data?.message || error.message || ""));
+      return false; // 阻止文件上传
     }
+    return false; // 阻止默认上传行为，因为我们手动处理
   };
 
   const uploadProps = {
@@ -203,32 +216,38 @@ const Uploading = ({
                 type="primary"
                 onClick={async () => {
                   try {
-                    const taskId = localStorage.getItem("currentTaskId");
-                    if (!taskId) {
-                      message.error("请先创建排课任务");
-                      return;
-                    }
-                    const res = await downloadAPI(taskId);
-                    console.log(res);
-                    if (
-                      res.type ===
-                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                    ) {
-                      const blob = new Blob([res], { type: res.type });
-                      const url = window.URL.createObjectURL(blob);
+                    // 下载模板不需要taskId
+                    const res = await downloadAPI();
+                    console.log('下载响应:', res);
+                    // 检查响应类型
+                    if (res instanceof Blob) {
+                      const url = window.URL.createObjectURL(res);
                       const link = document.createElement("a");
                       link.href = url;
-                      link.download = "模板.xlsx";
+                      link.download = "教室信息模板.xlsx";
                       document.body.appendChild(link);
                       link.click();
                       document.body.removeChild(link);
                       window.URL.revokeObjectURL(url);
+                      message.success("下载成功");
+                    } else if (res?.data instanceof Blob) {
+                      // 如果axios返回的是{data: Blob}格式
+                      const url = window.URL.createObjectURL(res.data);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = "教室信息模板.xlsx";
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      window.URL.revokeObjectURL(url);
+                      message.success("下载成功");
                     } else {
-                      message.error("下载模板失败");
+                      console.error("响应格式错误:", res);
+                      message.error("下载模板失败: 响应格式不正确");
                     }
                   } catch (error) {
                     console.error("下载错误:", error);
-                    message.error("下载模板失败");
+                    message.error("下载模板失败: " + (error.message || "未知错误"));
                   }
                 }}
               >

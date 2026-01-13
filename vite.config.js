@@ -16,9 +16,10 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://turingteam.xyz:18080",
+        target: "http://localhost:18080",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
+        secure: false, // 如果是https需要设置为false
       },
     },
   },

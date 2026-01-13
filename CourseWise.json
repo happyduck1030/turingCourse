@@ -1,0 +1,7086 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "CourseWise API文档",
+    "description": "智能排课系统接口文档",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:18080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/user/update/adminInfo": {
+      "put": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "修改排课管理员信息",
+        "operationId": "updateAdminInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/password/reset": {
+      "put": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "通过邮箱修改排课管理员密码",
+        "operationId": "ResetPassword",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "verifyCode": {
+                    "type": "string"
+                  },
+                  "newPassword": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/logout": {
+      "put": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "登出",
+        "operationId": "logout",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teacher/update/info": {
+      "put": {
+        "tags": [
+          "教师信息管理"
+        ],
+        "summary": "基本信息修改",
+        "operationId": "updateTeacherInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teacher/password/reset": {
+      "put": {
+        "tags": [
+          "教师信息管理"
+        ],
+        "summary": "根据邮箱修改密码",
+        "operationId": "recoveryPassword",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "verifyCode": {
+                    "type": "string"
+                  },
+                  "newPassword": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teacher/logout": {
+      "put": {
+        "tags": [
+          "教师信息管理"
+        ],
+        "summary": "登出",
+        "operationId": "logout_1",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stu/update/info": {
+      "put": {
+        "tags": [
+          "学生信息管理"
+        ],
+        "summary": "基本信息修改",
+        "operationId": "updateStuInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stu/password/reset": {
+      "put": {
+        "tags": [
+          "学生信息管理"
+        ],
+        "summary": "通过邮箱修改学生的密码",
+        "operationId": "ResetPassword_1",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "verifyCode": {
+                    "type": "string"
+                  },
+                  "newPassword": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/status/{task_id}": {
+      "put": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "更改状态",
+        "operationId": "updateTaskStatus",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/publish/{task_id}": {
+      "put": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "发布和解绑任务",
+        "operationId": "publishTask",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "schoolCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/page": {
+      "put": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "查询所有排课任务",
+        "operationId": "pageCourseInfo",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultSchedulingTaskVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/page/condition": {
+      "put": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "根据任务名称查询排课任务",
+        "operationId": "pageCourseInfo_1",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "taskName",
+            "in": "query",
+            "description": "任务名称",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultSchedulingTaskVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/priority": {
+      "put": {
+        "tags": [
+          "优先级设置管理"
+        ],
+        "summary": "修改优先级权重",
+        "operationId": "updatePriority",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PriorityDTO"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/continue": {
+      "put": {
+        "tags": [
+          "连排设置管理"
+        ],
+        "summary": "修改连排设置",
+        "operationId": "updateContinueSetting",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContinueSettingDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/update/{id}": {
+      "put": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "根据id修改任课信息",
+        "operationId": "updateCourseInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseInfoUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course-table/adjust": {
+      "put": {
+        "tags": [
+          "课程表管理"
+        ],
+        "summary": "手动调整课程表",
+        "operationId": "adjustCourseTable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustCourseTableDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom": {
+      "put": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "修改教室的基本信息",
+        "operationId": "updateClassroom",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassroomInfoUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "添加单个教室信息",
+        "operationId": "addClassroom",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassroomInfoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/bind/class": {
+      "put": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "绑定班级到教室",
+        "operationId": "bindClassToClassroom",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classroomCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "classCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class": {
+      "put": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "修改班级信息",
+        "operationId": "updateClass",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassInfoUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adjust-course/{id}": {
+      "put": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "修改调课任务",
+        "operationId": "updateAdjustCourse",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustCourseDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "删除调课任务",
+        "operationId": "deleteAdjustCourse",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adjust-course/status/{taskId}": {
+      "put": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "启用/禁用调课任务",
+        "operationId": "toggleAdjustCourseStatus",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustCourseStatusDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/register": {
+      "post": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "排课管理员注册",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRegisterDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/login": {
+      "post": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "排课管理员登录",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/teacher": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传教师信息Excel",
+        "operationId": "upTeacherExcel",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "teacherFile"
+                ],
+                "type": "object",
+                "properties": {
+                  "teacherFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/stu": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传学生信息Excel",
+        "operationId": "upStudentExcel",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "stuFile"
+                ],
+                "type": "object",
+                "properties": {
+                  "stuFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/course": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传任课信息Excel",
+        "operationId": "upCourseExcel",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "courseFile"
+                ],
+                "type": "object",
+                "properties": {
+                  "courseFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/classroom": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传教室信息Excel",
+        "operationId": "upClassroomExcel",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "classroomFile"
+                ],
+                "type": "object",
+                "properties": {
+                  "classroomFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/class": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传班级信息Excel",
+        "operationId": "upClassExcel",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "classFile"
+                ],
+                "type": "object",
+                "properties": {
+                  "classFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload_file/avatar": {
+      "post": {
+        "tags": [
+          "文件上传管理"
+        ],
+        "summary": "上传头像,返回头像url",
+        "operationId": "uploadAvatar",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teacher/login": {
+      "post": {
+        "tags": [
+          "教师信息管理"
+        ],
+        "summary": "教师登录",
+        "operationId": "login_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stu/logout": {
+      "post": {
+        "tags": [
+          "学生信息管理"
+        ],
+        "summary": "登出",
+        "operationId": "logout_2",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stu/login": {
+      "post": {
+        "tags": [
+          "学生信息管理"
+        ],
+        "summary": "学生登录",
+        "operationId": "login_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/create": {
+      "post": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "创建排课任务",
+        "operationId": "createTask",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchedulingTaskDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultLong"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/copy/{task_id}": {
+      "post": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "复用排课任务",
+        "operationId": "copyTask",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/teacher": {
+      "post": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "添加教师不排课时间",
+        "operationId": "addUnscheduledTeacherTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledTeacherTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "删除教师不排课时间(当不排课为全部周次时，不能删除单周的)",
+        "operationId": "deleteUnscheduledTeacherTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledTeacherTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/excel/{taskId}": {
+      "post": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "上传不排课时间Excel",
+        "operationId": "uploadUnscheduledTime",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/course": {
+      "post": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "添加课程不排课时间",
+        "operationId": "addUnscheduledCourseTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledCourseTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "删除课程不排课时间(当不排课为全部周次时，不能删除单周的)",
+        "operationId": "deleteUnscheduledCourseTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledCourseTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/class": {
+      "post": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "添加班级不排课时间",
+        "operationId": "addUnscheduledClassTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledClassTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "删除班级不排课时间(当不排课为全部周次时，不能删除单周的)",
+        "operationId": "deleteUnscheduledClassTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnscheduledClassTimeDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/reset/{taskId}": {
+      "post": {
+        "tags": [
+          "规则管理"
+        ],
+        "summary": "重置课程表(将课程表重置为刚生成)",
+        "operationId": "resetCourseTable",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/pre-course": {
+      "post": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "添加预排课程",
+        "operationId": "addPreCourse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreCourseDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "删除预排课程",
+        "operationId": "deletePreCourse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreCourseDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/pre-course/excel/{taskId}": {
+      "get": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "下载预排课程Excel",
+        "operationId": "downloadPreCourse",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "上传预排课程Excel",
+        "operationId": "uploadPreCourse",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/generate/{taskId}": {
+      "post": {
+        "tags": [
+          "规则管理"
+        ],
+        "summary": "生成课程表",
+        "operationId": "generateCourseTable",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "开学日期（格式：yyyy-MM-dd）",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/merge": {
+      "post": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "合班",
+        "operationId": "mergeCourseInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeCourseDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/deleteAll/{task_id}": {
+      "post": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "清空数据",
+        "operationId": "deleteAllCourseInfo",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/delete/{id}": {
+      "post": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "删除任课信息",
+        "operationId": "deleteCourseInfo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/add": {
+      "post": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "添加任课信息",
+        "operationId": "addCourseInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseInfoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course-table/teacher": {
+      "post": {
+        "tags": [
+          "课程表管理"
+        ],
+        "summary": "查询教师课程表",
+        "operationId": "getTeacherCourseTable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherCourseTableDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseTableVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course-table/class": {
+      "post": {
+        "tags": [
+          "课程表管理"
+        ],
+        "summary": "查询班级课程表",
+        "operationId": "getClassCourseTable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassCourseTableDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseTableVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/bind/course": {
+      "post": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "绑定课程到教室",
+        "operationId": "bindCourseToClassroom",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classroomCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/add": {
+      "post": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "添加单个班级信息",
+        "operationId": "addClass",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassInfoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adjust-course": {
+      "post": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "添加调课任务",
+        "operationId": "addAdjustCourse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustCourseDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adjust-course/generate/{taskId}": {
+      "post": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "生成调课后的课表",
+        "operationId": "generateAdjustedCourseTable",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/verify/code": {
+      "get": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "发送邮件验证码",
+        "operationId": "sendCode",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/info": {
+      "get": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "查询排课管理员基本信息",
+        "operationId": "getUserInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultUserInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teacher/info": {
+      "get": {
+        "tags": [
+          "教师信息管理"
+        ],
+        "summary": "查询教师基本信息",
+        "operationId": "getTeacherInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTeacherInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stu/info": {
+      "get": {
+        "tags": [
+          "学生信息管理"
+        ],
+        "summary": "查询基本信息",
+        "operationId": "getStuInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultStudentInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/school/detail/{id}": {
+      "get": {
+        "tags": [
+          "学校信息管理"
+        ],
+        "summary": "获取学校详情",
+        "operationId": "getSchoolDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSchoolVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/school/detail/code": {
+      "get": {
+        "tags": [
+          "学校信息管理"
+        ],
+        "summary": "根据学校code查询学校",
+        "operationId": "getSchoolDetail_1",
+        "parameters": [
+          {
+            "name": "schoolCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSchoolVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/school/detail/all": {
+      "get": {
+        "tags": [
+          "学校信息管理"
+        ],
+        "summary": "查询所有学校信息",
+        "operationId": "getAllSchoolDetail",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListSchoolVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/{taskId}": {
+      "get": {
+        "tags": [
+          "规则管理"
+        ],
+        "summary": "查询规则列表",
+        "operationId": "getRuleList",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "规则类别（1:时间约束,2:连排策略,3:预排课程,4:优先级(权重),为空时查询全部类别）",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListRuleVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "规则管理"
+        ],
+        "summary": "删除规则",
+        "operationId": "deleteRule",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "规则ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "规则类别（1:时间约束,3:预排课程",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/teacher/{taskId}": {
+      "get": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "查询教师不排课时间节次列表",
+        "operationId": "getUnscheduledTeacherTimes",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "teacherCodes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "description": "周次（为空时查询全部周数）",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListUnscheduledTimeVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/course/{taskId}": {
+      "get": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "查询课程不排课时间节次列表",
+        "operationId": "getUnscheduledCourseTimes",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseCodes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "description": "周次（为空时查询全部周数）",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListUnscheduledTimeVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/unscheduled/class/{taskId}": {
+      "get": {
+        "tags": [
+          "不排课时间管理"
+        ],
+        "summary": "查询班级不排课时间节次列表",
+        "operationId": "getUnscheduledClassTimes",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classCodes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "description": "周次（为空时查询全部周数）",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListUnscheduledTimeVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/priority/{taskId}": {
+      "get": {
+        "tags": [
+          "优先级设置管理"
+        ],
+        "summary": "查询优先级设置列表",
+        "operationId": "getPriorityList",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListPriorityVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/pre-course/{taskId}": {
+      "get": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "查询课程预排",
+        "operationId": "getPreCourseList",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListPreCourseVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "预排课程管理"
+        ],
+        "summary": "清空预排课程",
+        "operationId": "clearPreCourse",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/metrics/{taskId}": {
+      "get": {
+        "tags": [
+          "规则管理"
+        ],
+        "summary": "查询排课结果评分",
+        "operationId": "getScheduleMetrics",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultScheduleMetrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule/continue/{taskId}": {
+      "get": {
+        "tags": [
+          "连排设置管理"
+        ],
+        "summary": "查询连排设置",
+        "operationId": "getContinueSetting",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultContinueSettingVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/download_file/un-course": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载不排课时间的模板文件",
+        "operationId": "downUnCourseTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/teacher": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载教师信息上传的模板",
+        "operationId": "downTeacherTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/student": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载学生信息上传的模板",
+        "operationId": "downStudentTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/pre-course": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载课程预排的模板文件",
+        "operationId": "downPreCourseTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/course": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载任课信息上传的模板文件",
+        "operationId": "downCourseTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/classroom": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载教室信息上传的模板文件",
+        "operationId": "downClassroomTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/download_file/class": {
+      "get": {
+        "tags": [
+          "文件下载管理"
+        ],
+        "summary": "下载班级信息上传的模板文件",
+        "operationId": "downClassTemplate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/course_info/{id}": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "根据ID查询任课信息",
+        "operationId": "queryCourseInfoById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/queryMerge": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "查询合班课程",
+        "operationId": "queryMergeCourse",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseClassVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/queryInfoByName": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "根据课程名称查询",
+        "operationId": "queryInfoByName",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/queryCourseFaculty": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "查询所有开课院系",
+        "operationId": "queryCourseFaculty",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/queryCourseCampus": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "查询所有开课校区",
+        "operationId": "queryCourseCampus",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/query/courseInfo": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "根据学院、校区、课程名称筛选",
+        "operationId": "queryCourseInfo",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseFaculty",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseCampus",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/page": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "查询所有任课信息",
+        "operationId": "pageCourseInfo_2",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCourseInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/page/condition": {
+      "get": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "根据课程名称查询任课信息",
+        "operationId": "pageCourseInfo_3",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "description": "课程名称",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCourseInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course-table/status/{taskId}": {
+      "get": {
+        "tags": [
+          "课程表管理"
+        ],
+        "summary": "查询课表生成状态，返回参数中status，0：未生成（不能查看）;1；生成中（不能查看）;2：已经生成",
+        "operationId": "getScheduleStatus",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultScheduleStatusVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course-table/excel/{taskId}": {
+      "get": {
+        "tags": [
+          "课程表管理"
+        ],
+        "summary": "下载课程表Excel",
+        "operationId": "downloadCourseTable",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/classroom/{id}": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "根据ID查询教室具体信息",
+        "operationId": "getClassroomById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultClassroomInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/queryClassroomType": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "查询教室的所有类型",
+        "operationId": "queryClassroomType",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/queryCampus": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "查询教室的所有校区名称",
+        "operationId": "queryCampus",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/page": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "查询全部教室信息",
+        "operationId": "getClassroomPage",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultClassroomInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/page/condition": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "根据班级名称查询教室信息",
+        "operationId": "getClassroomPage_1",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "classroomName",
+            "in": "query",
+            "description": "教室名称",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultClassroomInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/bind/queryClassroom": {
+      "get": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "根据校区、院系、教室类型、教室名称查询",
+        "operationId": "queryClassroom",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "campus",
+            "in": "query",
+            "description": "校区",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "classroomType",
+            "in": "query",
+            "description": "教室类型",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "classroomName",
+            "in": "query",
+            "description": "教室名称",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultClassroomClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/query": {
+      "get": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "根据院系、校区查询班级",
+        "operationId": "queryAllClass",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "faculty",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "campus",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/queryInfoByName": {
+      "get": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "根据班级名称查询",
+        "operationId": "queryInfoByName_1",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/page": {
+      "get": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "查询所有班级信息",
+        "operationId": "getClassPage",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/page/condition": {
+      "get": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "根据班级名称查询所有班级信息",
+        "operationId": "getClassPage_1",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "当前页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "className",
+            "in": "query",
+            "description": "班级名称",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/detail/{id}": {
+      "get": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "根据ID查询班级信息",
+        "operationId": "getClassById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultClassInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adjust-course/{taskId}": {
+      "get": {
+        "tags": [
+          "调课任务管理"
+        ],
+        "summary": "查询调课任务列表",
+        "operationId": "getAdjustCourseList",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAdjustCourseVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/delete": {
+      "delete": {
+        "tags": [
+          "排课管理员信息管理"
+        ],
+        "summary": "账号注销",
+        "operationId": "deleteAccount",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scheduling-task/delete/{task_id}": {
+      "delete": {
+        "tags": [
+          "排课任务管理"
+        ],
+        "summary": "删除排课任务",
+        "operationId": "deleteTask",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/split": {
+      "delete": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "拆分",
+        "operationId": "splitCourseInfo",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courseCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "classComposition",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/close/classroom/{id}": {
+      "delete": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "解除课程与教室的关系",
+        "operationId": "closeCourseToClassroom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classroomCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/course_info/close/class/{id}": {
+      "delete": {
+        "tags": [
+          "任课信息管理"
+        ],
+        "summary": "解除课程与教学班的绑定",
+        "operationId": "closeCourseToClass",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/deleteAll/{task_id}": {
+      "delete": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "删除所有教室信息",
+        "operationId": "deleteAllClassroom",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classroom/delete/{id}": {
+      "delete": {
+        "tags": [
+          "教室信息管理"
+        ],
+        "summary": "删除教室信息",
+        "operationId": "deleteClassroom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/deleteAll/{task_id}": {
+      "delete": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "清空当前任务的班级数据",
+        "operationId": "deleteAllClass",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/delete/{id}": {
+      "delete": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "根据id删除班级信息",
+        "operationId": "deleteClass",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class/close/{id}": {
+      "delete": {
+        "tags": [
+          "班级信息管理"
+        ],
+        "summary": "解除和教室的绑定",
+        "operationId": "closeClassToClassroom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "classroomCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserUpdateDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "username": {
+            "maxLength": 20,
+            "minLength": 2,
+            "type": "string",
+            "description": "用户名"
+          },
+          "email": {
+            "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "type": "string",
+            "description": "邮箱"
+          },
+          "verifyCode": {
+            "type": "string",
+            "description": "验证码"
+          }
+        },
+        "description": "用户信息更新DTO"
+      },
+      "ResultString": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "string",
+            "description": "响应的数据"
+          }
+        }
+      },
+      "PageResultSchedulingTaskVO": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总查询结果数",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "description": "结果",
+            "items": {
+              "$ref": "#/components/schemas/SchedulingTaskVO"
+            }
+          }
+        },
+        "description": "响应的数据"
+      },
+      "ResultPageResultSchedulingTaskVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultSchedulingTaskVO"
+          }
+        }
+      },
+      "SchedulingTaskVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "taskName": {
+            "type": "string",
+            "description": "任务名称"
+          },
+          "taskDesc": {
+            "type": "string",
+            "description": "任务描述"
+          },
+          "status": {
+            "type": "string",
+            "description": "任务进度"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名称"
+          },
+          "createTime": {
+            "type": "string",
+            "description": "创建时间",
+            "format": "date-time"
+          },
+          "lastTime": {
+            "type": "string",
+            "description": "最新修改时间",
+            "format": "date-time"
+          }
+        },
+        "description": "排课任务基本信息"
+      },
+      "PriorityDTO": {
+        "required": [
+          "id",
+          "priority"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "主键ID",
+            "format": "int64"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "权重",
+            "format": "int32"
+          }
+        },
+        "description": "优先级设置"
+      },
+      "ContinueSettingDTO": {
+        "required": [
+          "strategy",
+          "taskId"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "twoContinueStart": {
+            "type": "string",
+            "description": "两节连排开始节次，以,隔开"
+          },
+          "fourContinueStart": {
+            "type": "string",
+            "description": "四节连排开始节次，以,隔开"
+          },
+          "theoryCourse": {
+            "type": "integer",
+            "description": "理论课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "experimentCourse": {
+            "type": "integer",
+            "description": "实验课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "computerCourse": {
+            "type": "integer",
+            "description": "上机课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "strategy": {
+            "type": "integer",
+            "description": "策略 0:单双周拆分，1：降低连排节次",
+            "format": "int32"
+          }
+        },
+        "description": "连排设置"
+      },
+      "CourseInfoUpdateDTO": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "id": {
+            "type": "integer",
+            "description": "任课",
+            "format": "int64"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师工号"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "教师名称"
+          },
+          "courseStyle": {
+            "type": "integer",
+            "description": "课程类型",
+            "format": "int32"
+          },
+          "courseType": {
+            "type": "string",
+            "description": "课程性质"
+          },
+          "courseCampus": {
+            "type": "string",
+            "description": "开课校区"
+          },
+          "courseFaculty": {
+            "type": "string",
+            "description": "开课院系"
+          },
+          "totalStudyHour": {
+            "type": "integer",
+            "description": "总学时",
+            "format": "int32"
+          },
+          "studyWeek": {
+            "type": "string",
+            "description": "开课周次"
+          },
+          "studyWeekHour": {
+            "type": "integer",
+            "description": "周学时",
+            "format": "int32"
+          },
+          "continueTimes": {
+            "type": "integer",
+            "description": "连排节次",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "指定教室类型"
+          }
+        },
+        "description": "任课信息DTO"
+      },
+      "AdjustCourseTableDTO": {
+        "required": [
+          "classPeriod",
+          "originalId",
+          "taskId",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "originalId": {
+            "type": "integer",
+            "description": "课程表ID",
+            "format": "int64"
+          },
+          "week": {
+            "type": "integer",
+            "description": "调整后的周次",
+            "format": "int32"
+          },
+          "classPeriod": {
+            "type": "integer",
+            "description": "调整后的节次",
+            "format": "int32"
+          }
+        },
+        "description": "手动调整课程表"
+      },
+      "ClassroomInfoUpdateDTO": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "classroomName": {
+            "type": "string",
+            "description": "教室名称"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "teachingBuilding": {
+            "type": "string",
+            "description": "教学楼"
+          },
+          "level": {
+            "type": "integer",
+            "description": "所在楼层",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "教室类型"
+          },
+          "status": {
+            "type": "integer",
+            "description": "是否启用",
+            "format": "int32"
+          }
+        },
+        "description": "教室信息修改DTO"
+      },
+      "ClassInfoUpdateDTO": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classNumber": {
+            "type": "integer",
+            "description": "班级人数",
+            "format": "int32"
+          },
+          "faculty": {
+            "type": "string",
+            "description": "院系"
+          },
+          "major": {
+            "type": "string",
+            "description": "专业"
+          },
+          "majorCode": {
+            "type": "string",
+            "description": "专业代码"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          }
+        },
+        "description": "班级信息修改DTO"
+      },
+      "AdjustCourseDTO": {
+        "required": [
+          "endDate",
+          "startDate",
+          "taskId"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期",
+            "format": "date"
+          }
+        },
+        "description": "调课情况"
+      },
+      "AdjustCourseStatusDTO": {
+        "required": [
+          "id",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "调课任务ID",
+            "format": "int64"
+          },
+          "status": {
+            "type": "integer",
+            "description": "状态：0-设为禁用，1-设为启用",
+            "format": "int32"
+          }
+        },
+        "description": "调课任务状态"
+      },
+      "UserRegisterDTO": {
+        "required": [
+          "account",
+          "email",
+          "password",
+          "schoolCode",
+          "username",
+          "verifyCode",
+          "yqCode"
+        ],
+        "type": "object",
+        "properties": {
+          "account": {
+            "maxLength": 20,
+            "minLength": 6,
+            "type": "string",
+            "description": "账号"
+          },
+          "username": {
+            "maxLength": 20,
+            "minLength": 2,
+            "type": "string",
+            "description": "用户名"
+          },
+          "password": {
+            "maxLength": 20,
+            "minLength": 6,
+            "type": "string",
+            "description": "密码"
+          },
+          "email": {
+            "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "type": "string",
+            "description": "邮箱"
+          },
+          "verifyCode": {
+            "maxLength": 6,
+            "minLength": 6,
+            "type": "string",
+            "description": "验证码"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          },
+          "yqCode": {
+            "type": "string",
+            "description": "学校邀请码"
+          }
+        },
+        "description": "排课管理员注册DTO"
+      },
+      "UserLoginDTO": {
+        "required": [
+          "account",
+          "password",
+          "schoolCode"
+        ],
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "账号"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          }
+        },
+        "description": "用户登录DTO"
+      },
+      "ResultListInteger": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "type": "integer",
+              "description": "响应的数据",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "SchedulingTaskDTO": {
+        "required": [
+          "taskName"
+        ],
+        "type": "object",
+        "properties": {
+          "taskName": {
+            "type": "string",
+            "description": "排课任务名称"
+          },
+          "taskDesc": {
+            "type": "string",
+            "description": "排课任务描述"
+          }
+        },
+        "description": "创建排课任务DTO"
+      },
+      "ResultLong": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "integer",
+            "description": "响应的数据",
+            "format": "int64"
+          }
+        }
+      },
+      "UnscheduledTeacherTimeDTO": {
+        "required": [
+          "taskId",
+          "teacherCodes",
+          "teacherNames",
+          "unscheduledTimes",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "teacherCodes": {
+            "type": "array",
+            "description": "教师工号列表",
+            "items": {
+              "type": "string",
+              "description": "教师工号列表"
+            }
+          },
+          "teacherNames": {
+            "type": "array",
+            "description": "教师姓名列表",
+            "items": {
+              "type": "string",
+              "description": "教师姓名列表"
+            }
+          },
+          "week": {
+            "type": "integer",
+            "description": "不排课周次(为空则为全部周次)",
+            "format": "int32"
+          },
+          "unscheduledTimes": {
+            "type": "integer",
+            "description": "不排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "教师不排课时间"
+      },
+      "UnscheduledCourseTimeDTO": {
+        "required": [
+          "courseCodes",
+          "courseNames",
+          "taskId",
+          "unscheduledTimes",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "courseCodes": {
+            "type": "array",
+            "description": "课程编号列表",
+            "items": {
+              "type": "string",
+              "description": "课程编号列表"
+            }
+          },
+          "courseNames": {
+            "type": "array",
+            "description": "课程名称列表",
+            "items": {
+              "type": "string",
+              "description": "课程名称列表"
+            }
+          },
+          "week": {
+            "type": "integer",
+            "description": "不排课周次(为空则为全部周次)",
+            "format": "int32"
+          },
+          "unscheduledTimes": {
+            "type": "integer",
+            "description": "不排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "课程不排课时间"
+      },
+      "UnscheduledClassTimeDTO": {
+        "required": [
+          "classCodes",
+          "classNames",
+          "taskId",
+          "unscheduledTimes",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "classCodes": {
+            "type": "array",
+            "description": "班级编号列表",
+            "items": {
+              "type": "string",
+              "description": "班级编号列表"
+            }
+          },
+          "classNames": {
+            "type": "array",
+            "description": "班级名称列表",
+            "items": {
+              "type": "string",
+              "description": "班级名称列表"
+            }
+          },
+          "week": {
+            "type": "integer",
+            "description": "不排课周次",
+            "format": "int32"
+          },
+          "unscheduledTimes": {
+            "type": "integer",
+            "description": "不排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "班级不排课时间"
+      },
+      "PreCourseDTO": {
+        "required": [
+          "classPeriod",
+          "courseCode",
+          "courseName",
+          "taskId",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "week": {
+            "type": "integer",
+            "description": "周次(为空则全部周次)",
+            "format": "int32"
+          },
+          "classPeriod": {
+            "type": "integer",
+            "description": "排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "预排课程"
+      },
+      "MergeCourseDTO": {
+        "required": [
+          "classComposition",
+          "courseCode",
+          "taskId"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "classComposition": {
+            "type": "array",
+            "description": "教学班的代码",
+            "items": {
+              "type": "string",
+              "description": "教学班的代码"
+            }
+          }
+        },
+        "description": "合班信息DTO"
+      },
+      "ResultListString": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "type": "string",
+              "description": "响应的数据"
+            }
+          }
+        }
+      },
+      "CourseInfoDTO": {
+        "required": [
+          "classComposition",
+          "classroomCode",
+          "classroomType",
+          "continueTimes",
+          "courseCampus",
+          "courseCode",
+          "courseFaculty",
+          "courseName",
+          "courseStyle",
+          "courseType",
+          "studyWeek",
+          "studyWeekHour",
+          "taskId",
+          "teacherCode",
+          "teacherName",
+          "totalStudyHour"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师工号"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "教师名称"
+          },
+          "courseStyle": {
+            "type": "integer",
+            "description": "课程类型",
+            "format": "int32"
+          },
+          "courseType": {
+            "type": "string",
+            "description": "课程性质"
+          },
+          "courseCampus": {
+            "type": "string",
+            "description": "开课校区"
+          },
+          "courseFaculty": {
+            "type": "string",
+            "description": "开课院系"
+          },
+          "totalStudyHour": {
+            "type": "integer",
+            "description": "总学时",
+            "format": "int32"
+          },
+          "studyWeek": {
+            "type": "string",
+            "description": "开课周次"
+          },
+          "studyWeekHour": {
+            "type": "integer",
+            "description": "周学时",
+            "format": "int32"
+          },
+          "continueTimes": {
+            "type": "integer",
+            "description": "连排节次",
+            "format": "int32"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "教室代码"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "指定教室类型"
+          },
+          "classComposition": {
+            "type": "array",
+            "description": "教学班的代码",
+            "items": {
+              "type": "string",
+              "description": "教学班的代码"
+            }
+          }
+        },
+        "description": "任课信息DTO"
+      },
+      "TeacherCourseTableDTO": {
+        "required": [
+          "taskId",
+          "teacherCode",
+          "teacherName",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "教师名称"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师编号"
+          },
+          "week": {
+            "type": "integer",
+            "description": "第n周",
+            "format": "int32"
+          }
+        },
+        "description": "教师课程表"
+      },
+      "CourseTableVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "主键ID",
+            "format": "int64"
+          },
+          "week": {
+            "type": "integer",
+            "description": "第n周",
+            "format": "int32"
+          },
+          "datetime": {
+            "type": "string",
+            "description": "日期，如2024年3月1日",
+            "format": "date"
+          },
+          "classPeriod": {
+            "type": "integer",
+            "description": "节数",
+            "format": "int32"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "教师名称"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师工号"
+          },
+          "classroomName": {
+            "type": "string",
+            "description": "教室名称"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "教室编号"
+          },
+          "level": {
+            "type": "integer",
+            "description": "楼层",
+            "format": "int32"
+          },
+          "teachingBuilding": {
+            "type": "string",
+            "description": "教学楼"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "班级编号"
+          }
+        },
+        "description": "课程表"
+      },
+      "ResultListCourseTableVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseTableVO"
+            }
+          }
+        }
+      },
+      "ClassCourseTableDTO": {
+        "required": [
+          "classId",
+          "className",
+          "taskId",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classId": {
+            "type": "integer",
+            "description": "班级编号",
+            "format": "int64"
+          },
+          "week": {
+            "type": "integer",
+            "description": "第n周",
+            "format": "int32"
+          }
+        },
+        "description": "学生课程表"
+      },
+      "ClassroomInfoDTO": {
+        "required": [
+          "campus",
+          "classroomCode",
+          "classroomName",
+          "classroomType",
+          "level",
+          "status",
+          "studentMaxNumber",
+          "taskId",
+          "teachingBuilding"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "教室编号"
+          },
+          "classroomName": {
+            "type": "string",
+            "description": "教室名称"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "teachingBuilding": {
+            "type": "string",
+            "description": "教学楼"
+          },
+          "level": {
+            "type": "integer",
+            "description": "所在楼层",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "教室类型"
+          },
+          "studentMaxNumber": {
+            "type": "integer",
+            "description": "容纳最大学生数",
+            "format": "int32"
+          },
+          "status": {
+            "type": "integer",
+            "description": "是否启用",
+            "format": "int32"
+          }
+        },
+        "description": "教室信息DTO"
+      },
+      "ClassInfoDTO": {
+        "required": [
+          "campus",
+          "classCode",
+          "className",
+          "classNumber",
+          "faculty",
+          "major",
+          "majorCode",
+          "taskId"
+        ],
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "班级代码"
+          },
+          "classNumber": {
+            "type": "integer",
+            "description": "班级人数",
+            "format": "int32"
+          },
+          "faculty": {
+            "type": "string",
+            "description": "院系"
+          },
+          "major": {
+            "type": "string",
+            "description": "专业"
+          },
+          "majorCode": {
+            "type": "string",
+            "description": "专业代码"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "班级固定教室代码"
+          }
+        },
+        "description": "班级信息DTO"
+      },
+      "ResultUserInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserInfoVO"
+          }
+        }
+      },
+      "UserInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像URL"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "schoolName": {
+            "type": "string",
+            "description": "学校名称"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          },
+          "schoolAddress": {
+            "type": "string",
+            "description": "学校地址"
+          }
+        },
+        "description": "用户基本信息"
+      },
+      "ResultTeacherInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TeacherInfoVO"
+          }
+        }
+      },
+      "TeacherInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "username": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像URL"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师工号"
+          },
+          "schoolName": {
+            "type": "string",
+            "description": "学校名称"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          },
+          "schoolAddress": {
+            "type": "string",
+            "description": "学校地址"
+          }
+        },
+        "description": "教师基本信息"
+      },
+      "ResultStudentInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/StudentInfoVO"
+          }
+        }
+      },
+      "StudentInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "username": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像URL"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "班级代码"
+          },
+          "schoolName": {
+            "type": "string",
+            "description": "学校名称"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          },
+          "schoolAddress": {
+            "type": "string",
+            "description": "学校地址"
+          }
+        },
+        "description": "学生基本信息"
+      },
+      "ResultSchoolVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SchoolVO"
+          }
+        }
+      },
+      "SchoolVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "学校ID",
+            "format": "int64"
+          },
+          "schoolName": {
+            "type": "string",
+            "description": "学校名称"
+          },
+          "schoolAddress": {
+            "type": "string",
+            "description": "学校地址"
+          },
+          "schoolCode": {
+            "type": "string",
+            "description": "学校代码"
+          }
+        },
+        "description": "学校基本信息"
+      },
+      "ResultListSchoolVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/SchoolVO"
+            }
+          }
+        }
+      },
+      "ResultListRuleVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/RuleVO"
+            }
+          }
+        }
+      },
+      "RuleVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "主键ID"
+          },
+          "ruleName": {
+            "type": "string",
+            "description": "规则名"
+          },
+          "detail": {
+            "type": "string",
+            "description": "细则"
+          },
+          "type": {
+            "type": "string",
+            "description": "类别"
+          },
+          "status": {
+            "type": "integer",
+            "description": "能否删除(0：不可删除，1：可删除)",
+            "format": "int32"
+          }
+        },
+        "description": "规则列表"
+      },
+      "ResultListUnscheduledTimeVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/UnscheduledTimeVO"
+            }
+          }
+        }
+      },
+      "UnscheduledTimeVO": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "integer",
+            "description": "不排课周次(为空则为全部周次)",
+            "format": "int32"
+          },
+          "unscheduledTimes": {
+            "type": "integer",
+            "description": "不排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "课程不排课时间"
+      },
+      "PriorityVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "主键ID"
+          },
+          "ruleName": {
+            "type": "string",
+            "description": "规则名称"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "父规则ID"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "权重",
+            "format": "int32"
+          }
+        },
+        "description": "优先级设置"
+      },
+      "ResultListPriorityVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/PriorityVO"
+            }
+          }
+        }
+      },
+      "PreCourseVO": {
+        "type": "object",
+        "properties": {
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "week": {
+            "type": "integer",
+            "description": "周次(为空则为全部周次)",
+            "format": "int32"
+          },
+          "classPeriod": {
+            "type": "integer",
+            "description": "排课节次（1-56）",
+            "format": "int32"
+          }
+        },
+        "description": "预排课程"
+      },
+      "ResultListPreCourseVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/PreCourseVO"
+            }
+          }
+        }
+      },
+      "ResultScheduleMetrics": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ScheduleMetrics"
+          }
+        }
+      },
+      "ScheduleMetrics": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "taskId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "classroomUtilization": {
+            "type": "number",
+            "format": "double"
+          },
+          "ruleCompliance": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "description": "计划指标"
+      },
+      "ContinueSettingVO": {
+        "type": "object",
+        "properties": {
+          "twoContinueStart": {
+            "type": "string",
+            "description": "两节连排开始节次，以,隔开"
+          },
+          "fourContinueStart": {
+            "type": "string",
+            "description": "四节连排开始节次，以,隔开"
+          },
+          "theoryCourse": {
+            "type": "integer",
+            "description": "理论课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "experimentCourse": {
+            "type": "integer",
+            "description": "实验课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "computerCourse": {
+            "type": "integer",
+            "description": "上机课，0:不连排,2:两节连排，4同理",
+            "format": "int32"
+          },
+          "strategy": {
+            "type": "integer",
+            "description": "策略 0:单双周拆分，1：降低连排节次",
+            "format": "int32"
+          }
+        },
+        "description": "连排设置"
+      },
+      "ResultContinueSettingVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ContinueSettingVO"
+          }
+        }
+      },
+      "CourseInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "主键ID",
+            "format": "int64"
+          },
+          "taskId": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int64"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称"
+          },
+          "teacherCode": {
+            "type": "string",
+            "description": "教师工号"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "教师名称"
+          },
+          "courseStyle": {
+            "type": "string",
+            "description": "课程类型：理论"
+          },
+          "totalStudyHour": {
+            "type": "integer",
+            "description": "总学时",
+            "format": "int32"
+          },
+          "courseCampus": {
+            "type": "string",
+            "description": "开课校区"
+          },
+          "courseFaculty": {
+            "type": "string",
+            "description": "开课院系"
+          },
+          "studyWeek": {
+            "type": "string",
+            "description": "开课周次"
+          },
+          "studyWeekHour": {
+            "type": "integer",
+            "description": "每周学时",
+            "format": "int32"
+          },
+          "continueTimes": {
+            "type": "integer",
+            "description": "连排节次",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "指定课室类型：多媒体教室"
+          },
+          "courseType": {
+            "type": "string",
+            "description": "课程性质：必修课、选修课"
+          }
+        },
+        "description": "课程信息VO"
+      },
+      "ResultCourseInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CourseInfoVO"
+          }
+        }
+      },
+      "CourseClassVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "主键ID",
+            "format": "int64"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "课程编号"
+          },
+          "className": {
+            "type": "string",
+            "description": "教学班名称"
+          },
+          "classComposition": {
+            "type": "string",
+            "description": "教学班编号"
+          }
+        },
+        "description": "合班课程信息VO"
+      },
+      "ResultListCourseClassVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseClassVO"
+            }
+          }
+        }
+      },
+      "ResultListCourseInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseInfoVO"
+            }
+          }
+        }
+      },
+      "PageResultCourseInfoVO": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总查询结果数",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "description": "结果",
+            "items": {
+              "$ref": "#/components/schemas/CourseInfoVO"
+            }
+          }
+        },
+        "description": "响应的数据"
+      },
+      "ResultPageResultCourseInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultCourseInfoVO"
+          }
+        }
+      },
+      "ResultScheduleStatusVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ScheduleStatusVO"
+          }
+        }
+      },
+      "ScheduleStatusVO": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "排课任务ID",
+            "format": "int64"
+          },
+          "type": {
+            "type": "integer",
+            "description": "类型：0-排课 1-调课",
+            "format": "int32"
+          },
+          "status": {
+            "type": "integer",
+            "description": "状态：0-未生成 1-正在生成 2-已生成",
+            "format": "int32"
+          },
+          "typeDesc": {
+            "type": "string",
+            "description": "类型描述"
+          },
+          "statusDesc": {
+            "type": "string",
+            "description": "状态描述"
+          }
+        },
+        "description": "课表生成状态VO"
+      },
+      "ClassroomInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "教室编号"
+          },
+          "classroomName": {
+            "type": "string",
+            "description": "教室名称"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "teachingBuilding": {
+            "type": "string",
+            "description": "教学楼"
+          },
+          "level": {
+            "type": "integer",
+            "description": "所在楼层",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "教室类型"
+          },
+          "studentMaxNumber": {
+            "type": "integer",
+            "description": "容纳最大学生数",
+            "format": "int32"
+          },
+          "status": {
+            "type": "integer",
+            "description": "是否启用",
+            "format": "int32"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "绑定的班级编号"
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "绑定的课程编号"
+          }
+        },
+        "description": "教室信息VO"
+      },
+      "ResultClassroomInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ClassroomInfoVO"
+          }
+        }
+      },
+      "PageResultClassroomInfoVO": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总查询结果数",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "description": "结果",
+            "items": {
+              "$ref": "#/components/schemas/ClassroomInfoVO"
+            }
+          }
+        },
+        "description": "响应的数据"
+      },
+      "ResultPageResultClassroomInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultClassroomInfoVO"
+          }
+        }
+      },
+      "ClassroomClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "id",
+            "format": "int64"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "教室编号"
+          },
+          "classroomName": {
+            "type": "string",
+            "description": "教室名称"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "teachingBuilding": {
+            "type": "string",
+            "description": "教学楼"
+          },
+          "level": {
+            "type": "integer",
+            "description": "所在楼层",
+            "format": "int32"
+          },
+          "classroomType": {
+            "type": "string",
+            "description": "教室类型"
+          },
+          "studentMaxNumber": {
+            "type": "integer",
+            "description": "容纳最大学生数",
+            "format": "int32"
+          },
+          "fixedClassClassroom": {
+            "type": "string",
+            "description": "班级固定教室"
+          },
+          "fixedCourseClassroom": {
+            "type": "string",
+            "description": "课程指定教室"
+          },
+          "status": {
+            "type": "integer",
+            "description": "是否启用",
+            "format": "int32"
+          }
+        },
+        "description": "教室绑定班级、课程信息VO"
+      },
+      "PageResultClassroomClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总查询结果数",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "description": "结果",
+            "items": {
+              "$ref": "#/components/schemas/ClassroomClassInfoVO"
+            }
+          }
+        },
+        "description": "响应的数据"
+      },
+      "ResultPageResultClassroomClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultClassroomClassInfoVO"
+          }
+        }
+      },
+      "ClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "主键ID",
+            "format": "int64"
+          },
+          "className": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "班级代码"
+          },
+          "classNumber": {
+            "type": "integer",
+            "description": "班级人数",
+            "format": "int32"
+          },
+          "faculty": {
+            "type": "string",
+            "description": "院系"
+          },
+          "major": {
+            "type": "string",
+            "description": "专业"
+          },
+          "majorCode": {
+            "type": "string",
+            "description": "专业代码"
+          },
+          "campus": {
+            "type": "string",
+            "description": "校区"
+          },
+          "classroomCode": {
+            "type": "string",
+            "description": "班级固定教室代码"
+          }
+        },
+        "description": "班级信息VO"
+      },
+      "ResultListClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/ClassInfoVO"
+            }
+          }
+        }
+      },
+      "PageResultClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总查询结果数",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "description": "结果",
+            "items": {
+              "$ref": "#/components/schemas/ClassInfoVO"
+            }
+          }
+        },
+        "description": "响应的数据"
+      },
+      "ResultPageResultClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultClassInfoVO"
+          }
+        }
+      },
+      "ResultClassInfoVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ClassInfoVO"
+          }
+        }
+      },
+      "AdjustCourseVO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "主键ID"
+          },
+          "taskId": {
+            "type": "string",
+            "description": "任务ID"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期",
+            "format": "date"
+          },
+          "status": {
+            "type": "integer",
+            "description": "是否启用",
+            "format": "int32"
+          }
+        },
+        "description": "调课情况"
+      },
+      "ResultListAdjustCourseVO": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应状态码",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "响应的消息"
+          },
+          "data": {
+            "type": "array",
+            "description": "响应的数据",
+            "items": {
+              "$ref": "#/components/schemas/AdjustCourseVO"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-openapi": {
+    "x-setting": {
+      "customCode": 200,
+      "language": "zh-CN",
+      "enableSwaggerModels": true,
+      "swaggerModelName": "Swagger Models",
+      "enableReloadCacheParameter": false,
+      "enableAfterScript": true,
+      "enableDocumentManage": true,
+      "enableVersion": false,
+      "enableRequestCache": true,
+      "enableFilterMultipartApis": false,
+      "enableFilterMultipartApiMethodType": "POST",
+      "enableHost": false,
+      "enableHostText": "",
+      "enableDynamicParameter": false,
+      "enableDebug": true,
+      "enableFooter": true,
+      "enableFooterCustom": false,
+      "enableSearch": true,
+      "enableOpenApi": true,
+      "enableHomeCustom": false,
+      "enableGroup": true,
+      "enableResponseCode": true
+    },
+    "x-markdownFiles": []
+  }
+}

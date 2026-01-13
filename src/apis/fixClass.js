@@ -4,7 +4,7 @@ import {request} from '@/utils/request'
 export const bindCourseToRoomAPI = (params) => {
   return request({
     url: '/classroom/bind/course',
-    method: 'POST',
+    method: 'PUT',
     params: {
       taskId: params.taskId,
       classroomCode: params.classroomCode,

@@ -37,21 +37,25 @@ const ScheduleViewer = () => {
   const fetchScheduleData = useCallback(async () => {
     console.log("fetchScheduleData触发条件(ID,Week)  ", taskId, selectedWeek);
     if (!taskId || !selectedWeek) return;
-
+    
     try {
       let res;
+     console.log("4444", selectedObject==="班级课表");
       if (selectedObject === "班级课表") {
+        console.log("3333", classInfo);
         if (!classInfo.code || !classInfo.name) return;
+        console.log("2222", classInfo);
         res = await getClassSchedule({
           taskId,
           week: selectedWeek,
-          classCode: classInfo.code,
+          classId: classInfo.code,
           className: classInfo.name,
           // taskId: 664544704684037,
           // week: selectedWeek,
           // classId: 664545026220037,
           // className: "24软工1班",
         });
+        console.log("res", res);
       } else {
         if (!teacherInfo.code || !teacherInfo.name) return;
         res = await getTeacherSchedule({
@@ -62,9 +66,13 @@ const ScheduleViewer = () => {
         });
       }
       if (res.code === 200) {
-        setScheduleData(res.data);
         console.log("班级课表数据res.data  ", res.data);
-        message.success("课表数据获取成功");
+        console.log("数据数量:", res.data?.length || 0);
+        if (res.data && res.data.length > 0) {
+          console.log("第一条数据示例:", res.data[0]);
+        }
+        setScheduleData(res.data || []);
+        message.success(`课表数据获取成功，共 ${res.data?.length || 0} 条记录`);
       } else {
         message.error("获取课表数据失败");
       }
@@ -88,6 +96,7 @@ const ScheduleViewer = () => {
   useEffect(() => {
     if (selectedWeek) {
       fetchScheduleData();
+      console.log("selectedWeek", selectedWeek);
     }
   }, [selectedWeek, fetchScheduleData]);
 
@@ -111,26 +120,32 @@ const ScheduleViewer = () => {
         return;
       }
       setDownloading(true);
-      message.loading("正在生成课表，请耐心等待...", 0);
-      const res = await downloadScheduleAPI(taskId);
-      setDownloading(false);
-      message.destroy();
-      console.log(res);
-      if (res.type === "application/vnd.ms-excel") {
-        const blob = new Blob([res], { type: res.type });
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "课程表.xlsx";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
-      } else {
-        message.error("下载课程表失败");
+      const hideLoading = message.loading("正在生成课表，请耐心等待...", 0);
+      try {
+        const res = await downloadScheduleAPI(taskId);
+        hideLoading();
+        
+        // res 应该是 Blob 对象
+        if (res instanceof Blob) {
+          const url = window.URL.createObjectURL(res);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `课程表_${taskId}.xlsx`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(url);
+          message.success("下载成功");
+        } else {
+          message.error("下载课程表失败：返回数据格式错误");
+        }
+      } catch (downloadError) {
+        hideLoading();
+        console.error("下载错误:", downloadError);
+        const errorMsg = downloadError?.message || downloadError?.response?.data?.message || "下载课程表失败";
+        message.error(errorMsg);
       }
     } catch (error) {
-      message.destroy();
       console.error("下载错误:", error);
       message.error("下载课程表失败");
     } finally {

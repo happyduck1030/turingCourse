@@ -31,41 +31,47 @@ const InlineSettings = () => {
   const fetchRuleData = async () => {
     setLoading(true);
     try {
-      const res = await getContinueScheduleAPI({ taskId: 0 });
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        setLoading(false);
+        return;
+      }
+      const res = await getContinueScheduleAPI({ taskId });
       console.log('获取数据:', res);
       if (res.code === 200) {
         setRuleData(res.data);
         
         // 更新组件状态以匹配获取的规则
-        if (res.data) {
+        if (res.data && Object.keys(res.data).length > 0) {
           // 更新理论课设置
           setTheorySettings({
-            twoNode: [2, 6].includes(res.data.theoryCourse),
-            fourNode: [4, 6].includes(res.data.theoryCourse),
+            twoNode: res.data.theoryCourse ? [2, 6].includes(res.data.theoryCourse) : false,
+            fourNode: res.data.theoryCourse ? [4, 6].includes(res.data.theoryCourse) : false,
           });
           
           // 更新实验课设置
           setLabSettings({
-            twoNode: [2, 6].includes(res.data.experimentCourse),
-            fourNode: [4, 6].includes(res.data.experimentCourse),
+            twoNode: res.data.experimentCourse ? [2, 6].includes(res.data.experimentCourse) : false,
+            fourNode: res.data.experimentCourse ? [4, 6].includes(res.data.experimentCourse) : false,
           });
           
           // 更新上机课设置
           setComputerSettings({
-            twoNode: [2, 6].includes(res.data.computerCourse),
-            fourNode: [4, 6].includes(res.data.computerCourse),
+            twoNode: res.data.computerCourse ? [2, 6].includes(res.data.computerCourse) : false,
+            fourNode: res.data.computerCourse ? [4, 6].includes(res.data.computerCourse) : false,
           });
           
           // 更新策略设置
-          setWeekStrategy({ type: res.data.strategy });
+          setWeekStrategy({ type: res.data.strategy !== undefined ? res.data.strategy : 0 });
           
           // 更新连排节次
           if (res.data.twoContinueStart) {
-            setTwoNodeChecks(res.data.twoContinueStart.split(',').map(Number));
+            setTwoNodeChecks(res.data.twoContinueStart.split(',').map(Number).filter(n => !isNaN(n)));
           }
           
           if (res.data.fourContinueStart) {
-            setFourNodeChecks(res.data.fourContinueStart.split(',').map(Number));
+            setFourNodeChecks(res.data.fourContinueStart.split(',').map(Number).filter(n => !isNaN(n)));
           }
         }
       } else {
@@ -123,8 +129,14 @@ const InlineSettings = () => {
     if (computerSettings.fourNode) computerCourse += 4;
 
     try {
+      const taskId = localStorage.getItem("currentTaskId") || "";
+      if (!taskId) {
+        message.warning('请先创建排课任务');
+        return;
+      }
+      
       const params = {
-        taskId: 0, // 任务ID，根据实际情况设置
+        taskId: taskId,
         twoContinueStart: twoNodeChecks.join(','),
         fourContinueStart: fourNodeChecks.join(','),
         theoryCourse,

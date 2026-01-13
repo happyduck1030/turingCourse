@@ -5,9 +5,7 @@ import useUserStore from "@/stores/modules/userStore";
 const AuthRoute = ({ children }) => {
   const token = useUserStore((state) => state.token);
   console.log(token);
-  if (!token) {
-    return <Navigate to="/login" replace />;
-  }
+ 
 
   return children;
 };
